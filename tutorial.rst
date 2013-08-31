@@ -1,12 +1,12 @@
 .. Automatically generated reST file from Doconce source
-   (http://code.google.com/p/doconce/)
+   (https://github.com/hplgit/doconce/)
 
 
 Doconce: Document Once, Include Anywhere
 ========================================
 
 :Author: Hans Petter Langtangen
-:Date: Jun 29, 2013
+:Date: Aug 31, 2013
 
  * When writing a note, report, manual, etc., do you find it difficult
    to choose the typesetting format? That is, to choose between plain
@@ -48,7 +48,7 @@ Some Doconce Features
 
   5. `Plain HTML <http://hplgit.github.com/teamods/writing_reports/_static/report.html>`_ or with a `template <http://hplgit.github.com/teamods/writing_reports/_static/report_vagrant.html>`_ or `another template <http://hplgit.github.com/teamods/writing_reports/_static/report_github_minimal.html>`_ or `solarized <http://hplgit.github.com/teamods/writing_reports/_static/report_solarized.html>`_
 
-  6. HTML for `Google <http://doconce-report-demo.blogspot.no/>`_ or `Wordpress <http://doconcereportdemo.wordpress.com/>`_ blogs
+  6. HTML for `Google <http://doconce-report-demo.blogspot.no/>`_ or `Wordpress <http://doconcereportdemo.wordpress.com/>`_ blog posts
 
   7. `MediaWiki <http://doconcedemo.shoutwiki.com/wiki/Doconce_demo_page>`_ (Wikipedia, Wikibooks, etc)
 
@@ -140,7 +140,7 @@ suited for thesis and books. IPython notebooks are ideal for
 documenting computational experiments, but do not (yet) meet the
 requirements of books and thesis.
 
-What about migrating a part of a book for blogging? What about making
+What about migrating a part of a book to blog posts? What about making
 an MS Word version of parts or an untagged text for inclusion in
 email?  What about efficiently generating slides in modern HTML5
 style?  Doconce enables all this with just *one source* (the slogan is
@@ -416,9 +416,8 @@ Here is an example::
 
 
 For further details on functionality and
-syntax we refer to the ``doc/manual/manual.do.txt`` file (see the
-`demo page <https://doconce.googlecode.com/hg/doc/demos/manual/index.html>`_
-for various formats of this document).
+syntax we refer to the ``doc/manual/manual.do.txt`` file
+in the Doconce source and a `Sphinx version <http://hplgit.github.io/doconce/doc/pub/manual/html/>`_ of this document.
 
 
 
@@ -449,7 +448,7 @@ produce several different formats. The relevant commands should
 then be placed in a script that acts as a "makefile".
 
 The ``doconce makefile`` can be used to automatically generate
-such a makefile, more precisely a Bash script ``make.sh``, which
+such a makefile, more precisely a Python script ``make.py``, which
 carries out the commands explained below. If our Doconce source
 is in ``main_myproj.do.txt``, we run::
 
@@ -457,12 +456,12 @@ is in ``main_myproj.do.txt``, we run::
         doconce makefile main_myproj html pdflatex sphinx
 
 to produce the necessary output for generating HTML, pdfLaTeX, and
-Sphinx. Usually, you need to edit ``make.sh`` to really fit your
+Sphinx. Usually, you need to edit ``make.py`` to really fit your
 needs. Some examples lines are inserted as comments to show
 various options that can be added to the basic commands.
-A handy feature of the generated ``make.sh`` script is that it
-inserts checks for successful runs of the ``doconce format`` commands,
-and if something goes wrong, the ``make.sh`` exits.
+A handy feature of the generated ``make.py`` script is that it
+inserts checks for successful runs of the many ``doconce`` commands,
+and if something goes wrong, the script aborts.
 
 
 Preprocessing
@@ -582,11 +581,11 @@ HTML templates
 Templates are HTML files with "slots" ``%(main)s`` for the main body
 of text, ``%(title)s`` for the title, and ``%(date)s`` for the date.
 Doconce comes with a few templates. The usage of templates is
-described in a `separate document <https://doconce.googlecode.com/hg/doc/design/wrapper_tech.html>`_. That document describes how you your Doconce-generated
+described in a "separate document": "". That document describes how you your Doconce-generated
 HTML file can have any specified layout.
 
 The HTML file can be embedded in a template with your own tailored
-design, see a "tutorial": " `<https://doconce.googlecode.com/hg/doc/design/wrapper_tech.html>`_" on this topic. The template file must contain
+design, see a `tutorial <http://hplgit.github.io/doconce/doc/pub/tech_wrapper.htl>`_ on this topic. The template file must contain
 valid HTML code and can have three "slots": ``%(title)s`` for a title,
 ``%(date)s`` for a date, and ``%(main)s`` for the main body of text. The
 latter is the
@@ -650,22 +649,22 @@ raw HTML code. Google's Blogger service (``blogger.com`` or
 ``blogname.blogspot.com``) is particularly well suited since it also
 allows extensive LaTeX mathematics via MathJax.
 
-1. Write the blog text as a Doconce document without any
+1. Write the text of the blog post as a Doconce document without any
    title, author, and date.
 
 2. Generate HTML as described above.
 
 3. Copy the text and paste it into the
-   text area in the blog (just delete the HTML code that initially
+   text area in the blog post (just delete the HTML code that initially
    pops up in the text area). Make sure the input format is HTML.
 
 See a `simple blog example <http://doconce.blogspot.no>`_ and
 a `scientific report <http://doconce-report-demo.blogspot.no/>`_
-for demonstrations of blogs at ``blogspot.no``.
+for demonstrations of blog posts at ``blogspot.no``.
 
 
 .. warning::
-    In the readers' comments after the blog one cannot paste raw HTML
+    In the readers' comments after the blog post one cannot paste raw HTML
     code with MathJax
     scripts so there is no support for mathematics in the discussion forum.
 
@@ -683,12 +682,12 @@ for demonstrations of blogs at ``blogspot.no``.
                      mydoc2.do.txt
            done
            doconce format html mydoc2
-           # Paste mydoc2.html into a new blog page
+           # Paste mydoc2.html into a new blog post page
 
 
 Blog posts at Google can also be published `automatically through email <http://support.google.com/blogger/bin/answer.py?hl=en&answer=41452>`_.
 A Python program can send the contents of the HTML file
-to the blog's email address using the packages  ``smtplib`` and ``email``.
+to the blog site's email address using the packages  ``smtplib`` and ``email``.
 
 WordPress (``wordpress.com``) allows raw HTML code in blogs,
 but has very limited
@@ -697,7 +696,7 @@ LaTeX support, basically only formulas. The ``--wordpress`` option to
 in a way that is acceptable to WordPress.
 Look at a `simple doconce example <http://doconce.wordpress.com>`_
 and a `scientific report <http://doconcereportdemo.wordpress.com/>`_
-to see blogging with mathematics and code on WordPress.
+to see blog posts with mathematics and code on WordPress.
 
 Speaking of WordPress, the related project `<http://pressbooks.com>`_ can take raw HTML code (from Doconce, for
 instance) and produce very nice-looking books.  There is no support
@@ -880,7 +879,7 @@ The title, authors, and date are by default typeset in a non-standard
 way to enable a nicer treatment of multiple authors having
 institutions in common. However, the standard LaTeX "maketitle" heading
 is also available through ``-DLATEX_HEADING=traditional``.
-A separate titlepage can be generate by
+A separate titlepage can be generated by
 ``-DLATEX_HEADING=titlepage``.
 
 Preprocessor variables to be defined or undefined are
@@ -921,7 +920,7 @@ Preprocessor variables to be defined or undefined are
  * ``LINENUMBERS`` for inclusion of line numbers in the text.
 
  * ``COLORED_TABLE_ROWS`` for coloring every other table rows (set this
-   variable to ``gray`` or ``blue``)
+   variable to ``gray`` or ``blue``).
 
  * ``BLUE_SECTION_HEADINGS`` for blue section and subsection headings
 
@@ -929,7 +928,13 @@ Preprocessor variables to be defined or undefined are
    preamble (values: ``traditional`` for traditional LaTeX heading,
    ``titlepage`` for a separate titlepage, ``Springer_collection`` for
    edited volumes on Springer, ``beamer`` for Beamer slides, ``doconce_heading``
-   (default) for listing institutions after names)
+   (default) for listing institutions after names).
+
+ * ``LATEX_STYLE`` for speficying the style:
+   ``std`` for standard LaTeX, ``Springer_lncse``, ``Springer_T2``,
+   ``Springer_llncse`` (the latter three are not tested).
+   The style dictates the type of ``documentclass`` as well as inclusion of
+   special packages and commands.
 
 If you are not satisfied with the Doconce preamble, you can provide
 your own preamble by adding the command-line option ``--latex_preamble=myfile``.
@@ -1425,6 +1430,39 @@ the ``.gwiki`` file be replaced by a URL where the figure is
 available. There are instructions in the file for doing this. Usually,
 one performs this substitution automatically (see next section).
 
+Google Docs
+-----------
+
+Google Docs are normally made online in the interactive editor. However,
+you may upload a Doconce document to Google Docs. This requires transforming
+the Doconce document to one of the accepted formats for Google Docs:
+
+ * OpenOffice: ``doconce format rst`` and then run
+   ``rst2odt`` (or ``rst2odt.py``). Upload the ``.odt`` file, click
+   *Open...* in Google Drive and choose *Google Docs* as viewer.
+
+ * MS Word: ``doconce format pandoc`` and then run ``pandoc`` to
+   produce a ``.docx`` file that can be uploaded to Google Drive
+   and opened in Google Docs.
+
+ * RTF: ``doconce format pandoc`` and then run ``pandoc`` to produce
+   a ``.rtf`` file that can be uploaded to Google Drive and opened.
+   Another possibility is to run ``doconce format latex`` and
+   then `latex2rtf <http://sourceforge.net/projects/latex2rtf>`_
+   (the support of mathematics has gotten worse).
+
+ * Plain text: ``doconce format plain``. Upload the ``.txt`` file
+   to Google Drive and open in Google Docs.
+
+ * HTML: ``doconce format html``. Upload the ``.html`` file and
+   open in Google Docs. Complicated HTML files can be misinterpreted
+   by Google Docs.
+
+This is not yet much tested. It remains to see how code becomes in
+Google Docs. Support for mathematics is probably impossible until
+Google Docs can import LaTeX files, but LaTeX mathematics can be embedded
+in Google Docs and the `googledoc2latex <http://code.google.com/p/googledoc2latex>`_ script can convert a Google document to LaTeX.
+
 Tweaking the Doconce Output
 ---------------------------
 
@@ -1455,8 +1493,6 @@ formats.  The source of this tutorial, ``tutorial.do.txt`` is the
 starting point.  Running ``make.sh`` and studying the various generated
 files and comparing them with the original ``tutorial.do.txt`` file,
 gives a quick introduction to how Doconce is used in a real case.
-`Here <https://doconce.googlecode.com/hg/doc/demos/tutorial/index.html>`_
-is a sample of how this tutorial looks in different formats.
 
 There is another demo in the ``docs/manual`` directory which
 translates the more comprehensive documentation, ``manual.do.txt``, to
@@ -1475,12 +1511,12 @@ The impatient way to install what is needed is to run the
 Doconce
 -------
 
-Doconce itself is pure Python code hosted at `<http://code.google.com/p/doconce>`_.  Its installation from the
-Mercurial (``hg``) source follows the standard procedure::
+Doconce itself is pure Python code hosted at `<https://github.com/hplgit/doconce>`_.  Its installation from the
+Git source follows the standard procedure::
 
 
         # Doconce
-        hg clone https://code.google.com/p/doconce/ doconce
+        git clone git@github.com:hplgit/doconce.git
         cd doconce
         sudo python setup.py install
         cd ..
@@ -1491,8 +1527,7 @@ update to the most recent version::
 
 
         cd doconce
-        hg pull
-        hg update
+        git pull origin master
         sudo python setup.py install
 
 
@@ -1891,7 +1926,7 @@ long series of Doconce dependencies::
         rm -rf srclib   # put downloaded software in srclib
         mkdir srclib
         cd srclib
-        hg clone https://code.google.com/p/doconce/
+        git clone git@github.com:hplgit/doconce.git
         cd doconce
         sudo python setup.py install -y
         cd ../..

@@ -5,7 +5,7 @@ Doconce Quick Reference
 -----------------------
 
 :Author: Hans Petter Langtangen
-:Date: Aug 11, 2013
+:Date: Aug 31, 2013
 
 .. contents:: Table of Contents
    :depth: 2
@@ -53,17 +53,17 @@ Doconce currently translates files to the following formats:
 
 For documents with much code and mathematics, the best (and most supported)
 formats are ``latex``, ``pdflatex``, ``sphinx``, and ``html``; and to a slightly
-less extent ``mwiki`` and ``pandoc``. The HTML format supports blogging on
+less extent ``mwiki`` and ``pandoc``. The HTML format supports blog posts on
 Google and Wordpress.
 
 
 Emacs syntax support
 --------------------
 
-The file `.doconce-mode.el <https://doconce.googlecode.com/hg/misc/.doconce-mode.el>`_ in the Doconce source distribution
-gives a "Doconce Editing Mode" in Emacs. Store the file in the home
-directory and add ``(load-file "~/.doconce-mode.el")`` to the ``.emacs``
-file.
+The file `.doconce-mode.el <https://github.com/hplgit/doconce/blob/master/misc/.doconce-mode.el>`_
+in the Doconce source distribution gives a "Doconce Editing Mode" in
+Emacs. Store the raw version of the file in the home directory and add
+``(load-file "~/.doconce-mode.el")`` to the ``.emacs`` file.
 
 Besides syntax highlighting of Doconce documents, this Emacs mode
 provides a lot of shortcuts for setting up many elements in a document:
