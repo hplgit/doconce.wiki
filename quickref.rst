@@ -5,7 +5,7 @@ Doconce Quick Reference
 -----------------------
 
 :Author: Hans Petter Langtangen
-:Date: Aug 31, 2013
+:Date: Dec 25, 2013
 
 .. contents:: Table of Contents
    :depth: 2
@@ -14,7 +14,8 @@ Doconce Quick Reference
 
 **WARNING: This quick reference is very incomplete!**
 
-*Mission.* Enable writing documentation with much mathematics and
+**Mission.**
+Enable writing documentation with much mathematics and
 computer code *once, in one place* and include it in traditional LaTeX
 books, thesis, and reports, and without extra efforts also make
 professionally looking web versions with Sphinx or HTML. Other outlets
@@ -471,7 +472,10 @@ labels in ``align`` environments work well.)
    PDF document.
 
 
-*LaTeX Newcommands.* The author can define ``newcommand`` statements in files with names
+
+
+**LaTeX Newcommands.**
+The author can define ``newcommand`` statements in files with names
 ``newcommands*.tex``. Such commands should only be used for mathematics
 (other LaTeX constructions are only understood by LaTeX itself).
 The convention is that ``newcommands_keep.tex``
@@ -725,7 +729,7 @@ list of capabilities::
 
 
         Usage: doconce command [optional arguments]
-        commands: format help sphinx_dir subst replace replace_from_file clean spellcheck ptex2tex expand_commands combine_images guess_encoding change_encoding gwiki_figsubst md2html remove_inline_comments grab remove remove_exercise_answers split_rst split_html slides_html slides_beamer latin2html latex_header latex_footer bbl2rst html_colorbullets list_labels teamod sphinxfix_localURLs make_figure_code_links latex_exercise_toc insertdocstr old2new_format latex2doconce latex_dislikes pygmentize makefile diff gitdiff fix_bibtex4publish csv2table
+        commands: format help sphinx_dir subst replace replace_from_file clean spellcheck ptex2tex expand_commands combine_images guess_encoding change_encoding gwiki_figsubst md2html remove_inline_comments grab remove remove_exercise_answers split_rst split_html slides_html slides_beamer latin2html latex_header latex_footer bbl2rst html_colorbullets list_labels teamod sphinxfix_localURLs make_figure_code_links latex_exercise_toc insertdocstr old2new_format linkchecker latex2doconce latex_dislikes pygmentize makefile diff gitdiff fix_bibtex4publish csv2table
         
         
         # transform doconce file to another format
@@ -834,6 +838,9 @@ list of capabilities::
         
         # list all labels in a document (for purposes of cleaning them up)
         doconce list_labels myfile
+        
+        # check all links in HTML files
+        doconce linkchecker *.html
         
         # translate a latex document to doconce (requires usually manual fixing)
         doconce latex2doconce latexfile
