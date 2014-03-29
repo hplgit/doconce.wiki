@@ -1,11 +1,15 @@
 .. Automatically generated reST file from Doconce source
    (https://github.com/hplgit/doconce/)
 
+
+.. |nbsp| unicode:: 0xA0
+   :trim:
+
 Doconce Description
 ===================
 
 :Author: Hans Petter Langtangen
-:Date: Dec 1, 2013
+:Date: Mar 29, 2014
 
 .. lines beginning with # are doconce comment lines
 
@@ -79,11 +83,18 @@ Here are some Doconce features:
 **History.**
 Doconce was developed in 2006 at a time when most popular
 markup languages used quite some tagging.  Later, almost untagged
-markup languages like Markdown and the Pandoc translator became
+markup languages like `Markdown <http://daringfireball.net/projects/markdown/>`_, `MultiMarkdown <http://fletcherpenney.net/multimarkdown/>`_, and the `Pandoc <http://johnmacfarlane.net/pandoc/>`_  translator became
 popular. Doconce is not a replacement of Pandoc, which is a
-considerably more sophisticated project. Moreover, Doconce was
-developed mainly to fulfill the needs for a flexible source code base
-for books with much mathematics and computer code.
+considerably more sophisticated project. However, Doconce can output
+Sphinx (not supported by Pandoc) and has more support for writing
+small and large documents (books in particular) with much mathematics
+and computer code.
+
+.. Doconce plays with Markdown in the sense that (almost all) Markdown
+
+.. input is allowed.
+
+
 
 **Disclaimer.**
 Doconce is a simple tool, largely based on interpreting
@@ -141,6 +152,9 @@ software. However, if you want other formats as output
 as preprocesors, spellcheck, file differences, bibliographies,
 and so on, the software below must be installed.
 
+To install all needed packages on a GNU/Linux Debian system, such as
+Ubuntu, you can jump to the script in the section `Quick Debian/Ubuntu Install`_.
+
 .. Make a debpkg_doconce.txt file with everything that is needed on Debian
 
 
@@ -182,11 +196,12 @@ Image file handling
 ~~~~~~~~~~~~~~~~~~~
 
 Different output formats require different formats of image files.
-For example, PostScript or Encapuslated PostScript is required for ``latex``
-output, while HTML needs JPEG, GIF, or PNG formats.
-Doconce calls up programs from the ImageMagick suite for converting
-image files to a proper format if needed. The `ImageMagick suite <http://www.imagemagick.org/script/index.php>`_ can be installed on all major platforms.
-On Debian Linux (including Ubuntu) systems one can simply write::
+For example, PostScript or Encapuslated PostScript is required for
+``latex`` output, while HTML needs JPEG, GIF, or PNG formats.  Doconce
+calls up programs from the ImageMagick suite for converting image
+files to a proper format if needed. The `ImageMagick suite <http://www.imagemagick.org/script/index.php>`_ can be installed on all
+major platforms.  On Debian Linux (including Ubuntu) systems one can
+simply write::
 
 
         sudo apt-get install imagemagick
@@ -459,8 +474,8 @@ run ``svn update``, and then ``sudo python setup.py install``. For
 Mercurial (``hg``) directories, go to the directory, run
 ``hg pull; hg update``, and then ``sudo python setup.py install``.
 
-The ``doconce diff`` command
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Analyzing file differences
+~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The ``doconce diff file1 file prog`` command for illustrating differences between
 two files ``file1`` and ``file2`` using the program ``prog`` requires ``prog``
@@ -482,6 +497,8 @@ appear in the table below.
 ``tkdiff.tcl``                                                                             `tkdiff <https://sourceforge.net/projects/tkdiff/>`_                                       not in Debian                                                                              
 =========================================================================================  =========================================================================================  =========================================================================================  
 
+.. _install:debian:script:
+
 Quick Debian/Ubuntu Install
 ---------------------------
 
@@ -495,19 +512,13 @@ long series of Doconce dependencies::
         # Python
         sudo apt-get install -y idle ipython python-pip python-pdftools texinfo
         
-        # These lines are only necessary for Ubuntu 12.04 to install texlive 2012
-        ubuntu_version=`lsb_release -r | awl '{print $2}'`
-        if [ $ubuntu_version = "12.04" ]; then
-          sudo add-apt-repository ppa:texlive-backports/ppa
-          sudo apt-get update
-        fi
         # LaTeX
         sudo apt-get install -y texlive texlive-extra-utils texlive-latex-extra texlive-math-extra texlive-font-utils
         # or sudo apt-get install -y texlive-full  # get everything
         sudo apt-get install -y latexdiff auctex
         
         # Image and movie tools
-        sudo apt-get install -y imagemagick netpbm mjpegtools pdftk giftrans gv evince smpeg-plaympeg mplayer totem ffmpeg libav-tools
+        sudo apt-get install -y imagemagick netpbm mjpegtools pdftk giftrans gv libav-tools libavcodec-extra-53 libx264-dev ffmpeg mencoder evince mplayer gnome-mplayer totem vlc browser-plugin-vlc
         
         # Misc
         sudo apt-get install -y ispell pandoc libreoffice unoconv libreoffice-dmaths curl a2ps wdiff meld xxdiff diffpdf kdiff3 diffuse
@@ -602,12 +613,12 @@ Transformation of a Doconce document ``mydoc.do.txt`` to various other
 formats apply the script ``doconce format``::
 
 
-        Terminal> doconce format format mydoc.do.txt
+        Terminal> doconce format formatname mydoc.do.txt
 
-or just::
+or drop the extension::
 
 
-        Terminal> doconce format format mydoc
+        Terminal> doconce format formatname mydoc
 
 
 Generating a makefile
@@ -639,18 +650,29 @@ Preprocessing
 -------------
 
 The ``preprocess`` and ``mako`` programs are used to preprocess the
-file, and options to ``preprocess`` and/or ``mako`` can be added after the
-filename. For example::
+file. The Doconce program detects whether ``preprocess`` and/or ``mako``
+statements are present and runs the corresponding programs, first
+``preprocess`` and then ``mako``.
+
+Options to ``preprocess`` and/or ``mako`` can be added after the
+filename with the syntax ``-DMYVAR`` or ``MYVAR=True`` for defining
+a variable ``MYVAR``, or ``-DMYVAR=val`` or ``MYVAR=val`` for giving
+``MYVAR`` the value ``val``. For example::
 
 
-        Terminal> doconce format latex mydoc -Dextra_sections -DVAR1=5     # preprocess
-        Terminal> doconce format latex yourdoc extra_sections=True VAR1=5  # mako
+        Terminal> doconce format sphinx mydoc -Dextra_sections -DVAR1=5
+        Terminal> doconce format sphinx mydoc extra_sections=True VAR1=5
 
 The variable ``FORMAT`` is always defined as the current format when
-running ``preprocess`` or ``mako``. That is, in the last example, ``FORMAT`` is
-defined as ``latex``. Inside the Doconce document one can then perform
-format specific actions through tests like ``#if FORMAT == "latex"``
-(for ``preprocess``) or ``% if FORMAT == "latex":`` (for ``mako``).
+running ``preprocess`` or ``mako``. That is, in the above examples, ``FORMAT`` is
+defined as ``sphinx``. Inside the Doconce document one can then perform
+format specific actions through tests like ``#if FORMAT == "sphinx"``
+(for ``preprocess``) or ``% if FORMAT == "sphinx":`` (for ``mako``).
+
+The result of a Doconce file ``mydoc.do.txt`` after running ``preprocess``
+is available in a file ``tmp_preprocess__mydoc.do.txt``. Similarly,
+the result of running ``mako`` is available in
+``tmp_mako__mydoc.do.txt``.
 
 Removal of inline comments
 --------------------------
@@ -720,6 +742,16 @@ Pygments style is set by ``--pygments_html_style=style``, where ``style``
 can be ``default``, ``emacs``, ``perldoc``, and other valid names for
 Pygments styles.
 
+Handling of Movies
+~~~~~~~~~~~~~~~~~~
+
+MP4, WebM, and Ogg movies are typeset with the HTML5 ``video`` tag
+and the HTML code tries to load as many versions among MP4, WebM,
+and Ogg as exist (and the files are loaded in the mentioned order).
+If just the specified file is to be loaded, use the
+``--no_mp4_webm_ogg_alternatives`` command-line option.
+Other movie formats, e.g., ``.flv``, ``.mpeg`` and ``.avi``, are embedded via
+the older ``embed`` tag.
 
 HTML Styles
 ~~~~~~~~~~~
@@ -866,6 +898,11 @@ for demonstrations of blog posts at ``blogspot.no``.
            # Paste mydoc2.html into a new blog post page
 
 
+
+
+.. See here if MathJax stops working in HTML pages on blogger and elsewhere:
+
+.. `<http://weiqigao.blogspot.no/2013/03/enabling-mathjax-in-blogger.html>`_
 
 
 Blog posts at Google can also be published `automatically through email <http://support.google.com/blogger/bin/answer.py?hl=en&answer=41452>`_.
@@ -1052,6 +1089,22 @@ Going from ``ptex2tex`` format to standard LaTeX format is enabled by
 either the ``ptex2tex`` program or Doconce's (simplified) version of it:
 ``doconce ptex2tex``. Details are given below.
 
+
+.. admonition:: Information on typesetting of inline verbatim
+
+   The ``ptex2tex`` and the ``doconce ptex2tex`` programs take inline verbatim
+   code, typeset with backticks in Doconce, and translate this to::
+   
+   
+           \Verb!text!
+   
+   Thereafter, if ``text`` does not contain illegal characters for the ``\texttt``
+   command, the latter is used instead since then LaTeX can insert
+   linebreaks in the inline verbatim text and hence avoid overfull hboxes.
+
+
+
+
 .. Note: putting code blocks inside a list is not successful in many
 
 .. formats - the text may be messed up. A better choice is a paragraph
@@ -1082,6 +1135,41 @@ as `<http://goo.gl/>`_, `<http://tinyurl.com/>`_, and
 The default, ``--device=screen``, creates a PDF file for reading
 on a screen where links are just clickable.
 
+There are many additional options (run ``doconce format --help`` and
+look for options starting with ``--latex`` to get a more verbose description):
+
+ * ``--latex_font=helvetica,palatino``
+
+ * ``--latex_papersize=a4,a6``
+
+ * ``--latex_bibstyle=plain``
+
+ * ``--latex_title_layout=titlepage,std,beamer,doconce_heading``
+
+ * ``--latex_style=std,Springer_lncse,Springer_llncs,Springer_T2,...``
+
+ * ``--latex_list_of_exercises=loe,toc,none``
+
+ * ``--latex_fancy_header``
+
+ * ``--latex_section_headings=std,blue,strongblue,gray,gray-wide``
+
+ * ``--latex_colored_table_rows=blue,gray,no``
+
+ * ``--latex_todonotes``
+
+ * ``--latex_double_spacing``
+
+ * ``--latex_preamble=filename``
+
+ * ``--latex_admon=mdfbox,graybox2,grayicon,yellowicon,paragraph,colors1,colors2``
+
+ * ``--latex_admon_color=0.34,0.02,0.8``
+
+ * ``--latex_admon_envir_map=2``
+
+ * ``--latex_exercise_numbering=absolute,chapter``
+
 **Step 2.**
 Run ``ptex2tex`` (if you have installed the
 Python ptex2tex package) to make a standard LaTeX file::
@@ -1110,19 +1198,14 @@ Preprocessor variables to be defined or undefined are
 
  * ``XELATEX`` for processing by ``xelatex``
 
- * ``PALATINO`` for the Palatino font
-
- * ``HELVETICA`` for the Helvetica font
-
- * ``A4PAPER`` for A4 paper size
-
- * ``A6PAPER`` for A6 paper size (suitable for reading PDFs on phones)
-
  * ``MOVIE`` for specifying how movies are handled: the value ``media9``
-   implies the ``media9`` package and the ``\includemedia`` command (default),
-   while other values are ``movie15`` (``\includemovie`` command),
-   ``multimedia`` (for Beamer-style ``\movie`` command),
-   or ``href-run`` (for the plain `\h`run:file`_` command)
+   implies the ``media9`` package and the ``\includemedia`` command
+   for ``.flv`` and ``.mp4`` movies,
+   or ``movie15`` and the ``\includemovie`` command for ``.mpeg`` and ``.avi``
+   movies;
+   ``multimedia`` for Beamer-style ``\movie`` command,
+   or ``href`` for the plain `\h`run:file`_` command. The latter
+   is default.
 
  * ``MOVIE_CONTROLS`` adds buttons for starting/stopping movies if the
    ``media9`` package is used.
@@ -1136,65 +1219,6 @@ Preprocessor variables to be defined or undefined are
    code with the Pygments tool (which requires ``latex``
    or ``pdflatex`` to be run with the ``-shell-escape`` option)
 
- * ``TODONOTES`` for using the fancy ``todonotes`` package for typesetting
-   inline comments (looks much like track changes in MS Word). This
-   macro has only effect if inline comments are used (name, colon,
-   and comment inside brackets).
-
- * ``LINENUMBERS`` for inclusion of line numbers in the text.
-
- * ``COLORED_TABLE_ROWS`` for coloring every other table rows (set this
-   variable to ``gray`` or ``blue``).
-
-There are also preprocessor variables with specific values:
-
- * ``LATEX_HEADING`` for the typesetting of the title, author, parts of
-   preamble:
-
-     * ``traditional`` for traditional LaTeX heading,
-
-     * ``titlepage`` for a separate titlepage,
-
-     * ``Springer_collection`` for edited volumes on Springer,
-
-      * ``beamer`` for Beamer slides,
-
-
-     * ``doconce_heading`` (default) for listing institutions after names.
-
-
- * ``LATEX_STYLE`` for speficying the style (affects parameters in
-   ``documentclass`` and inclusion of special packages and commands):
-
-     * ``std`` for standard LaTeX,
-
-     * ``Springer_lncse`` for Springer's LNCSE book series,
-
-     * ``Springer_T2`` for large Springer book format,
-
-     * ``Springer_llncse`` for Springer's LNCS book series,
-
-     * ``Koma_Script`` for Koma-Script ``scrartcl`` style,
-
-     * ``siamltex`` for standard SIAM journal paper style,
-
-     * ``siamltexmm`` for newer SIAM journal paper (multi media)
-       style with blue headings.
-
-
- * ``SECTION_HEADINGS`` for specifying the style of the section,
-   subsection, and paragraph headings:
-
-     * ``blue`` for a blue-gray color of the text,
-
-     * ``strongblue`` for a stronger blue color of the text,
-
-     * ``gray`` for white text on gray background,
-
-     * ``gray-wide`` for white text in a gray box that spans the whole
-       page width.
-
-
 If you are not satisfied with the generated Doconce preamble, you can provide
 your own preamble by adding the command-line option ``--latex_preamble=myfile``.
 In case ``myfile`` contains a documentclass definition, Doconce assumes
@@ -1204,13 +1228,12 @@ present in ``myfile``). Otherwise, ``myfile`` is assumed to contain
 *additional* LaTeX code to be added to the Doconce default preamble.
 
 The ``ptex2tex`` tool makes it possible to easily switch between many
-different fancy formattings of computer code in LaTeX
-documents. After any ``!bc`` command in the Doconce source you can
-insert verbatim block styles as defined in your ``.ptex2tex.cfg``
-file, e.g., ``!bc sys`` for a terminal session, where ``sys`` is set to
-a certain environment in ``.ptex2tex.cfg`` (e.g., ``CodeTerminal``).
-There are about 40 styles to choose from, and you can easily add
-new ones.
+different fancy formattings of computer code in LaTeX documents. After
+any ``!bc`` command in the Doconce source you can insert verbatim block
+styles as defined in your ``.ptex2tex.cfg`` file, e.g., ``!bc sys`` for a
+terminal session, where ``sys`` is set to a certain environment in
+``.ptex2tex.cfg`` (e.g., ``CodeTerminal``).  There are about 40 styles to
+choose from, and you can easily add new ones.
 
 Also the ``doconce ptex2tex`` command supports preprocessor directives
 for processing the ``.p.tex`` file. The command allows specifications
@@ -2046,10 +2069,10 @@ The caption may contain a label for referencing the figure.
 
 .. _fig:viz:
 
-.. figure:: figs/streamtubes.png
+.. figure:: fig/wave1D.png
    :width: 400
 
-   *Streamtube visualization of a fluid flow*  (fig:viz)
+   *A wave*  (fig:viz)
 
 
 Combining several image files into one, in a table fashion, can be done by the
@@ -2063,60 +2086,132 @@ The option ``-tile XxY`` gives ``X`` figures in the horizontal direction and
 ``Y`` in the vertical direction (``tile 2x`` means two figures per row
 and ``-tile x2`` means two rows).
 
+The ``montage`` program is only appropriate for bitmap images (PNG, JPEG, GIF,
+TIFF). Images in the PDF format should be mounted together
+using ``pdftk`` (to combine images to one file),
+``pdfnup`` (to align them in tabular format), and ``pdfcrop`` (to
+remove surrounding whitespace)::
+
+
+        Terminal> pdftk file1.pdf file2.pdf ... file4.pdf output tmp.pdf
+        Terminal> pdfnup --nup 2x2 tmp.pdf        # output in tmp-nup.pdf
+        Terminal> pdfcrop tmp-nup.pdf result.png  # output in FE1.png
+
+
+
 Movies
 ------
 
-Here is an example on the ``MOVIE:`` keyword for embedding movies. This
+Movies/videos are inserted using the ``MOVIE:`` keyword. This
 feature works well for the ``latex``, ``html``, ``rst``, and ``sphinx`` formats.
 Other formats try to generate some HTML file and link to that file
-for showing the movie::
+for showing the movie.
+
+The Basic Command
+~~~~~~~~~~~~~~~~~
+
+As with ``FIGURE``, the ``MOVIE`` command expands just *one line* and is of
+the form::
 
 
         MOVIE: [filename, height=xxx width=yyy] possible caption
-        
 
 
-.. latex/PDF format can make use of the movie15 package for displaying movies,
+Note that there must be a blank line after every ``MOVIE:`` command.
+The width and height parameters are not required, but leaving them out
+may lead to movie sizes you do not want.
 
-.. or just plain \h`run: ...`_{...}
-
+Here is a movie in the MPEG format:
 
 .. raw:: html
         
-        <embed src="figs/mjolnir.mpeg" width=600 height=470 autoplay="false" loop="true"></embed>
+        <embed src="mov/wave.mpeg" width=600 height=470 autoplay="false" loop="true"></embed>
         <p><em></em></p>
 
 
 
-.. MOVIE: [figs/wavepacket.gif, width=600 height=470]
+And here is a movie in the Ogg format:
+
+.. raw:: html
+        
+        <div>
+        <video  loop controls width='600' height='365' preload='none'>
+            <source src='mov/wave.mp4'  type='video/mp4;  codecs="avc1.42E01E, mp4a.40.2"'>
+            <source src='mov/wave.webm' type='video/webm; codecs="vp8, vorbis"'>
+            <source src='mov/wave.ogg'  type='video/ogg;  codecs="theora, vorbis"'>
+        </video>
+        </div>
+        <p><em>A movie in Ogg format.</em></p>
 
 
-.. MOVIE: [figs/wavepacket2.mpeg, width=600 height=470]
+
+A URL works too as movie address:
+
+.. raw:: html
+        
+        <div>
+        <video  loop controls width='640' height='365' preload='none'>
+            <source src='http://hplgit.github.io/animate/doc/pub/mov-animate/demo.mp4'  type='video/mp4;  codecs="avc1.42E01E, mp4a.40.2"'>
+            <source src='http://hplgit.github.io/animate/doc/pub/mov-animate/demo.webm' type='video/webm; codecs="vp8, vorbis"'>
+            <source src='http://hplgit.github.io/animate/doc/pub/mov-animate/demo.ogg'  type='video/ogg;  codecs="theora, vorbis"'>
+        </video>
+        </div>
+        <p><em>Ogg movie in cyberspace.</em></p>
 
 
-The LaTeX format results in a file that can either make use of
-the movie15 package (requires the PDF to be shown in Acrobat Reader)
-or just a plain address to the movie. The HTML, reST, and
-Sphinx formats will play
-the movie right away by embedding the file in a standard HTML code,
-provided the output format is HTML.
-For all other formats a URL to an HTML file, which can play the code,
-is inserted in the output document.
-
-When movies are embedded in the PDF file via LaTeX and
-the ``movie15`` package wanted, one has to turn on the preprocessor
-variable ``MOVIE15``. There is an associated variable
-``EXTERNAL_MOVIE_VIEWER`` which can be defined to launch an external
-viewer when displaying the PDF file (in Acrobat Reader)::
 
 
-        Terminal> ptex2tex -DMOVIE15 -DEXTERNAL_MOVIE_VIEWER mydoc
+MP4, WebM, and Ogg Movies in HTML
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+If a movie is in Ogg, MP4, or WebM format, and the output format is HTML,
+Doconce will check if the movie file is also in the other formats among
+Ogg, MP4, and WebM, and include these as well such that the movie has
+backup formats in case the browser does not support a particular format.
+Providing a movie in Ogg, MP4, *and* WebM format is therefore the safest
+way to ensure that the movie can be played in any browser on any device.
 
 
-The HTML, reST, and Sphinx formats can also treat filenames of the form
-``myframes*.png``. In that case, an HTML file for showing the sequence of frames
-is generated, and a link to this file is inserted in the output document.
-That is, a simple "movie viewer" for the frames is made.
+.. note::
+   If you specify a movie in Ogg or WebM format and it also exists in
+   MP4 format, the MP4 format will be loaded first. To avoid having
+   alternative movie formats in HTML, use the ``--no_mp4_webm_ogg_alternatives``
+   command-line option when running ``doconce format``.
+
+
+
+
+Movie Handling in Various Formats
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Movies are easiest shown in the HTML format.
+The reST and Sphinx formats apply the same raw HTML code as the
+HTML format and therefore have the same capabilities.
+The LaTeX format results in a ``.p.tex`` file that have three
+methods for showing movies, set by the option ``-DMOVIE=...`` to
+``ptex2tex`` or ``doconce ptex2tex``. The values of ``MOVIE`` are
+
+1. ``media9``:
+   the ``media9`` package is used for Flash and MP4 movies, ``movie15``
+   for MPEG and AVI files, and a simple `\h`run:file`_{link}` command
+   for other formats. Only Acrobat Reader supports displaying these
+   type of movies.
+
+2. ``multimedia``: the ``\movie`` command (known from LaTeX Beamer) is used
+   for movies.
+
+3. ``href``: the `\h`run:file`_{link}` is used for all movies (default).
+
+For all other formats, an HTML file that acts as a movie player is
+generated and linked from the output document. This movie player
+has essentially the same code as the HTML format would have, except
+that the ``video`` tag is not used, only the ``embed`` tag. Some wiki
+types do have support for videos, e.g., Wikipedia can work with
+Ogg files, but Doconce has not yet implemented robust schemes for
+anything but LaTeX, HTML, and Sphinx output.
+
+YouTube and Vimeo Movies
+~~~~~~~~~~~~~~~~~~~~~~~~
 
 Many publish their scientific movies on YouTube or Vimeo, and Doconce recognizes
 YouTube and Vimeo URLs as movies. When the output from Doconce
@@ -2136,22 +2231,1449 @@ A typical ``MOVIE`` command with a YouTube movie is then::
         
         MOVIE: [http://vimeo.com/55562330, width=500 height=278] CFD.
 
-Note that there must be a blank line after every ``MOVIE:`` command.
-The width and height parameters are not required, but leaving them out
-may lead to movie sizes you do not want.
+
+Animation Based on Filename Generators
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+It is possible to define a movie from a set of files, usually plot files,
+which can be shown in sequence to create an animation.
+If the files are local on the computer, one can specify them by a
+simple Unix wildcard notation, as in::
+
+
+        MOVIE: [../experiments/frame_*.png]
+
+Output in the HTML, reST, and Sphinx formats will make use of inline
+JavaScript code to show the frames in sequence.
+LaTeX employs the ``animate`` package for the same purpose.
+Other formats generates a file (``movie_playerX.py``, where ``X`` is a number)
+containing the HTML code with JavaScript to show and control the animation.
+The Doconce document has a link to this movie viewer.
+
+There is an alternative syntax to the Unix wildcard notation::
+
+
+        MOVIE: [../experiments/frame_%04d.png:0->320]
+
+The filename is specified via printf syntax (typically the same
+syntax as used to generate the individual frame files). The postfix
+``:0->320`` specifies the lower and upper limit of the counter
+that is used in the printf specification ``%04d``.
+This latter syntax must be used if the plot files reside on some
+web server, e.g.::
+
+
+        MOVIE: [http://some.where.net/experiments/frame_%04d.png:0->320]
+
+
+Here is an example:
 
 .. raw:: html
         
-        <iframe width="420" height="315" src="http://www.youtube.com/embed/sI2uCHH3qIM" frameborder="0" allowfullscreen></iframe>
+        <script language="Javascript">
+        <!---
+        var num_images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000 = 321;
+        var img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000 = 800;
+        var img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000 = 600;
+        var interval_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000 = 300;
+        var images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000 = new Array();
+        
+        function preload_images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000()
+        {
+           t = document.getElementById("progress");
+        
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[0] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[0].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0000.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[1] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[1].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0001.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[2] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[2].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0002.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[3] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[3].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0003.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[4] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[4].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0004.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[5] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[5].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0005.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[6] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[6].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0006.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[7] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[7].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0007.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[8] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[8].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0008.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[9] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[9].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0009.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[10] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[10].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0010.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[11] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[11].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0011.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[12] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[12].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0012.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[13] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[13].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0013.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[14] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[14].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0014.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[15] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[15].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0015.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[16] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[16].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0016.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[17] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[17].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0017.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[18] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[18].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0018.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[19] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[19].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0019.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[20] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[20].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0020.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[21] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[21].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0021.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[22] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[22].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0022.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[23] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[23].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0023.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[24] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[24].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0024.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[25] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[25].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0025.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[26] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[26].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0026.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[27] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[27].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0027.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[28] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[28].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0028.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[29] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[29].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0029.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[30] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[30].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0030.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[31] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[31].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0031.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[32] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[32].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0032.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[33] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[33].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0033.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[34] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[34].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0034.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[35] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[35].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0035.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[36] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[36].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0036.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[37] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[37].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0037.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[38] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[38].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0038.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[39] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[39].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0039.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[40] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[40].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0040.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[41] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[41].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0041.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[42] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[42].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0042.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[43] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[43].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0043.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[44] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[44].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0044.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[45] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[45].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0045.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[46] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[46].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0046.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[47] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[47].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0047.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[48] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[48].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0048.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[49] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[49].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0049.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[50] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[50].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0050.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[51] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[51].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0051.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[52] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[52].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0052.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[53] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[53].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0053.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[54] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[54].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0054.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[55] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[55].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0055.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[56] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[56].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0056.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[57] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[57].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0057.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[58] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[58].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0058.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[59] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[59].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0059.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[60] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[60].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0060.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[61] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[61].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0061.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[62] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[62].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0062.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[63] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[63].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0063.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[64] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[64].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0064.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[65] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[65].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0065.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[66] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[66].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0066.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[67] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[67].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0067.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[68] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[68].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0068.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[69] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[69].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0069.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[70] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[70].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0070.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[71] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[71].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0071.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[72] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[72].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0072.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[73] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[73].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0073.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[74] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[74].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0074.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[75] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[75].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0075.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[76] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[76].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0076.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[77] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[77].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0077.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[78] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[78].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0078.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[79] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[79].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0079.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[80] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[80].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0080.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[81] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[81].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0081.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[82] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[82].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0082.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[83] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[83].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0083.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[84] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[84].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0084.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[85] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[85].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0085.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[86] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[86].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0086.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[87] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[87].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0087.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[88] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[88].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0088.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[89] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[89].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0089.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[90] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[90].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0090.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[91] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[91].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0091.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[92] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[92].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0092.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[93] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[93].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0093.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[94] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[94].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0094.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[95] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[95].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0095.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[96] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[96].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0096.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[97] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[97].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0097.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[98] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[98].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0098.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[99] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[99].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0099.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[100] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[100].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0100.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[101] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[101].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0101.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[102] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[102].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0102.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[103] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[103].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0103.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[104] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[104].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0104.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[105] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[105].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0105.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[106] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[106].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0106.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[107] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[107].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0107.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[108] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[108].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0108.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[109] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[109].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0109.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[110] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[110].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0110.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[111] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[111].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0111.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[112] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[112].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0112.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[113] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[113].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0113.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[114] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[114].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0114.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[115] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[115].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0115.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[116] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[116].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0116.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[117] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[117].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0117.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[118] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[118].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0118.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[119] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[119].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0119.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[120] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[120].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0120.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[121] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[121].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0121.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[122] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[122].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0122.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[123] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[123].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0123.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[124] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[124].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0124.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[125] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[125].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0125.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[126] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[126].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0126.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[127] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[127].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0127.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[128] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[128].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0128.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[129] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[129].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0129.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[130] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[130].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0130.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[131] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[131].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0131.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[132] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[132].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0132.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[133] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[133].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0133.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[134] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[134].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0134.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[135] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[135].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0135.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[136] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[136].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0136.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[137] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[137].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0137.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[138] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[138].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0138.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[139] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[139].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0139.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[140] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[140].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0140.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[141] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[141].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0141.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[142] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[142].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0142.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[143] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[143].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0143.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[144] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[144].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0144.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[145] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[145].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0145.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[146] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[146].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0146.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[147] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[147].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0147.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[148] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[148].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0148.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[149] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[149].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0149.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[150] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[150].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0150.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[151] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[151].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0151.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[152] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[152].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0152.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[153] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[153].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0153.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[154] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[154].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0154.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[155] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[155].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0155.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[156] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[156].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0156.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[157] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[157].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0157.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[158] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[158].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0158.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[159] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[159].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0159.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[160] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[160].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0160.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[161] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[161].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0161.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[162] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[162].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0162.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[163] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[163].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0163.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[164] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[164].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0164.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[165] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[165].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0165.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[166] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[166].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0166.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[167] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[167].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0167.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[168] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[168].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0168.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[169] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[169].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0169.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[170] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[170].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0170.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[171] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[171].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0171.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[172] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[172].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0172.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[173] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[173].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0173.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[174] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[174].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0174.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[175] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[175].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0175.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[176] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[176].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0176.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[177] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[177].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0177.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[178] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[178].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0178.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[179] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[179].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0179.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[180] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[180].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0180.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[181] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[181].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0181.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[182] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[182].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0182.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[183] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[183].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0183.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[184] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[184].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0184.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[185] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[185].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0185.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[186] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[186].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0186.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[187] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[187].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0187.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[188] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[188].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0188.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[189] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[189].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0189.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[190] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[190].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0190.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[191] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[191].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0191.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[192] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[192].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0192.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[193] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[193].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0193.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[194] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[194].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0194.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[195] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[195].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0195.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[196] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[196].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0196.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[197] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[197].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0197.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[198] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[198].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0198.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[199] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[199].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0199.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[200] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[200].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0200.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[201] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[201].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0201.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[202] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[202].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0202.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[203] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[203].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0203.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[204] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[204].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0204.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[205] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[205].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0205.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[206] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[206].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0206.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[207] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[207].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0207.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[208] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[208].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0208.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[209] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[209].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0209.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[210] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[210].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0210.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[211] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[211].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0211.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[212] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[212].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0212.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[213] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[213].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0213.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[214] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[214].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0214.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[215] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[215].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0215.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[216] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[216].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0216.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[217] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[217].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0217.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[218] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[218].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0218.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[219] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[219].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0219.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[220] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[220].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0220.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[221] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[221].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0221.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[222] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[222].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0222.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[223] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[223].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0223.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[224] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[224].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0224.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[225] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[225].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0225.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[226] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[226].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0226.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[227] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[227].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0227.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[228] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[228].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0228.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[229] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[229].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0229.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[230] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[230].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0230.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[231] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[231].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0231.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[232] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[232].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0232.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[233] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[233].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0233.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[234] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[234].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0234.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[235] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[235].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0235.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[236] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[236].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0236.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[237] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[237].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0237.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[238] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[238].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0238.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[239] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[239].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0239.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[240] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[240].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0240.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[241] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[241].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0241.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[242] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[242].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0242.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[243] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[243].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0243.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[244] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[244].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0244.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[245] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[245].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0245.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[246] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[246].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0246.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[247] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[247].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0247.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[248] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[248].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0248.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[249] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[249].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0249.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[250] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[250].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0250.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[251] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[251].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0251.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[252] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[252].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0252.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[253] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[253].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0253.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[254] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[254].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0254.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[255] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[255].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0255.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[256] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[256].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0256.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[257] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[257].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0257.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[258] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[258].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0258.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[259] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[259].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0259.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[260] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[260].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0260.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[261] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[261].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0261.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[262] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[262].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0262.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[263] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[263].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0263.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[264] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[264].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0264.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[265] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[265].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0265.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[266] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[266].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0266.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[267] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[267].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0267.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[268] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[268].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0268.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[269] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[269].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0269.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[270] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[270].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0270.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[271] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[271].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0271.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[272] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[272].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0272.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[273] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[273].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0273.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[274] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[274].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0274.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[275] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[275].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0275.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[276] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[276].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0276.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[277] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[277].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0277.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[278] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[278].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0278.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[279] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[279].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0279.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[280] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[280].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0280.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[281] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[281].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0281.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[282] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[282].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0282.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[283] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[283].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0283.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[284] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[284].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0284.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[285] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[285].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0285.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[286] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[286].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0286.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[287] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[287].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0287.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[288] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[288].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0288.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[289] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[289].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0289.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[290] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[290].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0290.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[291] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[291].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0291.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[292] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[292].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0292.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[293] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[293].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0293.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[294] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[294].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0294.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[295] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[295].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0295.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[296] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[296].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0296.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[297] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[297].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0297.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[298] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[298].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0298.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[299] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[299].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0299.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[300] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[300].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0300.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[301] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[301].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0301.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[302] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[302].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0302.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[303] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[303].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0303.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[304] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[304].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0304.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[305] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[305].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0305.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[306] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[306].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0306.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[307] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[307].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0307.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[308] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[308].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0308.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[309] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[309].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0309.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[310] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[310].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0310.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[311] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[311].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0311.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[312] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[312].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0312.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[313] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[313].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0313.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[314] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[314].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0314.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[315] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[315].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0315.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[316] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[316].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0316.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[317] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[317].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0317.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[318] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[318].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0318.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[319] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[319].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0319.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[320] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[320].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0320.png";
+                
+           t.innerHTML = "";
+        }
+        
+        function tick_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000()
+        {
+           if (frame_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000 > num_images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000 - 1)
+               frame_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000 = 0;
+        
+           document.name_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000.src = images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[frame_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000].src;
+           frame_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000 += 1;
+           tt = setTimeout("tick_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000()", interval_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+        }
+        
+        function startup_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000()
+        {
+           preload_images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000();
+           frame_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000 = 0;
+           setTimeout("tick_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000()", interval_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+        }
+        
+        function stopit_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000()
+        { clearTimeout(tt); }
+        
+        function restart_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000()
+        { tt = setTimeout("tick_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000()", interval_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000); }
+        
+        function slower_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000()
+        { interval_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000 = interval_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000/0.7; }
+        
+        function faster_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000()
+        { interval_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000 = interval_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000*0.7; }
+        
+        // --->
+        </script>
+        
+        <form>
+        &nbsp;
+        <input type="button" value="Start movie" onClick="startup_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000()">
+        <input type="button" value="Pause movie" onClick="stopit_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000()">
+        <input type="button" value="Restart movie" onClick="restart_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000()">
+        &nbsp;
+        <input type="button" value="Slower" onClick="slower_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000()">
+        <input type="button" value="Faster" onClick="faster_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000()">
+        </form>
+        
+        <p><div ID="progress"></div></p>
+        <img src="http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0000.png" name="name_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000" border=2/>
 
 
 
-.. raw:: html
-        
-        <iframe width="500" height="278" src="http://player.vimeo.com/video/55562330" frameborder="0" allowfullscreen></iframe>
-        
-        <em>CFD.</em>
-        
+
+.. admonition:: Recommendations
+
+   It is challenging to write robust Doconce code with movies.
+   The recommended formats in HTML are MP4, WebM, and Ogg. One should
+   preferably make all three. These also works in reST and Sphinx.
+   
+   The filename generation works very well in LaTeX, while true movie formats
+   pose big challenges. On Linux systems, the ``media9``
+   does not work well because a proper Flash player for embedding in
+   the PDF file is not always available. The ``movie15`` package also leads
+   to problems because Acrobat Reader depends on an external player to
+   show the files, and the correct plugins to launch players with support
+   for a given format are not trivial to install. Even the plain `h`run:file`_`
+   command relies on an external player and not all formats will be
+   supported on a given computer.
+   
+   To have really robust code, use filename generators and not movie files::
+   
+   
+           MOVIE: [../experiments/frame_*.png]
+   
+   
+   One can, of course, write flexible Doconce code and decide at run time
+   if HTML output should have movie files or filename generators.
+   A relevant snippet using Mako is::
+   
+   
+           % FORMAT in ("latex", "pdflatex") or HTMLMOVIE == "files":
+           MOVIE: [../experiments/frame_*.png]
+           
+           % else:
+           MOVIE: [../experiments/movie.ogg]
+           
+           % endif
+   
+   With the ``-DHTMLMOVIE=files`` flag, animation of individual files will
+   be performed, while any other value than ``files`` leads to
+   use of the ``movie.ogg`` in all but LaTeX formats. In HTML one will try
+   to load ``movie.mp4`` (if it exists) and then ``movie.webm`` (if it exists)
+   and then finally ``movie.ogg``.
+   
+   There is no way to control the number of frames per second in
+   LaTeX animations based on filename generators such as ``myframes*.png``.
+   However, with a little auto editing in a script one can control
+   the frame rates of the various movies. The rate is specified as ``2``
+   in lines on the form::
+   
+   
+           \begin{animateinline}[controls,loop]{2} % frames: f000.png -> f098.png
+   
+   Setting the rate to 12 in for this particular movie based on the
+   ``f%03.png`` files, the following ``doconce subst`` command does the job
+   in a script::
+   
+   
+           doconce subst ',loop]{2}( .+: f000)' ',loop{12}\g<1>' mydoc.do.txt
+
 
 
 
@@ -2162,6 +3684,40 @@ Another type of special lines starts with ``@@@CODE`` and enables copying
 of computer code from a file directly into a verbatim environment, see
 the section `Blocks of Verbatim Computer Code`_ below.
 
+Inserting the Output from Operating System Commands
+---------------------------------------------------
+
+When Doconce is used to document computer program and results from
+computer code it is important to ensure that the document contains
+the latest version of the code and the corresponding output.
+The former is handled by the ``@@@CODE`` directive, while the latter
+has its own directive ``@@@OSCMD``. The syntax reads::
+
+
+        @@@OSCMD cmd
+
+where ``cmd`` is any text that can be run in the operating system.
+The output is copied into the Doconce source. For example::
+
+
+        @@@OSCMD python -c 'print "Hello,\nWorld!"'
+
+results in::
+
+
+        Terminal> python -c 'print "Hello,\nWorld!"'
+        Hello,
+        World!
+
+
+There is a command-line option ``--os_prompt=`` that can be used to
+set the (terminal) prompt that prefixes the command:
+
+ * ``--os_prompt=None`` results in no prompt, just the command.
+
+ * ``--os_prompt=nocmd`` results in no prompt and no command, just the output.
+
+ * ``--os_prompt=Terminal>`` is the default setting (as in the example above).
 
 .. _inline:tagging:
 
@@ -2172,6 +3728,9 @@ Doconce supports tags for *emphasized phrases*, **boldface phrases**,
 and ``verbatim text`` (also called type writer text, for inline code),
 <font color="blue">colored words</font>,
 plus LaTeX/TeX inline mathematics, such as v = sin(x).
+Links are easy to define, either with a `text <http://google.com>`_ or
+just a plain `<http://google.com>`_.
+Also non-breaking space (to avoid linebreak) can be specified.
 
 Emphasized Words
 ~~~~~~~~~~~~~~~~
@@ -2345,6 +3904,109 @@ resulting in the link `<manual.html>`_.
 .. adjusted.)
 
 
+Quotes
+~~~~~~
+
+Quotations employ either the emphasized font or double quotation marks.
+In the latter case, one should not use the character ``"`` but rather
+the (LaTeX-inspired) construction with double backticks and two single
+quotes::
+
+
+        This is a sentence with ``words to be quoted''.
+
+To candidates for find double quotes that should be transferred to the above
+type of quotation (which is a common mistake),
+one can run a regular expression search like::
+
+
+        Terminal> find . -name '*.do.txt' -exec grep -E \
+                  '[^("]"[A-Za-z0-9 ,]+" *[^:`)"]' {} \; -print
+
+This search may give many false hits as double quotes are frequently
+used in computer code and preprocessor instructions (URLs and hyperlinks
+should not give hits in the above regular expressions).
+
+
+Non-Breaking Space
+~~~~~~~~~~~~~~~~~~
+
+The non-breaking space character is tilde::
+
+
+        Here comes a long line with a specification of a number with unit at the end,
+        which is an example that requires a "non-breaking space character":
+        "http://en.wikipedia.org/wiki/Non-breaking_space": 7.4~km is traveled
+        in~$7.4/5.5\approx 1.345$~s. (Computer code, where the tilde has a
+        meaning, as in `y = ~x`, is not affected. The non-breaking character only
+        works between characters, numbers, and the math dollar sign.)
+
+This is rendered as
+
+
+..
+
+    Here comes a long line with a specification of a number with unit at the end,
+    which is an example that requires a `non-breaking space character <http://en.wikipedia.org/wiki/Non-breaking_space>`_: 7.4 |nbsp| km is traveled
+    in |nbsp| 7.4/5.5\approx 1.345 |nbsp| s. (Computer code, where the tilde has a
+    meaning, as in ``y = ~x``, is not affected. The non-breaking character only
+    works between characters, numbers, and the math dollar sign.)
+
+
+
+Footnotes
+~~~~~~~~~
+
+Typesetting of footnotes employs a common email or Extended Markdown syntax::
+
+
+        Footnotes are typeset according to the output format[^typesetting].
+        The syntax is optional spaces, opening bracket, hat,
+        a name without spaces [^remedy-for-name-with-spaces], and closing
+        bracket. The logical name of the footnote is not used in LaTeX,
+        HTML, reStructuredText, or Sphinx, because these languages employ
+        numbered footnotes. Other formats employ the logical name.
+        
+          [^typesetting]: Typesetting of the footnote depends on the format.
+        Plain text does nothing, LaTeX removes the
+        definition and inserts the footnote as part of the LaTeX text.
+        reStructuredText and Sphinx employ a similar type of typesetting
+        as Extended Markdown and Doconce, and in HTML we keep the same
+        syntax, just displayed properly in HTML.
+        
+        Footnotes are preferably defined after the paragraph they are used.
+        The definition is the footnote syntax (some optional space, bracket,
+        hat, name, bracket) followed by colon and a text.
+        
+        [^remedy-for-name-with-spaces]: Just put in dashes or underscores in
+        case of spaces.
+
+The text above looks as follows.
+
+Footnotes are typeset according to the output format [#typesetting]_.
+The syntax is optional spaces, opening bracket, hat,
+a name without spaces [#remedy-for-name-with-spaces]_, and closing
+bracket. The logical name of the footnote is not used in LaTeX,
+HTML, reStructuredText, or Sphinx, because these languages employ
+numbered footnotes. Other formats employ the logical name.
+
+.. [#typesetting] Typesetting of the footnote depends on the format.
+   Plain text does nothing, LaTeX removes the
+   definition and inserts the footnote as part of the LaTeX text.
+   reStructuredText and Sphinx employ a similar type of typesetting
+   as Extended Markdown and Doconce, and in HTML we keep the same
+   syntax, just displayed properly in HTML.
+
+
+Footnotes are preferably defined after the paragraph they are used.
+The definition is the footnote syntax (some optional space, bracket,
+hat, name, bracket) followed by colon and a text.
+
+.. [#remedy-for-name-with-spaces] Just put in dashes or underscores in
+   case of spaces.
+
+
+
 Inline Comments
 ~~~~~~~~~~~~~~~
 
@@ -2371,6 +4033,37 @@ All such comments can easily be removed from the ``.do.txt`` file
 Inline comments are typeset in a simple way (boldface name and the
 comment in parenthesis), but in LaTeX very visible color boxes
 are used (via the ``todonotes`` package).
+
+Forced Line Breaks
+~~~~~~~~~~~~~~~~~~
+
+By ending a line with ``<linebreak>`` the output format has a forced
+linebreak at this point. This can be used to typeset poems,
+songs (if not in a verbatim block), or the origin of quotes.
+Here is an example::
+
+
+        !bquote
+        *Program writing is substantially more demanding than book
+        writing. Why is it so? I think the main reason is that a larger
+        attention span is needed when working on a large computer program
+        than when doing other intellectual tasks.* <linebreak>
+        Donald Knuth cite[p. 18]{Knuth85}, computer scientist, 1938-.
+        !equote
+
+is rendered as
+
+
+..
+
+    *Program writing is substantially more demanding than book
+    writing. Why is it so? I think the main reason is that a larger
+    attention span is needed when working on a large computer program
+    than when doing other intellectual tasks.* 
+    
+    | Donald Knuth [Ref1]_ (p. 18), computer scientist, 1938-.
+
+
 
 
 Inline Mathematics
@@ -2478,60 +4171,287 @@ Generalized Cross-Referencing
 -----------------------------
 
 Sometimes a series of individual documents may be assembled to one
-large document. The assembly impacts how references to sections
-are written: when referring to a section in the same document, a label
-can be used, while references to sections in other documents are
-written differently, sometimes involving a link (URL) and a citation.
-Especially if both the individual documents and the large assembly document
-are to exist side by side, a flexible way of referencing is needed.
-For this purpose, Doconce offers *generalized references* which allows
-a reference to have two different formulations, one for internal
-references and one for external references. Since LaTeX supports
-references to labels in external documents via the ``xr`` package,
-the generalized references in Doconce has a syntax that may utilize
-the ``xr`` feature in LaTeX.
+large document, typically a book.
+In the book one wants to make cross references between chapters
+and sections, while these become references to external documents
+when the chapters (or sections) are compiled as stand-alone
+documents. For example, one can in a Doconce file ``file1.do.txt``
+have text like::
 
+
+        ...as shown in Section ref{sec:eqs}.
+
+with `` defined in another file ``file2.do.txt``.
+If ``file1.do.txt`` and ``file2.do.txt`` are combined to a single
+document, the reference is treated correctly, but if ``file1.do.txt``
+is compiled as a single document, the label ``sec:eqs`` becomes
+undefined. Then one would instead write::
+
+
+        ...as shown in the document "Mathematical Equations":
+        "http://some.net/doc/matheqs.html" cite{math_eqs_2020}.
+
+However, LaTeX has functionality for referring to labels
+in external documents: these work fine when the ``xr`` package
+is used and the external documents are listed as
+``externaldocument{name}``. In that case, we would write
+the above reference as::
+
+
+        \externaldocument{file2}
+        ...
+        ...as shown in Section ref{sec:eqs} in cite{math_eqs_2020}.
+
+
+To treat all these cases simultanesouly, Doconce
+features *generalized references* which allows
+a reference to have different formulations, depending on whether
+the label is present in the document or is present in an
+external document.
 The syntax of generalized references reads::
 
 
         ref[internal][cite][external]
 
-If all ``label`_` references in the text ``internal`` are references
-to labels in the present document, the above ``ref`` command is replaced
-by the text ``internal``. Otherwise, if cite is non-empty and the format
-is ``latex`` or ``pdflatex`` one assumes that the references in ``internal``
-are to external documents declared by a comment line ``#
-Externaldocuments: testdoc, mydoc`` (usually after the title, authors,
-and date). In this case the output text is ``internal cite`` and the
-LaTeX package ``xr`` is used to handle the labels in the external documents.
-If none of the two situations above applies, the ``external``
-text will be the output.
+If all ``label`_` references in the text ``internal`` are
+to labels defined in the Doconce document, the
+generalized reference becomes the text ``internal``.
+If one or more labels are not present in the document and
+``latex`` or ``pdflatex`` is output format, the generalized reference becomes the
+text ``internal`` plus ``cite``, while for all other formats the
+text in ``external`` is used.
 
-Here is an example on a specific generalized reference::
+The example above can now be written as the generalized reference::
+
+
+        ...as shown in ref[Section ref{sec:eqs}][ in cite{math_eqs_2020}][
+        the document "Mathematical Equations":
+        "http://some.net/doc/matheqs.html" cite{math_eqs_2020}].
+
+When `` is found in the current Doconce document,
+the generalized reference becomes::
+
+
+        Section ref{sec:eqs}
+
+If not, and ``latex`` or ``pdflatex`` is output, the reference becomes::
+
+
+        Section ref{sec:eqs}] in cite{math_eqs_2020}
+
+while in all other cases the reference becomes::
+
+
+        the document "Mathematical Equations":
+        "http://some.net/doc/matheqs.html" cite{math_eqs_2020}
+
+
+For the reference to a label in an external document
+to work in the LaTeX case it is required to list this
+document in the Doconce file as::
+
+
+        # Externaldocuments: file2
+
+Several external documents can be listed with comma as delimiter::
+
+
+        # Externaldocuments: file2, file3, myfile
+
+on *a single line*. The ``Externaldocuments`` comment leads to use
+of the ``xr`` package and insertion of ``\externaldocument{file2}``
+in the LaTeX output file. It is a good habit to place
+the ``Externaldocument`` comment after the title, author, and date.
+
+Very often a reference to a chapter in a book becomes just
+a reference to a complete document, not a specific section,
+if chapters are compiled individually. For ``latex`` and ``pdflatex``
+output one would then do a reference `the chapter `ch:eqs`_`
+as just ``[Ref2]_``. That is, one would just use
+the ``cite`` text and not ``internal`` plus ``cite``. This is enabled
+by writing the generalized reference with ``refch`` instead of
+``ref``::
+
+
+        ...as shown in refch[Chapter ref{ch:eqs}][cite{eqs_doc_2008}][
+        the document "Some Equations": "http://some.net/someeqs/"].
+
+
+The ``doconce ref_external`` command will read all the labels in the
+external documents listed in the ``Externaldocuments:`` comment
+and use the publish file of the current document to automatically
+generate substitution commands that translates ordinary references
+to generalized references. For example, ``doconce ref_external file1``
+will find the reference::
+
+
+        ......as shown in Section ref{sec:eqs}.
+
+as a reference to an label ``sec:eqs`` defined in ``file2``, grab
+the title of ``file2.do.txt`` and find the bibliographic data in
+the publish file and make a substitution command::
+
+
+        doconce subst "Section\s+ref{sec:eqs}" "..." $files
+
+where "..." is the generalized reference as shown in the
+examples above.
+In other words, with ``doconce ref_external`` one can automatically
+generate generalized references between, for example, chapters in
+a book that exist as stand-alone documents.
+
+
+.. warning::
+    Generalized references to equations work well in LaTeX, but
+    not in other formats as one cannot resolve the equation number
+    in the external document. It is then better to write different
+    text using the ``FORMAT`` variable in Mako::
+    
+    
+            % if FORMAT in ("pdflatex", "latex"):
+            By combining ref[(ref{eqs:g1})-(ref{eqs:g4})][ in cite{some_doc}][
+            dummy] we can derive the expression ...
+            % else:
+            One can from cite{some_doc} derive the expression
+            % endif
+    
+    The ``doconce ref_external`` tool generates an ``external`` text
+    in case of references to equations that says
+    "reference to specific **equations** (label eqs:g1 and eqs:g4)
+    in external document "name": "link" is not recommended".
+    One can then search for this text and make a Mako if-else rewrite
+    as shown above.
+
+
+
+
+
+.. admonition:: Limited support
+
+   The ``doconce ref_external`` tool cannot correctly handle references
+   to a range of sections like::
+   
+   
+           Sections ref{mydoc:sec1}-ref{mydoc:sec2}
+   
+   The automatically generated generalized references should always
+   be manually checked and edited.
+
+
+
+
+A Worked Example
+~~~~~~~~~~~~~~~~
+
+Here is an example on a specific working generalized reference where
+the LaTeX output also has a hyperlink::
 
 
         As explained in
         ref[Section ref{subsec:ex}][in "Langtangen, 2012":
         "http://hplgit.github.io/doconce/test/demo_testdoc.html#subsec:ex"
-        cite{testdoc:12}][a "section": "http://hplgit.github.io/doconce/test/demo_testdoc.html#subsec:ex" in
-        the document "A Document for Testing Doconce": "http://hplgit.github.io/doconce/test/demo_testdoc.html"
-        cite{testdoc:12}], Doconce documents may include movies.
+        cite{Doconce:test}][a "section":
+        "http://hplgit.github.io/doconce/test/demo_testdoc.html#subsec:ex" in
+        the document "A Document for Testing Doconce":
+        "http://hplgit.github.io/doconce/test/demo_testdoc.html"
+        cite{Doconce:test}], Doconce documents may include tables.
 
-In LaTeX, this becomes something like::
+With ``latex`` or ``pdflatex`` as output, this translates to::
+
+
+        As explained in
+        Section ref{subsec:ex}, Doconce documents may include tables.
+
+if the label ``{subsec:ex}`` appears in the present Doconce source, and
+otherwise::
+
+
+        As explained in
+        Section ref{subsec:ex} in "Langtangen, 2012":
+        "http://hplgit.github.io/doconce/test/demo_testdoc.html#subsec:ex"
+        cite{Doconce:test}, Doconce documents may include tables.
+
+The latter Doconce code is translated to the following
+LaTeX code::
 
 
         As explained in
         Section~\ref{subsec:ex} in
         \href{{http://hplgit.github.io/doconce/...}}{Langtangen, 2012}
-        \cite{testdoc:12}, Doconce documents may include movies.
+        \cite{Doconce:test}, Doconce documents may include tables.
 
-Note that there is a specific numbered reference to an external
-document, if ``subsec:ex`` is not a label in the present document,
-and that we add a citation in the usual way, but also include
-a link to the document using the name of the other or some other
-relevant link text. The link can be the same or different from
-links used in the "external" part of the reference (LaTeX cannot
-have links to local files, so a complete URL must be used).
+In a format different from ``latex`` and ``pdflatex``, the effective Doconce
+text becomes::
+
+
+        As explained in
+        a "section":
+        "http://hplgit.github.io/doconce/test/demo_testdoc.html#subsec:ex" in
+        the document "A Document for Testing Doconce":
+        "http://hplgit.github.io/doconce/test/demo_testdoc.html"
+        cite{Doconce:test}, Doconce documents may include tables.
+
+The rendered text in the current format becomes
+
+
+..
+
+    As explained in
+    a `section <http://hplgit.github.io/doconce/test/demo_testdoc.html#subsec:ex>`_ in
+    the document `A Document for Testing Doconce <http://hplgit.github.io/doconce/test/demo_testdoc.html>`_
+    [Ref3]_, Doconce documents may include tables.
+
+
+
+A complete "chapter" reference may look like::
+
+
+        As explained in
+        refch[Chapter ref{ch:testdoc}]["Langtangen, 2012":
+        "http://hplgit.github.io/doconce/test/demo_testdoc.html"
+        cite{Doconce:test}][the document
+        "A Document for Testing Doconce":
+        "http://hplgit.github.io/doconce/test/demo_testdoc.html"
+        cite{Doconce:test}], Doconce documents may include tables.
+
+The output now, if ``ch:testdoc`` is not a label in the document,
+becomes in the ``latex`` and ``pdflatex`` case::
+
+
+        As explained in
+        "Langtangen, 2012":
+        "http://hplgit.github.io/doconce/test/demo_testdoc.html"
+        cite{Doconce:test}, Doconce documents may include tables.
+
+That is, the internal reference ``Chapter ...`` is omitted since
+it is not meaningful to refer to an external document as "Chapter".
+The resulting rendered text in the current format becomes
+
+..
+
+    As explained in
+    the document
+    `A Document for Testing Doconce <http://hplgit.github.io/doconce/test/demo_testdoc.html>`_
+    [Ref3]_, Doconce documents may include tables.
+
+
+
+Note that LaTeX cannot
+have links to local files, so a complete URL on the form
+``http://...`` must be used.
+
+
+.. admonition:: Tip
+
+   Use ``doconce ref_external`` to get an overview of the external
+   references in a file. Very often you want to rewrite the text
+   to reduce the amount of external referencing. Remember then
+   to compile your document before running ``doconce ref_external``
+   again since the command applies the compiled files to get information
+   (``tmp_preprocess_*`` or ``tmp_mako_*``) if you use any of the Preprocess
+   or Mako preprocessors.
+
+
 
 
 Index
@@ -2662,16 +4582,24 @@ We use the command::
         cite{key}
 
 to refer to a publication with bibliographic key ``key``.
-Here is an example: [Ref1]_ discussed propagation of
-large destructive water waves, [Ref2]_ gave
-an overview of numerical methods for solvin the Navier-Stokes equations,
+Here is an example: [Ref4]_ discussed propagation of
+large destructive water waves, [Ref5]_ gave
+an overview of numerical methods for solving the Navier-Stokes equations,
 while the use of Backward Kolmogorov equations for analyzing
-random vibrations was investigated in [Ref3]_.
-The book chapter [Ref4]_ contains information on
+random vibrations was investigated in [Ref6]_.
+The book chapter [Ref7]_ contains information on
 C++ software tools for programming multigrid methods. A real retro
-reference is [Ref5]_ about a big FORTRAN package.
+reference is [Ref8]_ about a big FORTRAN package.
 Multiple references are also possible, e.g., see
-[Ref1]_ [Ref4]_.
+[Ref4]_ [Ref7]_.
+
+A LaTeX-style cite command with additional detailed reference is also possible::
+
+
+        cite[details]{key}
+
+for example as in [Ref5]_ (Section 2)
+or [Ref5]_ (Equation (4.2)).
 
 In LaTeX, the ``cite`` command is directly translated to the
 corresponding LaTeX version of the command with a backslash; in reST
@@ -2954,7 +4882,20 @@ one can use the ``!bsubex`` and ``!bsol``
 commands to indicate a subproblem and a solution. In this way, the
 typesetting of the example looks like an exercise equipped with a solution.
 
+List of Exercises, Problems, and Projects
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+Doconce also supports listing all exercises, problems, and projects
+with corresponding page numbers.
+By default, no such listing is enabled. When running ``doconce ptex2tex`` or
+``ptex2tex``, there is a preprocessor variable ``LIST_OF_EXERCISES``
+that can be set to
+
+ * ``toc``: include exercises, problems, and projects as part of
+   the table of contents
+
+ * ``loe``: make a separate list of exercises, problems, and projects,
+   which appears after the table of contents
 
 .. _sec:verbatim:blocks:
 
@@ -3115,7 +5056,7 @@ The first line implies that all lines in the file ``myfile.f`` are
 copied into a verbatim block, typset in a ``!bc Xpro`` environment, where
 ``X`` is the extension of the filename, here ``f`` (i.e., the environment
 becomes ``!bc fpro`` and will typically lead to some Fortran-style
-formatting in Linux and Sphinx).  The
+formatting).  The
 second line has a ``fromto:`` directive, which implies copying code
 between two lines in the code, typset within a !`bc Xcod`
 environment (again, ``X`` is the filename extension, implying the
@@ -3128,6 +5069,13 @@ example above, we copy code from the line matching ``subroutine test``
 (with as many blanks as desired between the two words) and the line
 matching ``C END1`` (C followed by 5 blanks and then the text END1). The
 final line with the "to" text is not included in the verbatim block.
+
+One can also specify the code environment explictly rather than relying
+on the file extension::
+
+
+        @@@CODE somefile.py envir=X fromto: def myfunc@def yourfunc
+
 
 Let us copy a whole file (the first line above)::
 
@@ -3192,13 +5140,21 @@ is easy with::
 
 With only ``fromto:`` this would be impossible.
 
-(Remark for those familiar with ``ptex2tex``: The from-to
+Remark for those familiar with ``ptex2tex``: The from-to
 syntax is slightly different from that used in ``ptex2tex``. When
 transforming Doconce to LaTeX, one first transforms the document to a
 ``.p.tex`` file to be treated by ``ptex2tex``. However, the ``@@@CODE`` line
 is interpreted by Doconce and replaced by the mentioned
 pro or cod environment which are defined in the ``ptex2tex`` configuration
-file.)
+file.
+
+Remark for those familiar with the ``listings`` package in LaTeX: the
+``listing`` package can copy code from files, but snippets must be
+specified through exact line numbers. The ``@@@CODE`` directive
+above works with regular expressions which are much less sensitive
+to edits of the source code file than the line numbers.
+Moreover, copy of code from file works in Dococe across formats
+(HTML, Sphinx, Markdown, etc.).
 
 
 .. _mathtext:
@@ -3349,7 +5305,8 @@ Here are a few examples::
         !enotice
         
         !bblock This is a block.
-        A block has never any icon.
+        A block has never any icon. It is mostly used in slides
+        and give the text block effect in LaTeX beamer.
         !eblock
         
         !bnotice Going deeper
@@ -3414,13 +5371,28 @@ In ``rst`` and ``sphinx`` one applies the native admonitions, but
 in ``sphinx`` the ``automake_sphinx.py`` script manipulates the HTML
 file to set a gray background for all admonitions.
 In ``html`` one has a command-line argument ``--html_admon`` that
-can be set to different styles: ``--html_admon=white`` for
-white background and small icons, ``--html_admon=gray`` for
-larger icons with gray background and small font, ``--html_admon=yellow``
-and ``--html_admon=apricot``
-works as the ``gray`` style, but the color is different.
-With ``--html_admon=colors`` one gets quite bright colors
-as backgrounds for the different admonitions.
+can be set to different styles:
+
+ * ``--html_admon=gray`` for
+   icons with gray background and small font,
+
+ * ``--html_admon=yellow``
+   and ``--html_admon=apricot`` are similar,
+   but the icons and colors are different,
+
+ * ``--html_admon=colors`` has quite bright colors
+   as backgrounds for the different admonitions,
+
+ * ``--html_admon=lyx``
+   gives a white background and small icons,
+
+ * ``--html_admon=paragraph`` results in a simple paragraph with the
+   admon title as heading.
+
+The options ``--html_admon_bg_color=...`` and ``--html_admon_bd_color=...``
+can be used to override the default background and boundary frame colors
+of the admon styles (respectively). These options have only effect
+for the ``apricot``, ``yellow``, and ``gray`` styles.
 
 Some recommended combinations for admonitions in HTML are
 
@@ -3442,8 +5414,8 @@ icon (defined in ``vagrant.css``), while the others are yellow (defined
 in ``twitter_bootstrap.css``). The ``--html_admon`` color has no effect
 for the ``vagrant`` style.
 
-In ``latex`` and ``pdflatex``, the type of admonition is configured in the
-``.p.tex`` file through the ``ADMON`` preprocessor variable.
+In ``latex`` and ``pdflatex``, the type of admonition style is set by
+the command-line option ``--latex_admon=``.
 Several values are available:
 
  * ``paragraph`` is the simplest type of admonition and typeset
@@ -3454,11 +5426,11 @@ Several values are available:
 
  * ``colors2`` is like ``colors1`` but the text is wrapped around the icon.
 
- * ``graybox1`` is the default and gives rounded gray boxes with a potential
-   title and no icon.
+ * ``mdfbox`` is the default and gives rounded (gray) boxes with a potential
+   title and no icon (using the very flexible ``mdframed`` packaged in LaTeX)
 
  * ``graybox2`` has square corners, gray background, and is narrower
-   than ``graybox1``. One special feature of ``graybox2`` is the summary
+   than ``mdfbox``. One special feature of ``graybox2`` is the summary
    admon, which has a different look with horizontal rules only,
    and for A4 format, the summary box is half of the text width and
    wrapped with running text around (if it does not contain verbatim text,
@@ -3466,9 +5438,81 @@ Several values are available:
    summary box is effective in proposals to disperse small paragraphs
    of key points around.
 
- * ``graybox3`` has icons and a light gray background.
+ * ``grayicon`` has icons and a light gray background.
 
- * ``yellowbox`` has icons and a light yellow background.
+ * ``yellowicon`` has icons and a light yellow background.
+
+There is also an option ``--latex_admon_color=...`` that can be used
+to override the default color. Values are either saturated colors
+like ``gray!10`` or an RGB tuple ``0.95,0.91,0.97``. The chosen color
+replaces all default colors for all admon styles except ``paragraph``.
+For example, an oval white box is produced by ``--latex_admon=mdfbox``
+and ``--latex_admon_color=white``.
+
+The Box Environment
+~~~~~~~~~~~~~~~~~~~
+
+A plain box without any title or colored background,
+just a rectangular frame, is also
+available. The syntax goes like::
+
+
+        !bbox
+        !bt
+        \[ \nabla\cdot\bm{u} = 0  \quad\hbox{(mass balance)}\]
+        !et
+        !ebox
+
+resulting in
+
+
+.. The below box could be typeset as .. admonition: Attention
+   but we have decided not to do so (the box formatting is just ignored)
+..
+
+
+        \[ \nabla\cdot\bm{u} = 0\quad\hbox{(mass balance)}\]
+
+
+Admonitions are usually used to typeset something that should be distinct
+from the running text: a warning, a remark, a notification, a question,
+a summary, while a box is often used to highlight a key finding
+in the running text: an equation, a hypothesis, a theorem, a
+rule, or a conclusion.
+
+Typesetting of Algorithms
+-------------------------
+
+Doconce has no support for typesetting of algorithms, while LaTeX
+has quite sophisticated support. LaTeX writes need some strategy with
+dealing with algorithms in Doconce: they should be sophisticated
+when the output is in LaTeX and they should be readable when the
+output is in other formats that have no native support for
+algorithms.
+
+The simplest solution is to use the preprocessor (Preprocess or Mako)
+to allow different solutions for different formats.
+There are basically three typesetting styles available: LaTeX
+algorithm environments, pseudo code in a verbatim block, and
+a nested list. A preprocessor variable, say ``ALG`` can be used
+to select the typesetting. With Mako we can write::
+
+
+        % if ALG == 'latex':
+        # Write native LaTeX code for the algorithm
+        % elif ALG == 'code':
+        # Write pseudo code in (e.g.) a python-like style
+        !bc pycode
+        if feature in element:
+        ...
+        !ec
+        % elif ALG == 'list':
+        # Use lists to express the algorithm
+          o if this element has the feature:
+            * ...
+        % endif
+
+
 
 Preprocessing Steps
 -------------------
@@ -3703,26 +5747,26 @@ the Doconce Editing Mode.
 The major advantage with the Doconce Editing Mode in Emacs is that
 many keyboard shortcuts are defined:
 
-==================================  ==================================  
-            Emacs key                             Action                
-==================================  ==================================  
-Ctrl+c f                            figure                              
-Ctrl+c v                            movie/video                         
-Ctrl+c h1                           heading level 1 (section/h1)        
-Ctrl+c h2                           heading level 2 (subsection/h2)     
-Ctrl+c h3                           heading level 2 (subsection/h3)     
-Ctrl+c hp                           heading for paragraph               
-Ctrl+c me                           math environment: !bt equation !et  
-Ctrl+c ma                           math environment: !bt align !et     
-Ctrl+c ce                           code environment: !bc !ec           
-Ctrl+c cf                           code from file: @@@CODE             
-Ctrl+c table2                       table with 2 columns                
-Ctrl+c table3                       table with 3 columns                
-Ctrl+c table4                       table with 4 columns                
-Ctrl+c exer                         exercise outline                    
-Ctrl+c slide                        slide outline                       
-Ctrl+c help                         print this table                    
-==================================  ==================================  
+==========================================  ==========================================  
+                Emacs key                                     Action                    
+==========================================  ==========================================  
+Ctrl+c f                                    figure                                      
+Ctrl+c v                                    movie/video                                 
+Ctrl+c h1                                   heading level 1 (section/h1)                
+Ctrl+c h2                                   heading level 2 (subsection/h2)             
+Ctrl+c h3                                   heading level 2 (subsection/h3)             
+Ctrl+c hp                                   heading for paragraph                       
+Ctrl+c me                                   math environment: ``!bt`` equation ``!et``  
+Ctrl+c ma                                   math environment: ``!bt`` align ``!et``     
+Ctrl+c ce                                   code environment: ``!bc`` code ``!ec``      
+Ctrl+c cf                                   code from file: ``@@@CODE``                 
+Ctrl+c table2                               table with 2 columns                        
+Ctrl+c table3                               table with 3 columns                        
+Ctrl+c table4                               table with 4 columns                        
+Ctrl+c exer                                 exercise outline                            
+Ctrl+c slide                                slide outline                               
+Ctrl+c help                                 print this table                            
+==========================================  ==========================================  
 
 Typing ``Ctrl+c help`` prints the above table in Emacs. Try out
 the different shortcuts and see how handy they are in learning
@@ -3899,6 +5943,319 @@ Just a preliminary sketch of some Mako code (next example is better!)::
         <%doc/>
 
 
+One can use Mako to extend the Doconce syntax. Two examples are given next.
+
+.. _manual:tables:wfigs:
+
+Example: Extending Tables to Handle Figures
+-------------------------------------------
+
+Doconce tables cannot contain figures, since figures must appear on
+a single line with the special syntax ``FIGURE: [file, ...]``.
+What if you want a table of thumbnail figures with hyperlinks?
+
+Solution for LaTeX and HTML
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+We first restrict the attention to LaTeX and HTML. In those cases
+we can create an ordinary table and insert a call to a Mako
+function in cells in the table to return the proper LaTeX or
+HTML code for displaying a figure.
+
+The Mako call syntax in a cell is decided to be
+``${tfig('080')}``, which insert the figure ``mov/wave_frames/frame_0080.png``.
+A 3x3 table of figures then look like::
+
+
+        |-------------------------------------------------|
+        |               |                |                |
+        |-------c---------------c----------------c--------|
+        |${tfig('080')} | ${tfig('085')} | ${tfig('090')} |
+        |${tfig('095')} | ${tfig('100')} | ${tfig('105')} |
+        |${tfig('110')} | ${tfig('115')} | ${tfig('120')} |
+        |-------------------------------------------------|
+
+We do not want a heading, just a grid of figures, but a heading is
+required in Doconce figures, so the solution is to provide
+empty column names in the heading. This solution
+gives acceptable results in HTML and LaTeX.
+
+The Mako function can be a plain Python function::
+
+
+        <%
+        def tfig(fileno):
+            p = 'mov/wave_frames/frame_0' + fileno + '.png'  # path
+            if FORMAT in ("latex", "pdflatex"):
+                text = r'\includegraphics[width=2cm]{%s}' % p
+            elif FORMAT == "html":
+                text = '<a href="%s"><img src="%s" width="300"></a>' % (p, p)
+            else:
+                text = '"`%s`": "%s"' % (fileno, p)  # plain link
+            return text
+        %>
+
+Note that for other formats than LaTeX and HTML we just return a link to
+the figure.
+
+
+.. note::
+   A corresponding solution
+   for Sphinx will not work because inline figures in Sphinx has
+   a syntax with pipe symbols ('|') that interfer with the
+   column separator in tables in Doconce. Returning the HTML
+   code in case of Sphinx will just display that HTML code
+   in the cells, not the rendered HTML code. A solution that
+   includes Sphinx is provided later.
+
+
+
+
+The resulting table is displayed below.
+
+.. @@@FIGTABLE 3x3 080 085 090 095 100 105 110 115 120
+
+
+.. Cannot just have the Mako code here and generate the table
+
+.. because this manual cannot be run with Mako (--no_mako
+
+.. is used in make.sh).
+
+.. The code below is generated by having the Mako function
+
+.. and table in a separate file _figtable.do.txt and then
+
+.. manually generating the various formats and inserting
+
+.. them here.
+
+
+=======================================  =======================================  =======================================  
+                                                                                                                           
+=======================================  =======================================  =======================================  
+`080 <mov/wave_frames/frame_0080.png>`_  `085 <mov/wave_frames/frame_0085.png>`_  `090 <mov/wave_frames/frame_0090.png>`_  
+`095 <mov/wave_frames/frame_0095.png>`_  `100 <mov/wave_frames/frame_0100.png>`_  `105 <mov/wave_frames/frame_0105.png>`_  
+`110 <mov/wave_frames/frame_0110.png>`_  `115 <mov/wave_frames/frame_0115.png>`_  `120 <mov/wave_frames/frame_0120.png>`_  
+=======================================  =======================================  =======================================  
+
+Generating the Entire Table
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The specific structure of this table also suggest using Mako
+to generate the entire table::
+
+
+        <%
+        def generate_table(start, end, step, no_of_columns):
+            # Heading
+            text = ''
+            horizontal_rule = '|----|\n'
+            text += horizontal_rule
+            text += '|  '*no_of_columns + '|\n'
+            text += horizontal_rule
+            fig_counter = 0
+            for counter in range(start, end+1, step):
+                fig_counter += 1
+                text += '| ' + tfig('%03d' % counter) + ' '
+                if fig_counter % no_of_columns == 0:
+                    text += '|\n'
+            text += horizontal_rule
+            return text
+        %>
+        
+        ${generate_table(80, 120, 5, 3)}
+
+The result is a table like the one above, except that the horizontal rules
+and the heading are very short lines (but this is legal syntax -
+it just does not look appealing in the Doconce source).
+
+Generating the Entire Table in a Native Format via Mako
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+To allow Sphinx and other formats, it is best to generate the entire
+table. This can be done either by a Mako function or as a post
+process after Doconce has created the output file. We show the Mako
+solution here.
+
+
+.. admonition:: Tip
+
+   A pure Python function Mako is easiest to develop in a seperate
+   Python program file because Python has better error messages
+   than Mako. Also, Python has debugging facilities that make the
+   development of the code much more efficient than writing in Mako.
+   When the Python function works, it can be inserted in the Doconce
+   file inside the Mako directives ``<%`` and ``%>``.
+
+
+
+
+The Mako function for generating the entire table in LaTeX, HTML,
+and Sphinx format goes as follows::
+
+
+        <%
+        def generate_native_table(start, end, step, no_of_columns):
+            text = ''
+            # Heading
+            if FORMAT in ("latex", "pdflatex"):
+                text += r"""\begin{quote}\begin{tabular}{%s}
+        \hline
+         \\
+        \hline
+        """ % ('c'*no_of_columns)
+            elif FORMAT in ("sphinx", "rst", "html"):
+                text += '<p><table border="1">\n<tr>'
+            fig_counter = 0
+            latex_columns = []
+            for counter in range(start, end+1, step):
+                fig_counter += 1
+                if FORMAT in ("latex", "pdflatex"):
+                    latex_columns.append(r'\includegraphics[width=2cm]'\
+                            '{mov/wave_frames/frame_%04d.png}\n' % counter)
+                elif FORMAT in ("sphinx", "rst", "html"):
+                    text += '<td align="center"> '\
+                    '<a href="mov/wave_frames/frame_%04d.png">'\
+                    '<img src="mov/wave_frames/frame_%04d.png" width="300">'\
+                    '</a> </td>\n' % (counter, counter)
+        
+                if fig_counter % no_of_columns == 0:  # new row
+                    if FORMAT in ("latex", "pdflatex"):
+                        text += '   ' + ' & '.join(latex_columns)
+                        if counter != end:
+                            text += r'\\' + '\n'
+                        latex_columns = []
+                    elif FORMAT in ("sphinx", "rst", "html"):
+                        text += '</tr>\n'
+                        if counter != end:
+                            text += '<tr>\n'  # begin new row
+            # Footer
+            if FORMAT in ("latex", "pdflatex"):
+                text += r"""\hline
+        \end{tabular}\end{quote}
+        """
+            elif FORMAT in ("sphinx", "rst", "html"):
+                text += '</table>\n'
+            if FORMAT in ("sphinx", "rst"):
+                # Wrap raw HTML code
+                lines = text.splitlines()
+                text = '\n.. raw:: html\n\n'
+                for line in lines:
+                    text += '    ' + line + '\n'
+                text += '\n'
+            return text
+        %>
+        
+        ## Example on call in Doconce source
+        ${generate_native_table(80, 120, 5, 3)}
+
+One can easily add support for various other formats, such as ``pandoc``,
+``gwiki``, ``mwiki``, etc.
+The output in the current format is shown below.
+
+.. begin sphinx-figtable-in-html
+
+.. raw:: html
+
+    <p><table border="1">
+    <tr><td align="center"> <a href="mov/wave_frames/frame_0080.png"><img src="mov/wave_frames/frame_0080.png" width="300"></a> </td>
+    <td align="center"> <a href="mov/wave_frames/frame_0085.png"><img src="mov/wave_frames/frame_0085.png" width="300"></a> </td>
+    <td align="center"> <a href="mov/wave_frames/frame_0090.png"><img src="mov/wave_frames/frame_0090.png" width="300"></a> </td>
+    </tr>
+    <tr>
+    <td align="center"> <a href="mov/wave_frames/frame_0095.png"><img src="mov/wave_frames/frame_0095.png" width="300"></a> </td>
+    <td align="center"> <a href="mov/wave_frames/frame_0100.png"><img src="mov/wave_frames/frame_0100.png" width="300"></a> </td>
+    <td align="center"> <a href="mov/wave_frames/frame_0105.png"><img src="mov/wave_frames/frame_0105.png" width="300"></a> </td>
+    </tr>
+    <tr>
+    <td align="center"> <a href="mov/wave_frames/frame_0110.png"><img src="mov/wave_frames/frame_0110.png" width="300"></a> </td>
+    <td align="center"> <a href="mov/wave_frames/frame_0115.png"><img src="mov/wave_frames/frame_0115.png" width="300"></a> </td>
+    <td align="center"> <a href="mov/wave_frames/frame_0120.png"><img src="mov/wave_frames/frame_0120.png" width="300"></a> </td>
+    </tr>
+    </table>
+
+.. end sphinx-figtable-in-html
+
+
+
+Generating the Entire Table in a Native Format as a Post Process
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Instead of using Mako as shown above, we can invent our own syntax line
+for the table with figures and apply a script to the Doconce output file
+to replace the special line with proper native code.
+We use the same ``generate_native_table`` function as above, but this
+time in a Python script. In the Doconce source we place a line::
+
+
+        @@@FIGTABLE 80 120 5 3
+
+which is meant to generate a table with figures where the numbers
+correspond to arguments in the ``generative_native_table`` function.
+
+Suppose we have run::
+
+
+        Terminal> doconce format sphinx mydoc
+
+In the resulting ``mydoc.rst`` file we have the magic line ``@@@FIGTABLE ...``.
+Such lines can now be processed in our Python script::
+
+
+        # read mydoc.rst into the string filestr
+        pattern = r'@@@FIGTABLE (.+)'
+        def replacement(m):
+            # m is a MatchObject
+            args = m.group(1)
+            # Convert args to a tuple of words with right type
+            args = [eval(arg) for arg in args.split()]
+            text = generate_native_table(*args)
+        
+        filestr = re.sub(pattern, filestr, replacement)
+        # write filestr back to manual.rst
+
+This code makes use of a function for creating the replacement string
+for the ``re.sub`` command and demands a knowledge of regular expression
+syntax and the workings or ``re.sub``. A more plain Python version
+goes like this::
+
+
+        # read mydoc.rst into the string filestr
+        lines = filestr.splitsplines()
+        for i in range(len(lines)):
+            if lines[i].startswith('@@@FIGTABLE'):
+                args = lines[i][10:].strip()
+                # Convert args to a tuple of words with right type
+                args = [eval(arg) for arg in args.split()]
+                text = generate_native_table(*args)
+                lines[i] = text
+        filestr = '\n'.join(lines)  # make one string from all separate lines
+        # write filestr back to manual.rst
+
+
+
+.. admonition:: Recommendation
+
+   This latter way of inserting specialized native text after Doconce
+   has generated the output file is easier than using Mako and usually
+   also safer.
+
+
+
+
+
+.. admonition:: Lesson Learned
+
+   The above examples show different techniques for extending the
+   Doconce capabilities. The ideas are not restricted to Doconce: using
+   Mako as a preprocessing step or inserting "magic" lines that you
+   can later substitute by a script is possible in all types of
+   ASCII-based documents, e.g., LaTeX, Sphinx, and Markdown.
+
+
+
+
 .. _manual:theorem:envir:
 
 Example: Defining a Theorem Environment
@@ -4007,7 +6364,8 @@ Even better, HTML output looks nice as well.
 
 Note that Doconce supports fancy environments for verbatim code via
 the ``ptex2tex`` program with all its flexibility for choosing environments.
-Also ``doconce ptex2tex`` has some flexibility for typesetting computer code.
+Also ``doconce ptex2tex`` has quite some flexibility for typesetting
+computer code.
 
 
 
@@ -4120,35 +6478,61 @@ and Sphinx just typeset the list as a list with keywords.
 References
 ==========
 
+
+.. admonition:: Note
+
+   The references below are just for illustrating and testing citation
+   syntax and not references for explaining parts of the text.
+
+
+
+
 .. [Ref1]
+   **D. E. Knuth**. Theory and Practice,
+   *EATCS Bulletin*,
+   27,
+   pp. 14-21,
+   1985.
+
+.. [Ref2]
+   [Ref2]. **T. H. E. Author**,
+   Some Equations,
+   2008.
+
+.. [Ref3]
+   [Ref3]. **H. P. Langtangen**,
+   A Document for Testing Doconce,
+   `http://hplgit.github.io/doconce/test/demo_testdoc.html <http://hplgit.github.io/doconce/test/demo_testdoc.html>`_.
+
+.. [Ref4]
    **H. P. Langtangen and G. Pedersen**. Propagation of Large Destructive Waves,
    *International Journal of Applied Mechanics and Engineering*,
    7(1),
    pp. 187-204,
    2002.
 
-.. [Ref2]
+.. [Ref5]
    **H. P. Langtangen, K.-A. Mardal and R. Winther**. Numerical Methods for Incompressible Viscous Flow,
    *Advances in Water Resources*,
    25,
    pp. 1125-1146,
    2002.
 
-.. [Ref3]
+.. [Ref6]
    **H. P. Langtangen**. Numerical Solution of First Passage Problems in Random Vibrations,
    *SIAM Journal of Scientific and Statistical Computing*,
    15,
    pp. 997-996,
    1994.
 
-.. [Ref4]
+.. [Ref7]
    **K.-A. Mardal, G. W. Zumbusch and H. P. Langtangen**. Software Tools for Multigrid Methods,
    Advanced Topics in Computational Partial Differential Equations -- Numerical Methods and Diffpack Programming,
    edited by **H. P. Langtangen and A. Tveito**,
    Springer,
    2003.
 
-.. [Ref5]
+.. [Ref8]
    **H. P. Langtangen**. The FEMDEQS Program System,
    *Department of Mathematics, University of Oslo*,
    1989.

@@ -2,11 +2,15 @@
    (https://github.com/hplgit/doconce/)
 
 
+.. |nbsp| unicode:: 0xA0
+   :trim:
+
+
 Doconce: Document Once, Include Anywhere
 ========================================
 
 :Author: Hans Petter Langtangen
-:Date: Dec 1, 2013
+:Date: Mar 29, 2014
 
  * When writing a note, report, manual, etc., do you find it difficult
    to choose the typesetting format? That is, to choose between plain
@@ -90,7 +94,7 @@ the formating. Here are some examples.
   * *Emphasized words* are surrounded by ``*``. **Words in boldface**
     are surrounded by underscores.
 
-  * Words from computer code are enclosed in back quotes and
+  * Words from computer code are enclosed in backticks and
     then typeset ``verbatim (in a monospace font)``.
 
   * Section and paragraph headings are recognied special
@@ -166,7 +170,10 @@ Here is an example of some simple text written in the Doconce format::
         
         Ordinary text looks like ordinary text, and the tags used for
         _boldface_ words, *emphasized* words, and `computer` words look
-        natural in plain text.  Lists are typeset as you would do in email,
+        natural in plain text.  Quotations appear inside double backticks
+        and double single quotes, as in ``this example''.
+        
+        Lists are typeset as you would do in email,
         
           * item 1
           * item 2
@@ -189,15 +196,22 @@ Here is an example of some simple text written in the Doconce format::
         
         References to sections may use logical names as labels (e.g., a
         "label" command right after the section title), as in the reference to
-        Section ref{my:first:sec}.
+        Section ref{my:first:sec}. References to equations such as
+        (ref{myeq1}) work in the same way.
         
+        __Inline comments.__
         Doconce also allows inline comments of the form [name: comment] (with
         a space after `name:`), e.g., such as [hpl: here I will make some
         remarks to the text]. Inline comments can be removed from the output
         by a command-line argument (see Section ref{doconce2formats} for an
         example).
         
-        Tables are also supperted, e.g.,
+        __Footnotes.__ Adding a footnote[^footnote] is also possible.
+        
+        [^footnote]: The syntax for footnotes is borrowed from Extended Markdown.
+        
+        __Tables.__
+        Tables are also written in the plain text way, e.g.,
         
           |--------------------------------|
           |time  | velocity | acceleration |
@@ -226,7 +240,10 @@ A Subsection with Sample Text
 
 Ordinary text looks like ordinary text, and the tags used for
 **boldface** words, *emphasized* words, and ``computer`` words look
-natural in plain text.  Lists are typeset as you would do in an email,
+natural in plain text.  Quotations appear inside double backticks
+and double single quotes, as in "this example".
+
+Lists are typeset as you would do in an email,
 
   * item 1
 
@@ -253,10 +270,13 @@ generated from Doconce, the URLs of links appear as footnotes.
 With screen output, all links are clickable hyperlinks, except in
 the plain text format which does not support hyperlinks.
 
+**Cross-references.**
 References to sections may use logical names as labels (e.g., a
 "label" command right after the section title), as in the reference to
-the section `A Subsection with Sample Text`_.
+the section `A Subsection with Sample Text`_. References to equations such as
+Equation (myeq1) work in the same way.
 
+**Inline comments.**
 Doconce also allows inline comments such as (**hpl 1**: here I will make
 some remarks to the text) for allowing authors to make notes. Inline
 comments can be removed from the output by a command-line argument
@@ -264,7 +284,14 @@ comments can be removed from the output by a command-line argument
 lines start with ``#`` and are copied to comment lines in the
 output format.
 
-Tables are also supperted, e.g.,
+**Footnotes.**
+Adding a footnote [#footnote]_ is also possible.
+
+.. [#footnote] The syntax for footnotes is borrowed from Extended Markdown.
+
+
+**Tables.**
+Tables are also written in the plain text way, e.g.,
 
 ============  ============  ============  
     time        velocity    acceleration  
@@ -432,12 +459,12 @@ Transformation of a Doconce document ``mydoc.do.txt`` to various other
 formats apply the script ``doconce format``::
 
 
-        Terminal> doconce format format mydoc.do.txt
+        Terminal> doconce format formatname mydoc.do.txt
 
-or just::
+or drop the extension::
 
 
-        Terminal> doconce format format mydoc
+        Terminal> doconce format formatname mydoc
 
 
 Generating a makefile
@@ -469,18 +496,29 @@ Preprocessing
 -------------
 
 The ``preprocess`` and ``mako`` programs are used to preprocess the
-file, and options to ``preprocess`` and/or ``mako`` can be added after the
-filename. For example::
+file. The Doconce program detects whether ``preprocess`` and/or ``mako``
+statements are present and runs the corresponding programs, first
+``preprocess`` and then ``mako``.
+
+Options to ``preprocess`` and/or ``mako`` can be added after the
+filename with the syntax ``-DMYVAR`` or ``MYVAR=True`` for defining
+a variable ``MYVAR``, or ``-DMYVAR=val`` or ``MYVAR=val`` for giving
+``MYVAR`` the value ``val``. For example::
 
 
-        Terminal> doconce format latex mydoc -Dextra_sections -DVAR1=5     # preprocess
-        Terminal> doconce format latex yourdoc extra_sections=True VAR1=5  # mako
+        Terminal> doconce format sphinx mydoc -Dextra_sections -DVAR1=5
+        Terminal> doconce format sphinx mydoc extra_sections=True VAR1=5
 
 The variable ``FORMAT`` is always defined as the current format when
-running ``preprocess`` or ``mako``. That is, in the last example, ``FORMAT`` is
-defined as ``latex``. Inside the Doconce document one can then perform
-format specific actions through tests like ``#if FORMAT == "latex"``
-(for ``preprocess``) or ``% if FORMAT == "latex":`` (for ``mako``).
+running ``preprocess`` or ``mako``. That is, in the above examples, ``FORMAT`` is
+defined as ``sphinx``. Inside the Doconce document one can then perform
+format specific actions through tests like ``#if FORMAT == "sphinx"``
+(for ``preprocess``) or ``% if FORMAT == "sphinx":`` (for ``mako``).
+
+The result of a Doconce file ``mydoc.do.txt`` after running ``preprocess``
+is available in a file ``tmp_preprocess__mydoc.do.txt``. Similarly,
+the result of running ``mako`` is available in
+``tmp_mako__mydoc.do.txt``.
 
 Removal of inline comments
 --------------------------
@@ -550,6 +588,16 @@ Pygments style is set by ``--pygments_html_style=style``, where ``style``
 can be ``default``, ``emacs``, ``perldoc``, and other valid names for
 Pygments styles.
 
+Handling of Movies
+~~~~~~~~~~~~~~~~~~
+
+MP4, WebM, and Ogg movies are typeset with the HTML5 ``video`` tag
+and the HTML code tries to load as many versions among MP4, WebM,
+and Ogg as exist (and the files are loaded in the mentioned order).
+If just the specified file is to be loaded, use the
+``--no_mp4_webm_ogg_alternatives`` command-line option.
+Other movie formats, e.g., ``.flv``, ``.mpeg`` and ``.avi``, are embedded via
+the older ``embed`` tag.
 
 HTML Styles
 ~~~~~~~~~~~
@@ -696,6 +744,11 @@ for demonstrations of blog posts at ``blogspot.no``.
            # Paste mydoc2.html into a new blog post page
 
 
+
+
+.. See here if MathJax stops working in HTML pages on blogger and elsewhere:
+
+.. `<http://weiqigao.blogspot.no/2013/03/enabling-mathjax-in-blogger.html>`_
 
 
 Blog posts at Google can also be published `automatically through email <http://support.google.com/blogger/bin/answer.py?hl=en&answer=41452>`_.
@@ -882,6 +935,22 @@ Going from ``ptex2tex`` format to standard LaTeX format is enabled by
 either the ``ptex2tex`` program or Doconce's (simplified) version of it:
 ``doconce ptex2tex``. Details are given below.
 
+
+.. admonition:: Information on typesetting of inline verbatim
+
+   The ``ptex2tex`` and the ``doconce ptex2tex`` programs take inline verbatim
+   code, typeset with backticks in Doconce, and translate this to::
+   
+   
+           \Verb!text!
+   
+   Thereafter, if ``text`` does not contain illegal characters for the ``\texttt``
+   command, the latter is used instead since then LaTeX can insert
+   linebreaks in the inline verbatim text and hence avoid overfull hboxes.
+
+
+
+
 .. Note: putting code blocks inside a list is not successful in many
 
 .. formats - the text may be messed up. A better choice is a paragraph
@@ -912,6 +981,41 @@ as `<http://goo.gl/>`_, `<http://tinyurl.com/>`_, and
 The default, ``--device=screen``, creates a PDF file for reading
 on a screen where links are just clickable.
 
+There are many additional options (run ``doconce format --help`` and
+look for options starting with ``--latex`` to get a more verbose description):
+
+ * ``--latex_font=helvetica,palatino``
+
+ * ``--latex_papersize=a4,a6``
+
+ * ``--latex_bibstyle=plain``
+
+ * ``--latex_title_layout=titlepage,std,beamer,doconce_heading``
+
+ * ``--latex_style=std,Springer_lncse,Springer_llncs,Springer_T2,...``
+
+ * ``--latex_list_of_exercises=loe,toc,none``
+
+ * ``--latex_fancy_header``
+
+ * ``--latex_section_headings=std,blue,strongblue,gray,gray-wide``
+
+ * ``--latex_colored_table_rows=blue,gray,no``
+
+ * ``--latex_todonotes``
+
+ * ``--latex_double_spacing``
+
+ * ``--latex_preamble=filename``
+
+ * ``--latex_admon=mdfbox,graybox2,grayicon,yellowicon,paragraph,colors1,colors2``
+
+ * ``--latex_admon_color=0.34,0.02,0.8``
+
+ * ``--latex_admon_envir_map=2``
+
+ * ``--latex_exercise_numbering=absolute,chapter``
+
 **Step 2.**
 Run ``ptex2tex`` (if you have installed the
 Python ptex2tex package) to make a standard LaTeX file::
@@ -940,19 +1044,14 @@ Preprocessor variables to be defined or undefined are
 
  * ``XELATEX`` for processing by ``xelatex``
 
- * ``PALATINO`` for the Palatino font
-
- * ``HELVETICA`` for the Helvetica font
-
- * ``A4PAPER`` for A4 paper size
-
- * ``A6PAPER`` for A6 paper size (suitable for reading PDFs on phones)
-
  * ``MOVIE`` for specifying how movies are handled: the value ``media9``
-   implies the ``media9`` package and the ``\includemedia`` command (default),
-   while other values are ``movie15`` (``\includemovie`` command),
-   ``multimedia`` (for Beamer-style ``\movie`` command),
-   or ``href-run`` (for the plain `\h`run:file`_` command)
+   implies the ``media9`` package and the ``\includemedia`` command
+   for ``.flv`` and ``.mp4`` movies,
+   or ``movie15`` and the ``\includemovie`` command for ``.mpeg`` and ``.avi``
+   movies;
+   ``multimedia`` for Beamer-style ``\movie`` command,
+   or ``href`` for the plain `\h`run:file`_` command. The latter
+   is default.
 
  * ``MOVIE_CONTROLS`` adds buttons for starting/stopping movies if the
    ``media9`` package is used.
@@ -966,65 +1065,6 @@ Preprocessor variables to be defined or undefined are
    code with the Pygments tool (which requires ``latex``
    or ``pdflatex`` to be run with the ``-shell-escape`` option)
 
- * ``TODONOTES`` for using the fancy ``todonotes`` package for typesetting
-   inline comments (looks much like track changes in MS Word). This
-   macro has only effect if inline comments are used (name, colon,
-   and comment inside brackets).
-
- * ``LINENUMBERS`` for inclusion of line numbers in the text.
-
- * ``COLORED_TABLE_ROWS`` for coloring every other table rows (set this
-   variable to ``gray`` or ``blue``).
-
-There are also preprocessor variables with specific values:
-
- * ``LATEX_HEADING`` for the typesetting of the title, author, parts of
-   preamble:
-
-     * ``traditional`` for traditional LaTeX heading,
-
-     * ``titlepage`` for a separate titlepage,
-
-     * ``Springer_collection`` for edited volumes on Springer,
-
-      * ``beamer`` for Beamer slides,
-
-
-     * ``doconce_heading`` (default) for listing institutions after names.
-
-
- * ``LATEX_STYLE`` for speficying the style (affects parameters in
-   ``documentclass`` and inclusion of special packages and commands):
-
-     * ``std`` for standard LaTeX,
-
-     * ``Springer_lncse`` for Springer's LNCSE book series,
-
-     * ``Springer_T2`` for large Springer book format,
-
-     * ``Springer_llncse`` for Springer's LNCS book series,
-
-     * ``Koma_Script`` for Koma-Script ``scrartcl`` style,
-
-     * ``siamltex`` for standard SIAM journal paper style,
-
-     * ``siamltexmm`` for newer SIAM journal paper (multi media)
-       style with blue headings.
-
-
- * ``SECTION_HEADINGS`` for specifying the style of the section,
-   subsection, and paragraph headings:
-
-     * ``blue`` for a blue-gray color of the text,
-
-     * ``strongblue`` for a stronger blue color of the text,
-
-     * ``gray`` for white text on gray background,
-
-     * ``gray-wide`` for white text in a gray box that spans the whole
-       page width.
-
-
 If you are not satisfied with the generated Doconce preamble, you can provide
 your own preamble by adding the command-line option ``--latex_preamble=myfile``.
 In case ``myfile`` contains a documentclass definition, Doconce assumes
@@ -1034,13 +1074,12 @@ present in ``myfile``). Otherwise, ``myfile`` is assumed to contain
 *additional* LaTeX code to be added to the Doconce default preamble.
 
 The ``ptex2tex`` tool makes it possible to easily switch between many
-different fancy formattings of computer code in LaTeX
-documents. After any ``!bc`` command in the Doconce source you can
-insert verbatim block styles as defined in your ``.ptex2tex.cfg``
-file, e.g., ``!bc sys`` for a terminal session, where ``sys`` is set to
-a certain environment in ``.ptex2tex.cfg`` (e.g., ``CodeTerminal``).
-There are about 40 styles to choose from, and you can easily add
-new ones.
+different fancy formattings of computer code in LaTeX documents. After
+any ``!bc`` command in the Doconce source you can insert verbatim block
+styles as defined in your ``.ptex2tex.cfg`` file, e.g., ``!bc sys`` for a
+terminal session, where ``sys`` is set to a certain environment in
+``.ptex2tex.cfg`` (e.g., ``CodeTerminal``).  There are about 40 styles to
+choose from, and you can easily add new ones.
 
 Also the ``doconce ptex2tex`` command supports preprocessor directives
 for processing the ``.p.tex`` file. The command allows specifications
@@ -1669,6 +1708,9 @@ software. However, if you want other formats as output
 as preprocesors, spellcheck, file differences, bibliographies,
 and so on, the software below must be installed.
 
+To install all needed packages on a GNU/Linux Debian system, such as
+Ubuntu, you can jump to the script in the section `Quick Debian/Ubuntu Install`_.
+
 .. Make a debpkg_doconce.txt file with everything that is needed on Debian
 
 
@@ -1710,11 +1752,12 @@ Image file handling
 ~~~~~~~~~~~~~~~~~~~
 
 Different output formats require different formats of image files.
-For example, PostScript or Encapuslated PostScript is required for ``latex``
-output, while HTML needs JPEG, GIF, or PNG formats.
-Doconce calls up programs from the ImageMagick suite for converting
-image files to a proper format if needed. The `ImageMagick suite <http://www.imagemagick.org/script/index.php>`_ can be installed on all major platforms.
-On Debian Linux (including Ubuntu) systems one can simply write::
+For example, PostScript or Encapuslated PostScript is required for
+``latex`` output, while HTML needs JPEG, GIF, or PNG formats.  Doconce
+calls up programs from the ImageMagick suite for converting image
+files to a proper format if needed. The `ImageMagick suite <http://www.imagemagick.org/script/index.php>`_ can be installed on all
+major platforms.  On Debian Linux (including Ubuntu) systems one can
+simply write::
 
 
         sudo apt-get install imagemagick
@@ -1987,8 +2030,8 @@ run ``svn update``, and then ``sudo python setup.py install``. For
 Mercurial (``hg``) directories, go to the directory, run
 ``hg pull; hg update``, and then ``sudo python setup.py install``.
 
-The ``doconce diff`` command
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Analyzing file differences
+~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The ``doconce diff file1 file prog`` command for illustrating differences between
 two files ``file1`` and ``file2`` using the program ``prog`` requires ``prog``
@@ -2010,6 +2053,8 @@ appear in the table below.
 ``tkdiff.tcl``                                                                             `tkdiff <https://sourceforge.net/projects/tkdiff/>`_                                       not in Debian                                                                              
 =========================================================================================  =========================================================================================  =========================================================================================  
 
+.. _install:debian:script:
+
 Quick Debian/Ubuntu Install
 ---------------------------
 
@@ -2023,19 +2068,13 @@ long series of Doconce dependencies::
         # Python
         sudo apt-get install -y idle ipython python-pip python-pdftools texinfo
         
-        # These lines are only necessary for Ubuntu 12.04 to install texlive 2012
-        ubuntu_version=`lsb_release -r | awl '{print $2}'`
-        if [ $ubuntu_version = "12.04" ]; then
-          sudo add-apt-repository ppa:texlive-backports/ppa
-          sudo apt-get update
-        fi
         # LaTeX
         sudo apt-get install -y texlive texlive-extra-utils texlive-latex-extra texlive-math-extra texlive-font-utils
         # or sudo apt-get install -y texlive-full  # get everything
         sudo apt-get install -y latexdiff auctex
         
         # Image and movie tools
-        sudo apt-get install -y imagemagick netpbm mjpegtools pdftk giftrans gv evince smpeg-plaympeg mplayer totem ffmpeg libav-tools
+        sudo apt-get install -y imagemagick netpbm mjpegtools pdftk giftrans gv libav-tools libavcodec-extra-53 libx264-dev ffmpeg mencoder evince mplayer gnome-mplayer totem vlc browser-plugin-vlc
         
         # Misc
         sudo apt-get install -y ispell pandoc libreoffice unoconv libreoffice-dmaths curl a2ps wdiff meld xxdiff diffpdf kdiff3 diffuse
