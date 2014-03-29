@@ -1,0 +1,4 @@
+GitHub wiki supports MediaWiki, but not the full version that Doconce
+applies. For example, code blocks are different (``` syntax),
+admons don't work, equations don't work. It's probably better to
+write in reST and Markdown.
