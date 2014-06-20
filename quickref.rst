@@ -1,11 +1,15 @@
 .. Automatically generated reST file from Doconce source
    (https://github.com/hplgit/doconce/)
 
+
+.. |nbsp| unicode:: 0xA0
+   :trim:
+
 Doconce Quick Reference
 -----------------------
 
 :Author: Hans Petter Langtangen
-:Date: Aug 31, 2013
+:Date: Mar 29, 2014
 
 .. contents:: Table of Contents
    :depth: 2
@@ -14,7 +18,8 @@ Doconce Quick Reference
 
 **WARNING: This quick reference is very incomplete!**
 
-*Mission.* Enable writing documentation with much mathematics and
+**Mission.**
+Enable writing documentation with much mathematics and
 computer code *once, in one place* and include it in traditional LaTeX
 books, thesis, and reports, and without extra efforts also make
 professionally looking web versions with Sphinx or HTML. Other outlets
@@ -68,26 +73,26 @@ Emacs. Store the raw version of the file in the home directory and add
 Besides syntax highlighting of Doconce documents, this Emacs mode
 provides a lot of shortcuts for setting up many elements in a document:
 
-==================================  ==================================  
-            Emacs key                             Action                
-==================================  ==================================  
-Ctrl+c f                            figure                              
-Ctrl+c v                            movie/video                         
-Ctrl+c h1                           heading level 1 (section/h1)        
-Ctrl+c h2                           heading level 2 (subsection/h2)     
-Ctrl+c h3                           heading level 2 (subsection/h3)     
-Ctrl+c hp                           heading for paragraph               
-Ctrl+c me                           math environment: !bt equation !et  
-Ctrl+c ma                           math environment: !bt align !et     
-Ctrl+c ce                           code environment: !bc !ec           
-Ctrl+c cf                           code from file: @@@CODE             
-Ctrl+c table2                       table with 2 columns                
-Ctrl+c table3                       table with 3 columns                
-Ctrl+c table4                       table with 4 columns                
-Ctrl+c exer                         exercise outline                    
-Ctrl+c slide                        slide outline                       
-Ctrl+c help                         print this table                    
-==================================  ==================================  
+==========================================  ==========================================  
+                Emacs key                                     Action                    
+==========================================  ==========================================  
+Ctrl+c f                                    figure                                      
+Ctrl+c v                                    movie/video                                 
+Ctrl+c h1                                   heading level 1 (section/h1)                
+Ctrl+c h2                                   heading level 2 (subsection/h2)             
+Ctrl+c h3                                   heading level 2 (subsection/h3)             
+Ctrl+c hp                                   heading for paragraph                       
+Ctrl+c me                                   math environment: ``!bt`` equation ``!et``  
+Ctrl+c ma                                   math environment: ``!bt`` align ``!et``     
+Ctrl+c ce                                   code environment: ``!bc`` code ``!ec``      
+Ctrl+c cf                                   code from file: ``@@@CODE``                 
+Ctrl+c table2                               table with 2 columns                        
+Ctrl+c table3                               table with 3 columns                        
+Ctrl+c table4                               table with 4 columns                        
+Ctrl+c exer                                 exercise outline                            
+Ctrl+c slide                                slide outline                               
+Ctrl+c help                                 print this table                            
+==========================================  ==========================================  
 
 Title, Authors, and Date
 ------------------------
@@ -166,6 +171,33 @@ are also possible: the text::
         `color{red}{two red words}`
 
 becomes <font color="red">two red words</font>.
+Quotations appear inside double backticks and double single quotes::
+
+
+        This is a sentence with ``words to be quoted''.
+
+
+A forced linebreak is specified by ``<linebreak>`` at the point where the
+linebreak in the output is wanted.
+
+Footnotes use a label in the text with the footnote text separate,
+preferably after the paragraph where the footnote appears::
+
+
+        Differentiating[^diff2] (ref{eq1}) leads
+        to a new and simpler equation.
+        
+        [^diff2]: More precisely, we apply the divergence
+        $\nabla\cdot$ on both sides.
+        
+        Here comes a new paragraph...
+
+
+Non-breaking space is inserted using the tilde character as in LaTeX::
+
+
+        This distance corresponds to 7.5~km, which is traveled in $7.5/5$~s.
+
 
 Lists
 -----
@@ -261,7 +293,7 @@ blocks, verbatim code blocks, or lists if the formats ``rst`` and
 ``sphinx`` are desired.
 
 Comment lines starting with ``##`` are not propagated to the output
-document and can be used for comments that are only interest in
+document and can be used for comments that are only of interest in
 the Doconce file.
 
 Large portions of text can be left out using Preprocess. Just place
@@ -363,6 +395,7 @@ Computer code can also be copied from a file::
          @@@CODE doconce_program.sh
          @@@CODE doconce_program.sh  fromto: doconce clean@^doconce split_rst
          @@@CODE doconce_program.sh  from-to: doconce clean@^doconce split_rst
+         @@@CODE doconce_program.sh  envir=shpro fromto: name=@
 
 The ``@@@CODE`` identifier must appear at the very beginning of the line.
 The first specification copies the complete file ``doconce_program.sh``.
@@ -373,13 +406,16 @@ The third specification behaves as the second, but the line matching
 the first regular expression is not copied (aimed at copying
 text between begin-end comment pair in the file).
 
-The copied line from file are in this example put inside ``!bc shpro``
+The copied lines from file are in this example put inside ``!bc shpro``
 and ``!ec`` directives, if a complete file is copied, while the
 directives become ``!bc shcod`` and ``!ec`` when a code snippet is copied
 from file. In general, for a filename extension ``.X``, the environment
 becomes ``!bc Xpro`` or ``!bc Xcod`` for a complete program or snippet,
 respectively. The enivorments (``Xcod`` and ``Xpro``) are only active
-for ``latex`` and ``sphinx`` outout.
+for ``latex``, ``pdflatex``, html`, and ``sphinx`` outout.
+The fourth specification above specifies the code environment
+explicitly such that the becomes ``shpro`` even if we copy a part
+of the file (here from ``name=`` until the end of the file).
 
 Important warnings:
 
@@ -471,7 +507,10 @@ labels in ``align`` environments work well.)
    PDF document.
 
 
-*LaTeX Newcommands.* The author can define ``newcommand`` statements in files with names
+
+
+**LaTeX Newcommands.**
+The author can define ``newcommand`` statements in files with names
 ``newcommands*.tex``. Such commands should only be used for mathematics
 (other LaTeX constructions are only understood by LaTeX itself).
 The convention is that ``newcommands_keep.tex``
@@ -725,11 +764,11 @@ list of capabilities::
 
 
         Usage: doconce command [optional arguments]
-        commands: format help sphinx_dir subst replace replace_from_file clean spellcheck ptex2tex expand_commands combine_images guess_encoding change_encoding gwiki_figsubst md2html remove_inline_comments grab remove remove_exercise_answers split_rst split_html slides_html slides_beamer latin2html latex_header latex_footer bbl2rst html_colorbullets list_labels teamod sphinxfix_localURLs make_figure_code_links latex_exercise_toc insertdocstr old2new_format latex2doconce latex_dislikes pygmentize makefile diff gitdiff fix_bibtex4publish csv2table
+        commands: format help sphinx_dir subst replace replace_from_file clean spellcheck ptex2tex guess_encoding expand_commands expand_mako combine_images change_encoding capitalize gwiki_figsubst md2html md2latex remove_inline_comments grab remove remove_exercise_answers split_rst split_html slides_html slides_beamer latin2html grep latex_header latex_footer latex_problems ref_external bbl2rst html_colorbullets list_labels teamod sphinxfix_localURLs make_figure_code_links latex_exercise_toc insertdocstr old2new_format linkchecker latex2doconce latex_dislikes pygmentize makefile diff gitdiff fix_bibtex4publish csv2table
         
         
         # transform doconce file to another format
-        doconce format html|latex|pdflatex|rst|sphinx|plain|gwiki|mwiki|cwiki|pandoc|st|epytext file.do.txt
+        doconce format html|latex|pdflatex|rst|sphinx|plain|gwiki|mwiki|cwiki|pandoc|st|epytext dofile
         
         # substitute a phrase by another using regular expressions
         doconce subst [-s -m -x --restore] regex-pattern regex-replacement file1 file2 ...
@@ -744,11 +783,11 @@ list of capabilities::
         doconce replace_from_file file-with-from-to file1 file2 ...
         (exact text substitution, but a set of from-to relations)
         
-        # gwiki format requires substitution of figure file names by URLs
-        doconce gwiki_figsubst file.gwiki URL-of-fig-dir
+        # replace all mako function calls by the results of the calls
+        doconce expand_mako mako_code_file funcname file1 file2 ...
         
         # remove all inline comments in a doconce file
-        doconce remove_inline_comments file.do.txt
+        doconce remove_inline_comments dofile
         
         # create a directory for the sphinx format
         doconce sphinx_dir author='John Doe' title='Long title' \
@@ -757,9 +796,6 @@ list of capabilities::
             do_file [do_file2 do_file3 ...]
         (requires sphinx version >= 1.1)
         
-        # replace latex-1 (non-ascii) characters by html codes
-        doconce latin2html file.html
-        
         # walk through a directory tree and insert doconce files as
         # docstrings in *.p.py files
         doconce insertdocstr rootdir
@@ -767,14 +803,8 @@ list of capabilities::
         # remove all files that the doconce format can regenerate
         doconce clean
         
-        # print the header (preamble) for latex file
-        doconce latex_header
-        
-        # print the footer for latex files
-        doconce latex_footer
-        
         # change encoding
-        doconce change_encoding utf-8 latin1 filename
+        doconce change_encoding utf-8 latin1 dofile
         
         # guess the encoding in a text
         doconce guess_encoding filename
@@ -787,9 +817,6 @@ list of capabilities::
         doconce split_rst complete_file        # !split delimiters
         doconce sphinx_dir complete_file
         python automake_sphinx.py
-        
-        # edit URLs to local files and place them in _static
-        doconce sphinxfix_local_URLs file.rst
         
         # split an html file into parts according to !split commands
         doconce split_html complete_file.html
@@ -804,10 +831,13 @@ list of capabilities::
         doconce html_colorbullets file1.html file2.html ...
         
         # grab selected text from a file
-        doconce grab   --from[-] from-text [--to[-] to-text] somefile
+        doconce grab   --from[-] from-text [--to[-] to-text] somefile > result
         
         # remove selected text from a file
-        doconce remove --from[-] from-text [--to[-] to-text] somefile
+        doconce remove --from[-] from-text [--to[-] to-text] somefile > result
+        
+        # list all figure, movie or included code files
+        doconce grep FIGURE|MOVIE|CODE dofile
         
         # run spellcheck on a set of files
         doconce spellcheck [-d .mydict.txt] *.do.txt
@@ -818,22 +848,28 @@ list of capabilities::
                 dat=\begin{quote}\begin{verbatim};\end{verbatim}\end{quote}
         
         # make HTML file via pandoc from Markdown (.md) file
-        doconce md2html file
+        doconce md2html file.md
         
         # make LaTeX file via pandoc from Markdown (.md) file
-        doconce md2latex file
-        
-        # expand short cut commands to full form in files
-        doconce expand_commands file1 file2 ...
+        doconce md2latex file.md
         
         # combine several images into one
         doconce combine_images image1 image2 ... output_file
         
-        # insert a table of exercises in a latex file myfile.p.tex
-        doconce latex_exercise_toc myfile
+        # report problems from a LaTeX .log file
+        doconce latex_problems mydoc.log [overfull-hbox-limit]
         
         # list all labels in a document (for purposes of cleaning them up)
         doconce list_labels myfile
+        
+        # generate script for substituting generalized references
+        doconce ref_external mydoc [pubfile]
+        
+        # check all links in HTML files
+        doconce linkchecker *.html
+        
+        # change headings from "This is a Heading" to "This is a heading"
+        doconce capitalize [-d .mydict.txt] *.do.txt
         
         # translate a latex document to doconce (requires usually manual fixing)
         doconce latex2doconce latexfile
@@ -847,9 +883,6 @@ list of capabilities::
         # generate a make.sh script for translating a doconce file to various formats
         doconce makefile docname doconcefile [html sphinx pdflatex ...]
         
-        # fix common problems in bibtex files for publish import
-        doconce fix_bibtex4publish file1.bib file2.bib ...
-        
         # find differences between two files
         doconce diff file1.do.txt file2.do.txt [diffprog]
         (diffprog can be difflib, diff, pdiff, latexdiff, kdiff3, diffuse, ...)
@@ -859,6 +892,27 @@ list of capabilities::
         
         # convert csv file to doconce table format
         doconce csv2table somefile.csv
+        
+        # edit URLs to local files and place them in _static
+        doconce sphinxfix_local_URLs file.rst
+        
+        # replace latex-1 (non-ascii) characters by html codes
+        doconce latin2html file.html
+        
+        # fix common problems in bibtex files for publish import
+        doconce fix_bibtex4publish file1.bib file2.bib ...
+        
+        # print the header (preamble) for latex file
+        doconce latex_header
+        
+        # print the footer for latex files
+        doconce latex_footer
+        
+        # expand short cut commands to full form in files
+        doconce expand_commands file1 file2 ...
+        
+        # insert a table of exercises in a latex file myfile.p.tex
+        doconce latex_exercise_toc myfile
 
 
 Exercises
@@ -964,7 +1018,7 @@ setup-up::
         
         !bremarks
         At the very end of the exercise it may be appropriate to summarize
-        and give some perspectives. The text inside the !bremarks-!eremarks
+        and give some perspectives. The text inside the `!bremarks` and `!eremarks`
         directives is always typeset at the end of the exercise.
         !eremarks
         
@@ -1060,4 +1114,3 @@ Resources
 ---------
 
  * Excellent "Sphinx Tutorial" by C. Reller: "http://people.ee.ethz.ch/~creller/web/tricks/reST.html"
-
