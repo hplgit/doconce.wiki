@@ -1,12 +1,11 @@
-.. Automatically generated reST file from Doconce source
+.. Automatically generated reStructuredText file from Doconce source
    (https://github.com/hplgit/doconce/)
 
-
-Doconce: Document Once, Include Anywhere
+DocOnce: Document Once, Include Anywhere
 ========================================
 
 :Author: Hans Petter Langtangen
-:Date: Aug 31, 2013
+:Date: Jun 20, 2014
 
  * When writing a note, report, manual, etc., do you find it difficult
    to choose the typesetting format? That is, to choose between plain
@@ -29,8 +28,7 @@ Doconce: Document Once, Include Anywhere
 
 If any of these questions are of interest, you should keep on reading.
 
-
-Some Doconce Features
+Some DocOnce Features
 =====================
 
  * Strong support for texts with much math and code.
@@ -50,7 +48,7 @@ Some Doconce Features
 
   6. HTML for `Google <http://doconce-report-demo.blogspot.no/>`_ or `Wordpress <http://doconcereportdemo.wordpress.com/>`_ blog posts
 
-  7. `MediaWiki <http://doconcedemo.shoutwiki.com/wiki/Doconce_demo_page>`_ (Wikipedia, Wikibooks, etc)
+  7. `MediaWiki <http://doconcedemo.shoutwiki.com/wiki/DocOnce_demo_page>`_ (Wikipedia, Wikibooks, etc)
 
   8. Markdown
 
@@ -77,10 +75,10 @@ Some Doconce Features
  * Good support for admonitions in various LaTeX and HTML styles
    for warnings, questions, hints, remarks, summaries, etc.
 
-What Does Doconce Look Like?
+What Does DocOnce Look Like?
 ============================
 
-Doconce text looks like ordinary text (much like Markdown), but there
+DocOnce text looks like ordinary text (much like Markdown), but there
 are some almost invisible text constructions that allow you to control
 the formating. Here are some examples.
 
@@ -90,7 +88,7 @@ the formating. Here are some examples.
   * *Emphasized words* are surrounded by ``*``. **Words in boldface**
     are surrounded by underscores.
 
-  * Words from computer code are enclosed in back quotes and
+  * Words from computer code are enclosed in backticks and
     then typeset ``verbatim (in a monospace font)``.
 
   * Section and paragraph headings are recognied special
@@ -130,7 +128,7 @@ the formating. Here are some examples.
     included. With Mako a single text can output its program examples
     in two or more languages.
 
-What Can Doconce Be Used For?
+What Can DocOnce Be Used For?
 -----------------------------
 
 LaTeX is ideal for articles, thesis, and books, but not so suited
@@ -143,17 +141,16 @@ requirements of books and thesis.
 What about migrating a part of a book to blog posts? What about making
 an MS Word version of parts or an untagged text for inclusion in
 email?  What about efficiently generating slides in modern HTML5
-style?  Doconce enables all this with just *one source* (the slogan is
+style?  DocOnce enables all this with just *one source* (the slogan is
 *document once - include anywhere*).
-Doconce also
+DocOnce also
 has many extra features for supporting documents with much code and
 mathematics, not found in any of the mentioned formats.
 
 Basic Syntax
 ------------
 
-Here is an example of some simple text written in the Doconce format::
-
+Here is an example of some simple text written in the DocOnce format::
 
         ======= First a Section Heading =======
         
@@ -166,7 +163,10 @@ Here is an example of some simple text written in the Doconce format::
         
         Ordinary text looks like ordinary text, and the tags used for
         _boldface_ words, *emphasized* words, and `computer` words look
-        natural in plain text.  Lists are typeset as you would do in email,
+        natural in plain text.  Quotations appear inside double backticks
+        and double single quotes, as in ``this example''.
+        
+        Lists are typeset as you would do in email,
         
           * item 1
           * item 2
@@ -181,23 +181,30 @@ Here is an example of some simple text written in the Doconce format::
         __Hyperlinks.__ Paragraph headings are surrounded by double underscores.
         URLs with a link word are possible, as in "hpl": "http://folk.uio.no/hpl".
         If the word is URL, the URL itself becomes the link name,
-        as in "URL": "tutorial.do.txt". Doconce distinguishes between paper
+        as in "URL": "tutorial.do.txt". DocOnce distinguishes between paper
         and screen output. In traditional paper output, in PDF generated from LaTeX
-        generated from Doconce, the URLs of links appear as footnotes.
+        generated from DocOnce, the URLs of links appear as footnotes.
         With screen output, all links are clickable hyperlinks, except in
         the plain text format which does not support hyperlinks.
         
         References to sections may use logical names as labels (e.g., a
         "label" command right after the section title), as in the reference to
-        Section ref{my:first:sec}.
+        Section ref{my:first:sec}. References to equations such as
+        (ref{myeq1}) work in the same way.
         
-        Doconce also allows inline comments of the form [name: comment] (with
+        __Inline comments.__
+        DocOnce also allows inline comments of the form [name: comment] (with
         a space after `name:`), e.g., such as [hpl: here I will make some
         remarks to the text]. Inline comments can be removed from the output
         by a command-line argument (see Section ref{doconce2formats} for an
         example).
         
-        Tables are also supperted, e.g.,
+        __Footnotes.__ Adding a footnote[^footnote] is also possible.
+        
+        [^footnote]: The syntax for footnotes is borrowed from Extended Markdown.
+        
+        __Tables.__
+        Tables are also written in the plain text way, e.g.,
         
           |--------------------------------|
           |time  | velocity | acceleration |
@@ -209,8 +216,7 @@ Here is an example of some simple text written in the Doconce format::
         
         # lines beginning with # are comment lines
 
-The Doconce text above results in the following little document:
-
+The DocOnce text above results in the following little document:
 
 First a Section Heading
 =======================
@@ -226,7 +232,10 @@ A Subsection with Sample Text
 
 Ordinary text looks like ordinary text, and the tags used for
 **boldface** words, *emphasized* words, and ``computer`` words look
-natural in plain text.  Lists are typeset as you would do in an email,
+natural in plain text.  Quotations appear inside double backticks
+and double single quotes, as in "this example".
+
+Lists are typeset as you would do in an email,
 
   * item 1
 
@@ -243,27 +252,37 @@ Lists can also have numbered items instead of bullets, just use an ``o``
 
  3. item 3
 
-*Hyperlinks.* Paragraph headings are surrounded by double underscores.
+**Hyperlinks.**
+Paragraph headings are surrounded by double underscores.
 URLs with a link word are possible, as in `hpl <http://folk.uio.no/hpl>`_.
 If the word is URL, the URL itself becomes the link name,
-as in `<tutorial.do.txt>`_. Doconce distinguishes between paper
+as in `<tutorial.do.txt>`_. DocOnce distinguishes between paper
 and screen output. In traditional paper output, in PDF generated from LaTeX
-generated from Doconce, the URLs of links appear as footnotes.
+generated from DocOnce, the URLs of links appear as footnotes.
 With screen output, all links are clickable hyperlinks, except in
 the plain text format which does not support hyperlinks.
 
+**Cross-references.**
 References to sections may use logical names as labels (e.g., a
 "label" command right after the section title), as in the reference to
-the section `A Subsection with Sample Text`_.
+the section `A Subsection with Sample Text`_. References to equations such as
+Equation (myeq1) work in the same way.
 
-Doconce also allows inline comments such as (**hpl 1**: here I will make
+**Inline comments.**
+DocOnce also allows inline comments such as (**hpl 1**: here I will make
 some remarks to the text) for allowing authors to make notes. Inline
 comments can be removed from the output by a command-line argument
-(see the section `From Doconce to Other Formats`_ for an example). Ordinary comment
+(see the section `From DocOnce to Other Formats`_ for an example). Ordinary comment
 lines start with ``#`` and are copied to comment lines in the
 output format.
 
-Tables are also supperted, e.g.,
+**Footnotes.**
+Adding a footnote [#footnote]_ is also possible.
+
+.. [#footnote] The syntax for footnotes is borrowed from Extended Markdown.
+
+**Tables.**
+Tables are also written in the plain text way, e.g.,
 
 ============  ============  ============  
     time        velocity    acceleration  
@@ -284,7 +303,6 @@ the text version normally looks better than raw LaTeX mathematics with
 backslashes. An inline formula like v = sin(x) is
 typeset as::
 
-
         $\nu = \sin(x)$|$v = sin(x)$
 
 The pipe symbol acts as a delimiter between LaTeX code and the plain text
@@ -294,7 +312,6 @@ are of interest
 and all these support inline LaTeX mathematics so then you will naturally
 drop the pipe symbol and write just::
 
-
         $\nu = \sin(x)$
 
 However, if you want more textual formats, like plain text or reStructuredText,
@@ -303,7 +320,6 @@ if there are backslahes or other special LaTeX symbols in the LaTeX code.
 
 Blocks of mathematics are typeset with raw LaTeX, inside
 ``!bt`` and ``!et`` (begin TeX, end TeX) instructions::
-
 
         !bt
         \begin{align}
@@ -328,7 +344,6 @@ for those who can read LaTeX syntax.
 You can have blocks of computer code, starting and ending with
 ``!bc`` and ``!ec`` instructions, respectively::
 
-
         !bc pycod
         from math import sin, pi
         def myfunc(x):
@@ -339,7 +354,6 @@ You can have blocks of computer code, starting and ending with
         !ec
 
 Such blocks are formatted as::
-
 
         from math import sin, pi
         def myfunc(x):
@@ -352,37 +366,34 @@ A code block must come after some plain sentence (at least for successful
 output to ``sphinx``, ``rst``, and formats close to plain text),
 not directly after a section/paragraph heading or a table.
 
-
 One can also copy computer code directly from files, either the
 complete file or specified parts.  Computer code is then never
 duplicated in the documentation (important for the principle of
 avoiding copying information!).
 
 Another document can be included by writing ``# #include "mynote.do.txt"``
-at the beginning of a line.  Doconce documents have
+at the beginning of a line.  DocOnce documents have
 extension ``do.txt``. The ``do`` part stands for doconce, while the
 trailing ``.txt`` denotes a text document so that editors gives you
 plain text editing capabilities.
-
 
 .. _newcommands:
 
 Macros (Newcommands), Cross-References, Index, and Bibliography
 ---------------------------------------------------------------
 
-Doconce supports a type of macros via a LaTeX-style *newcommand*
+DocOnce supports a type of macros via a LaTeX-style *newcommand*
 construction.  The newcommands are defined in files with names
 ``newcommands*.tex``, using standard LaTeX syntax. Only newcommands
 for use inside math environments are supported.
 
 Labels, corss-references, citations, and support of an index and
-bibliography are much inspired by LaTeX syntax, but Doconce features
+bibliography are much inspired by LaTeX syntax, but DocOnce features
 no backslashes. Use labels for sections and equations only, and
 preceed the reference by "Section" or "Chapter", or in case of
 an equation, surround the reference by parenthesis.
 
 Here is an example::
-
 
         ===== My Section =====
         label{sec:mysec}
@@ -414,44 +425,36 @@ Here is an example::
         
         BIBFILE: papers.pub
 
-
 For further details on functionality and
 syntax we refer to the ``doc/manual/manual.do.txt`` file
-in the Doconce source and a `Sphinx version <http://hplgit.github.io/doconce/doc/pub/manual/html/>`_ of this document.
-
-
-
+in the DocOnce source and a `Sphinx version <http://hplgit.github.io/doconce/doc/pub/manual/html/>`_ of this document.
 
 .. _doconce2formats:
 
-From Doconce to Other Formats
+From DocOnce to Other Formats
 =============================
 
-Transformation of a Doconce document ``mydoc.do.txt`` to various other
+Transformation of a DocOnce document ``mydoc.do.txt`` to various other
 formats apply the script ``doconce format``::
 
+        Terminal> doconce format formatname mydoc.do.txt
 
-        Terminal> doconce format format mydoc.do.txt
+or drop the extension::
 
-or just::
-
-
-        Terminal> doconce format format mydoc
-
+        Terminal> doconce format formatname mydoc
 
 Generating a makefile
 ---------------------
 
 Producing HTML, Sphinx, and in particular LaTeX documents from
-Doconce sources requires a few commands. Often you want to
+DocOnce sources requires a few commands. Often you want to
 produce several different formats. The relevant commands should
 then be placed in a script that acts as a "makefile".
 
 The ``doconce makefile`` can be used to automatically generate
 such a makefile, more precisely a Python script ``make.py``, which
-carries out the commands explained below. If our Doconce source
+carries out the commands explained below. If our DocOnce source
 is in ``main_myproj.do.txt``, we run::
-
 
         doconce makefile main_myproj html pdflatex sphinx
 
@@ -463,23 +466,53 @@ A handy feature of the generated ``make.py`` script is that it
 inserts checks for successful runs of the many ``doconce`` commands,
 and if something goes wrong, the script aborts.
 
-
 Preprocessing
 -------------
 
 The ``preprocess`` and ``mako`` programs are used to preprocess the
-file, and options to ``preprocess`` and/or ``mako`` can be added after the
-filename. For example::
+file. The DocOnce program detects whether ``preprocess`` and/or ``mako``
+statements are present and runs the corresponding programs, first
+``preprocess`` and then ``mako``.
 
+Variables to ``preprocess`` and/or ``mako`` can be added after the
+filename with the syntax ``-DMYVAR``, ``-DMYVAR=val`` or ``MYVAR=val``.
 
-        Terminal> doconce format latex mydoc -Dextra_sections -DVAR1=5     # preprocess
-        Terminal> doconce format latex yourdoc extra_sections=True VAR1=5  # mako
+ * The form ``-DMYVAR`` defines the variable ``MYVAR`` for ``preprocess`` (like the
+   same syntax for the C preprocessor - ``MYVAR`` is defined, but has
+   not specific value). When running ``mako``, ``-DMYVAR`` means that
+   ``MYVAR`` has the (Python) value ``True``.
+
+ * The expressions ``-DMYVAR=val`` and ``MYVAR=val`` are
+   equivalent. When running ``preprocess``, ``MYVAR`` is defined and has
+   the value ``val`` (``# #ifdef MYVAR`` and ``# #if MYVAR == "val"`` are both
+   true tests), while for ``mako``, ``MYVAR`` exists as
+   variable and has the value ``val`` (``% if MYVAR == "val"`` is true).
+
+Note that ``MYVAR=False`` defines ``MYVAR`` in ``preprocess`` and
+any test ``# #ifdef MYVAR`` is always true, regardless of the value one has
+set ``MYVAR`` to, so a better test is
+``# #if MYVAR == True``. In general, it is recommended to go with
+``preprocess`` directives if the tests are very simple, as in
+``# #ifdef MYVAR`` or ``# #if FORMAT == "latex"``, otherwise use
+only ``mako`` syntax like ``% if MYVAR or YOURVAR:`` to incorporate
+``if`` tests in the preprocessor phases.
+
+Two examples on defining preprocessor variables are::
+
+        Terminal> doconce format sphinx mydoc -Dextra_sections -DVAR1=5
+        Terminal> doconce format sphinx mydoc extra_sections=True VAR1=5
 
 The variable ``FORMAT`` is always defined as the current format when
-running ``preprocess`` or ``mako``. That is, in the last example, ``FORMAT`` is
-defined as ``latex``. Inside the Doconce document one can then perform
-format specific actions through tests like ``#if FORMAT == "latex"``
-(for ``preprocess``) or ``% if FORMAT == "latex":`` (for ``mako``).
+running ``preprocess`` or ``mako``. That is, in the above examples, ``FORMAT`` is
+defined as ``sphinx``. Inside the DocOnce document one can then perform
+format specific actions through tests like ``#if FORMAT == "sphinx"``
+(for ``preprocess``) or ``% if FORMAT == "sphinx":`` (for ``mako``).
+
+The result of running ``preprocess`` on a DocOnce file ``mydoc.do.txt``
+is available in a file ``tmp_preprocess__mydoc.do.txt``. Similarly,
+the result of running ``mako`` is available in
+``tmp_mako__mydoc.do.txt``. By examining these files one can see exactly
+what the preprocessors have done.
 
 Removal of inline comments
 --------------------------
@@ -489,22 +522,20 @@ running ``preprocess`` and ``mako``, respectively.
 
 Inline comments in the text are removed from the output by::
 
-
         Terminal> doconce format latex mydoc --skip_inline_comments
 
-One can also remove all such comments from the original Doconce
+One can also remove all such comments from the original DocOnce
 file by running::
-
 
         Terminal> doconce remove_inline_comments mydoc
 
-This action is convenient when a Doconce document reaches its final form
+This action is convenient when a DocOnce document reaches its final form
 and comments by different authors should be removed.
 
 Notes
 -----
 
-Doconce does not have a tag for longer notes, because implementation
+DocOnce does not have a tag for longer notes, because implementation
 of a "notes feature" is so easy using the ``preprocess`` or ``mako``
 programs. Just introduce some variable, say ``NOTES``, that you define
 through ``-DNOTES`` (or not) when running ``doconce format ...``. Inside
@@ -528,9 +559,8 @@ HTML
 Basics
 ~~~~~~
 
-Making an HTML version of a Doconce file ``mydoc.do.txt``
+Making an HTML version of a DocOnce file ``mydoc.do.txt``
 is performed by::
-
 
         Terminal> doconce format html mydoc
 
@@ -549,6 +579,16 @@ Pygments style is set by ``--pygments_html_style=style``, where ``style``
 can be ``default``, ``emacs``, ``perldoc``, and other valid names for
 Pygments styles.
 
+Handling of Movies
+~~~~~~~~~~~~~~~~~~
+
+MP4, WebM, and Ogg movies are typeset with the HTML5 ``video`` tag
+and the HTML code tries to load as many versions among MP4, WebM,
+and Ogg as exist (and the files are loaded in the mentioned order).
+If just the specified file is to be loaded, use the
+``--no_mp4_webm_ogg_alternatives`` command-line option.
+Other movie formats, e.g., ``.flv``, ``.mpeg`` and ``.avi``, are embedded via
+the older ``embed`` tag.
 
 HTML Styles
 ~~~~~~~~~~~
@@ -571,7 +611,7 @@ specified as ``--html_style=name``, where ``name`` can be
  * ``bloodish``: as ``bluish``, but dark read as color.
 
 Using ``--css=filename`` where ``filename`` is a non-existing file makes
-Doconce write the built-in style to that file. Otherwise the HTML
+DocOnce write the built-in style to that file. Otherwise the HTML
 links to the CSS stylesheet in ``filename``. Several stylesheets can
 be specified: ``--ccs=file1.css,file2.css,file3.css``.
 
@@ -580,8 +620,8 @@ HTML templates
 
 Templates are HTML files with "slots" ``%(main)s`` for the main body
 of text, ``%(title)s`` for the title, and ``%(date)s`` for the date.
-Doconce comes with a few templates. The usage of templates is
-described in a "separate document": "". That document describes how you your Doconce-generated
+DocOnce comes with a few templates. The usage of templates is
+described in a "separate document": "". That document describes how you your DocOnce-generated
 HTML file can have any specified layout.
 
 The HTML file can be embedded in a template with your own tailored
@@ -589,17 +629,16 @@ design, see a `tutorial <http://hplgit.github.io/doconce/doc/pub/tech_wrapper.ht
 valid HTML code and can have three "slots": ``%(title)s`` for a title,
 ``%(date)s`` for a date, and ``%(main)s`` for the main body of text. The
 latter is the
-Doconce document translated to HTML. The title becomes the first
-heading in the Doconce document, or the title (but a title is not
+DocOnce document translated to HTML. The title becomes the first
+heading in the DocOnce document, or the title (but a title is not
 recommended when using templates). The date is extracted from the
 ``DATE:`` line. With the template feature one can easily embed
-the text in the look and feel of a website. Doconce comes with
+the text in the look and feel of a website. DocOnce comes with
 two templates in ``bundled/html_styles``. Just copy the directory
 containing the template and the CSS and JavaScript files to your
 document directory, edit the template as needed (also check that
 paths to the ``css`` and ``js`` subdirectories are correct - according
 to how you store the template files), and run::
-
 
         Terminal> doconce format html mydoc --html_template=mytemplate.html
 
@@ -612,14 +651,14 @@ The HTML File Collection
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
 There are usually a range of files needed for an HTML document arising
-from a Doconce source. The needed files are listed in
+from a DocOnce source. The needed files are listed in
 ``.basename_html_file_collection``, where ``basename`` is the filestem of
-the Doconce file (i.e., the Doconce source is in ``basename.do.txt``).
+the DocOnce file (i.e., the DocOnce source is in ``basename.do.txt``).
 
 Filenames
 ~~~~~~~~~
 
-An HTML version of a Doconce document is often made in different styles,
+An HTML version of a DocOnce document is often made in different styles,
 calling for a need to rename the HTML output file. This is conveniently
 done by the ``--html_output=basename`` option, where ``basename`` is the
 filestem of the associated HTML files. The
@@ -627,7 +666,6 @@ filestem of the associated HTML files. The
 for the HTML document. Here is an example on making three versions of
 the HTML document: ``mydoc_bloodish.html``, ``mydoc_solarized``, and
 ``mydoc_vagrant``::
-
 
         Terminal> doconce format html mydoc --html_style=bloodish \ 
                   --html_output=mydoc_bloodish
@@ -640,16 +678,15 @@ the HTML document: ``mydoc_bloodish.html``, ``mydoc_solarized``, and
                   --html_template=templates/my_adapted_vagrant_template.html
         Terminal> doconce split_html mydoc_vagrant.html
 
-
 Blog Posts
 ----------
 
-Doconce can be used for writing blog posts provided the blog site accepts
+DocOnce can be used for writing blog posts provided the blog site accepts
 raw HTML code. Google's Blogger service (``blogger.com`` or
 ``blogname.blogspot.com``) is particularly well suited since it also
 allows extensive LaTeX mathematics via MathJax.
 
-1. Write the text of the blog post as a Doconce document without any
+1. Write the text of the blog post as a DocOnce document without any
    title, author, and date.
 
 2. Generate HTML as described above.
@@ -664,15 +701,25 @@ for demonstrations of blog posts at ``blogspot.no``.
 
 
 .. warning::
-    In the readers' comments after the blog post one cannot paste raw HTML
-    code with MathJax
-    scripts so there is no support for mathematics in the discussion forum.
+    The comment field after the blog post does not recognize MathJax (LaTeX)
+    mathematics or code with indentation. However, using a MathJax
+    bookmarklet, e.g., at `<http://checkmyworking.com/misc/mathjax-bookmarklet/>`_, one can get the mathematics properly rendered. The comment fields are
+    not suitable for computer code, though, as HTML tags are not allowed.
+
+
+
 
 
 .. note::
-   Figure files must be uploaded to some web site and the filenames name must
-   be replaced by the relevant URL. This can be automatically edited::
+   Figure files must be uploaded to some web site and the local filenames name must
+   be replaced by the relevant URL. This is usually done by using the
+   ``--figure_prefix=http://project.github.io/...`` option to give some URL
+   as prefix to all figure names (a similar ``--movie_prefix=`` option exists as
+   well).
    
+   Changing figure names in a blog post can also be done "manually" by
+   some editing code in the script that compiles the DocOnce document
+   to HTML format::
    
            cp mydoc.do.txt mydoc2.do.txt
            url="https//raw.github.com/someuser/someuser.github.com"
@@ -684,6 +731,12 @@ for demonstrations of blog posts at ``blogspot.no``.
            doconce format html mydoc2
            # Paste mydoc2.html into a new blog post page
 
+
+
+
+.. See here if MathJax stops working in HTML pages on blogger and elsewhere:
+
+.. `<http://weiqigao.blogspot.no/2013/03/enabling-mathjax-in-blogger.html>`_
 
 Blog posts at Google can also be published `automatically through email <http://support.google.com/blogger/bin/answer.py?hl=en&answer=41452>`_.
 A Python program can send the contents of the HTML file
@@ -698,7 +751,7 @@ Look at a `simple doconce example <http://doconce.wordpress.com>`_
 and a `scientific report <http://doconcereportdemo.wordpress.com/>`_
 to see blog posts with mathematics and code on WordPress.
 
-Speaking of WordPress, the related project `<http://pressbooks.com>`_ can take raw HTML code (from Doconce, for
+Speaking of WordPress, the related project `<http://pressbooks.com>`_ can take raw HTML code (from DocOnce, for
 instance) and produce very nice-looking books.  There is no support
 for mathematics in the text, though.
 
@@ -707,29 +760,34 @@ Pandoc and Markdown
 
 Output in Pandoc's extended Markdown format results from::
 
-
         Terminal> doconce format pandoc mydoc
 
-The name of the output file is ``mydoc.mkd``.
+The name of the output file is ``mydoc.md``.
 From this format one can go to numerous other formats::
 
-
-        Terminal> pandoc -R -t mediawiki -o mydoc.mwk --toc mydoc.mkd
+        Terminal> pandoc -R -t mediawiki -o mydoc.mwk --toc mydoc.md
 
 Pandoc supports ``latex``, ``html``, ``odt`` (OpenOffice), ``docx`` (Microsoft
 Word), ``rtf``, ``texinfo``, to mention some. The ``-R`` option makes
 Pandoc pass raw HTML or LaTeX to the output format instead of ignoring it,
 while the ``--toc`` option generates a table of contents.
 See the `Pandoc documentation <http://johnmacfarlane.net/pandoc/README.html>`_
-for the many features of the ``pandoc`` program. The HTML output from
+for the many features of the ``pandoc`` program.
+
+Markdown to HTML conversion
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The HTML output from
 ``pandoc`` needs adjustments to provide full support for MathJax LaTeX
 mathematics, and for this purpose one should use ``doconce md2html``::
-
 
         Terminal> doconce format pandoc mydoc
         Terminal> doconce m2html mydoc
 
 The result ``mydoc.html`` can be viewed in a browser.
+
+Using Pandoc to go from LaTeX to MS Word or HTML
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Pandoc is useful to go from LaTeX mathematics to, e.g., HTML or MS
 Word.  There are two ways (experiment to find the best one for your
@@ -737,7 +795,6 @@ document): ``doconce format pandoc`` and then translating using ``doconce
 md2latex`` (which runs ``pandoc``), or ``doconce format latex``, and then
 going from LaTeX to the desired format using ``pandoc``.
 Here is an example on the latter strategy::
-
 
         Terminal> doconce format latex mydoc
         Terminal> doconce ptex2tex mydoc
@@ -747,7 +804,7 @@ Here is an example on the latter strategy::
 When we go through ``pandoc``, only single equations, ``align``, or ``align*``
 environments are well understood for output to HTML.
 
-Note that Doconce applies the ``Verb`` macro from the ``fancyvrb`` package
+Note that DocOnce applies the ``Verb`` macro from the ``fancyvrb`` package
 while ``pandoc`` only supports the standard ``verb`` construction for
 inline verbatim text.  Moreover, quite some additional ``doconce
 replace`` and ``doconce subst`` edits might be needed on the ``.mkd`` or
@@ -755,16 +812,12 @@ replace`` and ``doconce subst`` edits might be needed on the ``.mkd`` or
 to MS Word.  Also when going to reStructuredText using Pandoc, it can
 be advantageous to go via LaTeX.
 
-Here is an example where we take a Doconce snippet (without title, author,
-and date), maybe with some unnumbered equations, and quickly generate
-HTML with mathematics displayed my MathJax::
+Strict Markdown
+~~~~~~~~~~~~~~~
 
-
-        Terminal> doconce format pandoc mydoc
-        Terminal> pandoc -t html -o mydoc.html -s --mathjax mydoc.mkd
-
-The ``-s`` option adds a proper header and footer to the ``mydoc.html`` file.
-This recipe is a quick way of makeing HTML notes with (some) mathematics.
+The option ``--strict_markdown_output`` generates plain or strict
+Markdown without the many extension that Pandoc accepts in Markdown
+syntax.
 
 GitHub-flavored Markdown
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -773,8 +826,9 @@ Adding the command-line option ``github-md`` turns on the GutHub-flavored
 Markdown dialect, which is used for the issue tracker on `GitHub <http://github.com>`_. A special feature is the support of task lists:
 unnumbered lists with ``[x]`` (task done) or ``[ ]`` (task not done).
 (Tables get typeset directly as HTML and the syntax for code highlighting
-is different from Pandoc extended Markdown.) Here is an example::
-
+is different from Pandoc extended Markdown.) Below is a typical
+response in a GitHub issue tracker
+where one first quotes the issue and then provides an answer::
 
         !bquote
         ===== Problems with a function =====
@@ -813,19 +867,96 @@ is different from Pandoc extended Markdown.) Here is an example::
 
 Say this text is stored in a file ``mycomments.do.txt``. Running::
 
-
         Terminal> doconce format pandoc mycomments --github_md
 
-produces ``mycomments.md`` which can be pasted into the Write field of
+produces the Markdown file ``mycomments.md``, which can be pasted into
+the Write field of
 the GitHub issue tracker. Turning on Preview shows the typesetting of
 the quote, compute code, inline verbatim, headings, the task list, and
 the table.
 
+MultiMarkdown
+~~~~~~~~~~~~~
+
+The option ``--multimarkdown_output`` generates the MultiMarkdown
+version of Markdown (as opposed to Pandoc-extended Markdown (default),
+strict Markdown, or GitHub-flavored Markdown).
+
+Strapdown rendering of Markdown text
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+`Strapdown <http://strapdownjs.com>`_ is a tool that can render Markdown
+text nicely in a web browser by just inserting an HTML header and
+footer in the Markdown file and load the file into a browser.
+The option ``--strapdown`` outputs the relevant header and footer.
+The output file must be renamed such that it gets the extension ``.html``::
+
+        Terminal> doconce format pandoc mydoc --strict_markdown_output \ 
+                  --strapdown --bootstrap_bootwatch_theme=slate
+        Terminal> mv mydoc.md mydoc.html
+
+The ``--bootstrap_bootwatch_theme=theme`` option is used to choose
+a `Bootswatch <http://bootswatch.com/>`_ theme whose names are
+found on the `Strapdown page <http://strapdownjs.com>`_.
 
 LaTeX
 -----
 
+
+.. note::
+   XeLaTeX and pdfLaTeX are used very much in the same way as standard
+   LaTeX. The minor differences are described in separate sections
+   of the documentation of the DocOnce to LaTeX translation.
+
+
+
+
 Making a LaTeX file ``mydoc.tex`` from ``mydoc.do.txt`` is done in two steps:
+1) compile the DocOnce source to the ``ptex2tex`` format, and 2) compile
+the ``ptex2tex`` format to standard LaTeX.
+The `ptex2tex <http://code.google.com/p/ptex2tex>`_ format can be
+viewed as an extended LaTeX. For DocOnce users, the ``ptex2tex`` format
+essentially means that the file consists of
+
+1. ``if-else`` statements for the ``preprocess`` processor such that
+   LaTeX constructions can be activated or deactivated, and
+
+2. all code environments can be typeset according to a ``.ptex2tex.cfg``
+   configuration file.
+
+Point 2 is only of interest if you aim to use a special computer code
+formatting that requires you to use a configuration file and
+the ``ptex2tex`` program.
+
+The reason for generating ``ptex2tex`` and not standard LaTeX directly
+from DocOnce was that the ``ptex2tex`` format shows a range of possible
+LaTeX constructions for controlling the layout. It can be instructive
+for LaTeX users to look at this code before choosing specific parts
+for some desired layout. Experts may also want to edit this code
+(which should be automated by a script such that the edits can be
+repeated when the DocOnce source is modified, see Step 2b below).
+(Direct control of the LaTeX layout in the ``doconce format`` program
+would not spit out alternative LaTeX constructs as is now done through
+the ``ptex2tex`` step.)
+
+Going from ``ptex2tex`` format to standard LaTeX format is enabled by
+either the ``ptex2tex`` program or DocOnce's (simplified) version of it:
+``doconce ptex2tex``. Details are given below.
+
+
+.. admonition:: Information on typesetting of inline verbatim
+
+   The ``ptex2tex`` and the ``doconce ptex2tex`` programs take inline verbatim
+   code, typeset with backticks in DocOnce, and translate this to::
+   
+           \Verb!text!
+   
+   Thereafter, if ``text`` does not contain illegal characters for the ``\texttt``
+   command, the latter is used instead since then LaTeX can insert
+   linebreaks in the inline verbatim text and hence avoid overfull hboxes.
+
+
+
 
 .. Note: putting code blocks inside a list is not successful in many
 
@@ -833,10 +964,9 @@ Making a LaTeX file ``mydoc.tex`` from ``mydoc.do.txt`` is done in two steps:
 
 .. environment, as used here.
 
-
-*Step 1.* Filter the doconce text to a pre-LaTeX form ``mydoc.p.tex`` for
-the ``ptex2tex`` program (or ``doconce ptex2tex``)::
-
+**Step 1.**
+Filter the doconce text to the ``ptex2tex`` "pre-LaTeX form"
+``mydoc.p.tex``::
 
         Terminal> doconce format latex mydoc
 
@@ -855,53 +985,61 @@ as `<http://goo.gl/>`_, `<http://tinyurl.com/>`_, and
 The default, ``--device=screen``, creates a PDF file for reading
 on a screen where links are just clickable.
 
-*Step 2.* Run ``ptex2tex`` (if you have it) to make a standard LaTeX file::
+There are many additional options (run ``doconce format --help`` and
+look for options starting with ``--latex`` to get a more verbose description):
 
+ * ``--latex_font=helvetica,palatino``
+
+ * ``--latex_papersize=a4,a6``
+
+ * ``--latex_bibstyle=plain``
+
+ * ``--latex_title_layout=titlepage,std,beamer,doconce_heading``
+
+ * ``--latex_style=std,Springer_lncse,Springer_llncs,Springer_T2,...``
+
+ * ``--latex_list_of_exercises=loe,toc,none``
+
+ * ``--latex_fancy_header``
+
+ * ``--latex_section_headings=std,blue,strongblue,gray,gray-wide``
+
+ * ``--latex_colored_table_rows=blue,gray,no``
+
+ * ``--latex_todonotes``
+
+ * ``--latex_double_spacing``
+
+ * ``--latex_preamble=filename``
+
+ * ``--latex_admon=mdfbox,graybox2,grayicon,yellowicon,paragraph,colors1,colors2``
+
+ * ``--latex_admon_color=0.34,0.02,0.8``
+
+ * ``--latex_admon_envir_map=2``
+
+ * ``--latex_exercise_numbering=absolute,chapter``
+
+ * ``--latex_movie=media9,href,multimedia,movie15``
+
+ * ``--latex_movie_controls=on``
+
+ * ``--latex_external_movie_viewer`` (for ``movie15`` package)
+
+ * ``--xelatex``
+
+**Step 2.**
+Run ``ptex2tex`` (if you have installed the
+Python ptex2tex package) to make a standard LaTeX file::
 
         Terminal> ptex2tex mydoc
 
-In case you do not have ``ptex2tex``, you may run a (very) simplified version::
-
+In case you do not have ``ptex2tex``, you may run the (simplified) version
+that comes with DocOnce::
 
         Terminal> doconce ptex2tex mydoc
 
-
-Note that Doconce generates a ``.p.tex`` file with some preprocessor macros
-that can be used to steer certain properties of the LaTeX document.
-For example, to turn on the Helvetica font instead of the standard
-Computer Modern font, run::
-
-
-        Terminal> ptex2tex -DHELVETICA mydoc
-        Terminal> doconce ptex2tex mydoc -DHELVETICA  # alternative
-
-The title, authors, and date are by default typeset in a non-standard
-way to enable a nicer treatment of multiple authors having
-institutions in common. However, the standard LaTeX "maketitle" heading
-is also available through ``-DLATEX_HEADING=traditional``.
-A separate titlepage can be generated by
-``-DLATEX_HEADING=titlepage``.
-
-Preprocessor variables to be defined or undefined are
-
- * ``XELATEX`` for processing by ``xelatex``
-
- * ``PALATINO`` for the Palatino font
-
- * ``HELVETICA`` for the Helvetica font
-
- * ``A4PAPER`` for A4 paper size
-
- * ``A6PAPER`` for A6 paper size (suitable for reading PDFs on phones)
-
- * ``MOVIE`` for specifying how movies are handled: the value ``media9``
-   implies the ``media9`` package and the ``\includemedia`` command (default),
-   while other values are ``movie15`` (``\includemovie`` command),
-   ``multimedia`` (for Beamer-style ``\movie`` command),
-   or ``href-run`` (for the plain `\h`run:file`_` command)
-
- * ``MOVIE_CONTROLS`` adds buttons for starting/stopping movies if the
-   ``media9`` package is used.
+The ``ptex2tex`` command can set two preprocessor variables:
 
  * ``PREAMBLE`` to turn the LaTeX preamble on or off (i.e., complete document
    or document to be included elsewhere - and note that
@@ -910,56 +1048,29 @@ Preprocessor variables to be defined or undefined are
 
  * ``MINTED`` for inclusion of the minted package for typesetting of
    code with the Pygments tool (which requires ``latex``
-   or ``pdflatex`` to be run with the ``-shell-escape`` option)
+   or ``pdflatex`` to be run with the ``-shell-escape`` option); not used
+   for ``doconce ptex2tex`` only in the ``ptex2tex`` program
 
- * ``TODONOTES`` for using the fancy ``todonotes`` package for typesetting
-   inline comments (looks much like track changes in MS Word). This
-   macro has only effect if inline comments are used (name, colon,
-   and comment inside brackets).
-
- * ``LINENUMBERS`` for inclusion of line numbers in the text.
-
- * ``COLORED_TABLE_ROWS`` for coloring every other table rows (set this
-   variable to ``gray`` or ``blue``).
-
- * ``BLUE_SECTION_HEADINGS`` for blue section and subsection headings
-
- * ``LATEX_HEADING`` for the typesetting of the title, author, parts of
-   preamble (values: ``traditional`` for traditional LaTeX heading,
-   ``titlepage`` for a separate titlepage, ``Springer_collection`` for
-   edited volumes on Springer, ``beamer`` for Beamer slides, ``doconce_heading``
-   (default) for listing institutions after names).
-
- * ``LATEX_STYLE`` for speficying the style:
-   ``std`` for standard LaTeX, ``Springer_lncse``, ``Springer_T2``,
-   ``Springer_llncse`` (the latter three are not tested).
-   The style dictates the type of ``documentclass`` as well as inclusion of
-   special packages and commands.
-
-If you are not satisfied with the Doconce preamble, you can provide
+If you are not satisfied with the generated DocOnce preamble, you can provide
 your own preamble by adding the command-line option ``--latex_preamble=myfile``.
-In case ``myfile`` contains a documentclass definition, Doconce assumes
+In case ``myfile`` contains a documentclass definition, DocOnce assumes
 that the file contains the *complete* preamble you want (not that all
 the packages listed in the default preamble are required and must be
 present in ``myfile``). Otherwise, ``myfile`` is assumed to contain
-*additional* LaTeX code to be added to the Doconce default preamble.
+*additional* LaTeX code to be added to the DocOnce default preamble.
 
 The ``ptex2tex`` tool makes it possible to easily switch between many
-different fancy formattings of computer or verbatim code in LaTeX
-documents. After any ``!bc`` command in the Doconce source you can
-insert verbatim block styles as defined in your ``.ptex2tex.cfg``
-file, e.g., ``!bc sys`` for a terminal session, where ``sys`` is set to
-a certain environment in ``.ptex2tex.cfg`` (e.g., ``CodeTerminal``).
-There are about 40 styles to choose from, and you can easily add
-new ones.
+different fancy formattings of computer code in LaTeX documents. After
+any ``!bc`` command in the DocOnce source you can insert verbatim block
+styles as defined in your ``.ptex2tex.cfg`` file, e.g., ``!bc sys`` for a
+terminal session, where ``sys`` is set to a certain environment in
+``.ptex2tex.cfg`` (e.g., ``CodeTerminal``).  There are about 40 styles to
+choose from, and you can easily add new ones.
 
-Also the ``doconce ptex2tex`` command supports preprocessor directives
-for processing the ``.p.tex`` file. The command allows specifications
+The ``doconce ptex2tex`` allows specifications
 of code environments as well. Here is an example::
 
-
-        Terminal> doconce ptex2tex mydoc -DLATEX_HEADING=traditional \ 
-                  -DPALATINO -DA6PAPER \ 
+        Terminal> doconce ptex2tex mydoc \ 
                   "sys=\begin{quote}\begin{verbatim}@\end{verbatim}\end{quote}" \ 
                   fpro=minted fcod=minted shcod=Verbatim envir=ans:nt
 
@@ -981,8 +1092,8 @@ If no environments like ``sys``, ``fpro``, or the common
 ``envir`` are defined on the command line, the plain ``\begin{Verbatim}``
 and ``\end{Verbatim}`` instructions are used.
 
-
-*Step 2b (optional).* Edit the ``mydoc.tex`` file to your needs.
+**Step 2b (optional).**
+Edit the ``mydoc.tex`` file to your needs.
 For example, you may want to substitute ``section`` by ``section*`` to
 avoid numbering of sections, you may want to insert linebreaks
 (and perhaps space) in the title, etc. This can be automatically
@@ -991,14 +1102,12 @@ commands. The former works with substituting text directly, while the
 latter performs substitutions using regular expressions.
 You will use ``doconce replace`` to edit ``section{`` to ``section*{``::
 
-
         Terminal> doconce replace 'section{' 'section*{' mydoc.tex
 
 For fixing the line break of a title, you may pick a word in the
 title, say "Using", and insert a break after than word. With
 ``doconce subst`` this is easy employing regular expressions with
 a group before "Using" and a group after::
-
 
         Terminal> doconce subst 'title\{(.+)Using (.+)\}' \ 
                   'title{\g<1> \\\\ [1.5mm] Using \g<2>' mydoc.tex
@@ -1009,9 +1118,9 @@ substitutions. You are anyway encourged to make a script for
 generating PDF from the LaTeX file so the ``doconce subst`` or
 ``doconce replace`` commands can be put inside the script.
 
-*Step 3.* Compile ``mydoc.tex``
+**Step 3.**
+Compile ``mydoc.tex``
 and create the PDF file::
-
 
         Terminal> latex mydoc
         Terminal> latex mydoc
@@ -1020,20 +1129,21 @@ and create the PDF file::
         Terminal> latex mydoc
         Terminal> dvipdf mydoc
 
+See the next two sections for compilation with XeLaTeX or pdfLaTeX.
 
-If one wishes to run ``ptex2tex`` and use the minted LaTeX package for
+If one wishes to use the minted LaTeX package for
 typesetting code blocks (``Minted_Python``, ``Minted_Cpp``, etc., in
 ``ptex2tex`` specified through the ``*pro`` and ``*cod`` variables in
 ``.ptex2tex.cfg`` or ``$HOME/.ptex2tex.cfg``), the minted LaTeX package is
-needed.  This package is included by running ``ptex2tex`` with the
-``-DMINTED`` option::
-
+needed.  This package is automatically included by ``doconce ptex2tex`` if
+the minted style is used, while you have to include the
+``-DMINTED`` preprocessor option when running the ``ptex2tex`` program::
 
         Terminal> ptex2tex -DMINTED mydoc
 
-In this case, ``latex`` must be run with the
+If the minted style is used, ``latex`` (or ``pdflatex`` or ``xelatex``)
+*must* be run with the
 ``-shell-escape`` option::
-
 
         Terminal> latex -shell-escape mydoc
         Terminal> latex -shell-escape mydoc
@@ -1041,11 +1151,6 @@ In this case, ``latex`` must be run with the
         Terminal> bibitem mydoc     # if bibliography
         Terminal> latex -shell-escape mydoc
         Terminal> dvipdf mydoc
-
-When running ``doconce ptex2tex mydoc envir=minted`` (or other minted
-specifications with ``doconce ptex2tex``), the minted package is automatically
-included so there is no need for the ``-DMINTED`` option.
-
 
 PDFLaTeX
 --------
@@ -1053,68 +1158,64 @@ PDFLaTeX
 Running ``pdflatex`` instead of ``latex`` follows almost the same steps,
 but the start is::
 
-
         Terminal> doconce format latex mydoc
 
 Then ``ptex2tex`` is run as explained above, and finally::
-
 
         Terminal> pdflatex -shell-escape mydoc
         Terminal> makeindex mydoc   # if index
         Terminal> bibitem mydoc     # if bibliography
         Terminal> pdflatex -shell-escape mydoc
 
-
 XeLaTeX
 -------
 
 XeLaTeX is an alternative to pdfLaTeX and is run in almost the
-same way, except for the ``-DXELATEX`` flag to ptex2tex::
+same way, except for the ``--xelatex`` flag to ``doconce format``::
 
-
-        Terminal> doconce format pdflatex mydoc
-        Terminal> doconce ptex2tex mydoc -DXELATEX
-        Terminal> ptex2tex -DXELATEX mydoc  # alternative
+        Terminal> doconce format pdflatex mydoc --xelatex
+        Terminal> doconce ptex2tex mydoc
         Terminal> xelatex mydoc
 
+From PDF to e-book formats
+--------------------------
 
+PDF (as generated from LaTeX above) can be read on most devices today.
+However, for Kindle and other devices specialized for e-books you
+need to convert to their format. The `Calibre <http://calibre-ebook.com/>`_
+program can produce epub, mobi, and other e-book formats from PDF,
+see a `description <http://www.dedoimedo.com/computers/latex-lyx-e-books.html>`_.
 
 Plain ASCII Text
 ----------------
 
-We can go from Doconce "back to" plain untagged text suitable for viewing
+We can go from DocOnce "back to" plain untagged text suitable for viewing
 in terminal windows, inclusion in email text, or for insertion in
 computer source code::
 
-
         Terminal> doconce format plain mydoc.do.txt  # results in mydoc.txt
-
 
 reStructuredText
 ----------------
 
-Going from Doconce to reStructuredText gives a lot of possibilities to
-go to other formats. First we filter the Doconce text to a
+Going from DocOnce to reStructuredText gives a lot of possibilities to
+go to other formats. First we filter the DocOnce text to a
 reStructuredText file ``mydoc.rst``::
-
 
         Terminal> doconce format rst mydoc.do.txt
 
 We may now produce various other formats::
-
 
         Terminal> rst2html.py  mydoc.rst > mydoc.html # html
         Terminal> rst2latex.py mydoc.rst > mydoc.tex  # latex
         Terminal> rst2xml.py   mydoc.rst > mydoc.xml  # XML
         Terminal> rst2odt.py   mydoc.rst > mydoc.odt  # OpenOffice
 
-
 The OpenOffice file ``mydoc.odt`` can be loaded into OpenOffice and
 saved in, among other things, the RTF format or the Microsoft Word format.
 However, it is more convenient to use the program ``unovonv``
 to convert between the many formats OpenOffice supports *on the command line*.
 Run::
-
 
         Terminal> unoconv --show
 
@@ -1123,13 +1224,12 @@ For example, the following commands take
 ``mydoc.odt`` to Microsoft Office Open XML format,
 classic MS Word format, and PDF::
 
-
         Terminal> unoconv -f ooxml mydoc.odt
         Terminal> unoconv -f doc mydoc.odt
         Terminal> unoconv -f pdf mydoc.odt
 
-
-*Remark about Mathematical Typesetting.* At the time of this writing, there is no easy way to go from Doconce
+**Remark about Mathematical Typesetting.**
+At the time of this writing, there is no easy way to go from DocOnce
 and LaTeX mathematics to reST and further to OpenOffice and the
 "MS Word world". Mathematics is only fully supported by ``latex`` as
 output and to a wide extent also supported by the ``sphinx`` output format.
@@ -1147,42 +1247,63 @@ Sphinx
 Sphinx documents demand quite some steps in their creation. We have automated
 most of the steps through the ``doconce sphinx_dir`` command::
 
-
         Terminal> doconce sphinx_dir author="authors' names" \ 
                   title="some title" version=1.0 dirname=sphinxdir \ 
-                  theme=mytheme file1 file2 file3 ...
+                  theme=mytheme mydoc
 
 The keywords ``author``, ``title``, and ``version`` are used in the headings
 of the Sphinx document. By default, ``version`` is 1.0 and the script
-will try to deduce authors and title from the doconce files ``file1``,
-``file2``, etc. that together represent the whole document. Note that
-none of the individual Doconce files ``file1``, ``file2``, etc. should
-include the rest as their union makes up the whole document.
+will try to deduce authors and title from the doconce file ``mydoc.do.txt``
 The default value of ``dirname`` is ``sphinx-rootdir``. The ``theme``
 keyword is used to set the theme for design of HTML output from
 Sphinx (the default theme is ``'default'``).
 
-With a single-file document in ``mydoc.do.txt`` one often just runs::
-
+One often just runs the simple command::
 
         Terminal> doconce sphinx_dir mydoc
 
-and then an appropriate Sphinx directory ``sphinx-rootdir`` is made with
+which creates the Sphinx directory ``sphinx-rootdir`` with
 relevant files.
 
 The ``doconce sphinx_dir`` command generates a script
 ``automake_sphinx.py`` for compiling the Sphinx document into an HTML
-document.  One can either run ``automake_sphinx.py`` or perform the
-steps in the script manually, possibly with necessary modifications.
-Normally, executing the script works well, but if you are new
-to Sphinx and end up producing quite some Sphinx documents, I encourave
-you to read the Sphinx documentation and study the ``automake_sphinx.py``
-file.
+document.  Run::
 
-*Links.* The ``automake_sphinx.py`` script copies directories named ``fig*``
+        Terminal> python automake_sphinx.py
+
+As the output also tells, you can see the Sphinx HTML version of the document
+by running::
+
+        Terminal> google-chrome sphinx-rootdir/_build/html/index.html
+
+or loading the ``index.html`` file manually into your favorite web browser.
+
+If you cycle through editing the DocOnce file and watching the
+HTML output, you should observe that ``automake_sphinx.py`` does not
+recompile the DocOnce file if the Sphinx ``.rst`` version already exists.
+In each edit-and-watch cycle do::
+
+        Terminal> rm mydoc.rst; python automake_sphinx.py
+
+
+.. admonition:: Tip
+
+   If you are new
+   to Sphinx and end up producing quite some Sphinx documents, you are encouraged
+   to read the Sphinx documentation and study the ``automake_sphinx.py``
+   file. Maybe you want to do things differently.
+
+
+
+
+The following paragraphs describes the many possibilities for steering
+the Sphinx output.
+
+**Links.**
+The ``automake_sphinx.py`` script copies directories named ``fig*``
 over to the Sphinx directory so that figures are accessible
 in the Sphinx compilation.  It also examines ``MOVIE:`` and ``FIGURE:``
-commands in the Doconce file to find other image files and copies
+commands in the DocOnce file to find other image files and copies
 these too. I strongly recommend to put files
 to which there are local links (not ``http:`` or ``file:`` URLs) in
 a directory named ``_static``. The ``automake_sphinx.py`` copies
@@ -1195,9 +1316,10 @@ accordingly. For example, a link to ``dir1/dir2/myfile.txt`` is changed
 to ``_static/myfile.txt`` and ``myfile.txt`` is copied to ``_static``.
 However, I recommend instead that you manually copy
 files to ``_static`` when you want to link to them, or let your
-script which compiles the Doconce document do it automatically.
+script which compiles the DocOnce document do it automatically.
 
-*Themes.* Doconce comes with a rich collection of HTML themes for Sphinx documents,
+**Themes.**
+DocOnce comes with a rich collection of HTML themes for Sphinx documents,
 much larger than what is found in the standard Sphinx distribution.
 Additional themes include
 ``agni``,
@@ -1220,7 +1342,7 @@ All the themes are packed out in the Sphinx directory, and the
 ``doconce sphinx_dir`` insert lots of extra code in the ``conf.py``
 file to enable easy specification and customization of themes.
 For example, modules are loaded for the additional themes that
-come with Doconce, code is inserted to allow customization of
+come with DocOnce, code is inserted to allow customization of
 the look and feel of themes, etc. The ``conf.py`` file is a
 good starting point for fine-tuning your favorite team, and your
 own ``conf.py`` file can later be supplied and used when running
@@ -1232,7 +1354,6 @@ A script
 For example,
 to realize the themes ``fenics``, ``pyramid``, and ``pylon`` one writes::
 
-
         Terminal> ./make-themes.sh fenics pyramid pylon
 
 The resulting directories with HTML documents are ``_build/html_fenics``
@@ -1242,13 +1363,14 @@ it is easy to check out various themes to find the one that is most
 attractive for your document.
 
 You may supply your own theme and avoid copying all the themes
-that come with Doconce into the Sphinx directory. Just specify
+that come with DocOnce into the Sphinx directory. Just specify
 ``theme_dir=path`` on the command line, where ``path`` is the relative
 path to the directory containing the Sphinx theme. You must also
 specify a configure file by ``conf.py=path``, where ``path`` is the
 relative path to your ``conf.py`` file.
 
-*Example.* Say you like the ``scipy_lectures`` theme, but you want
+**Example.**
+Say you like the ``scipy_lectures`` theme, but you want
 a table of contents to appear *to the right*, much in the same style
 as in the ``default`` theme (where the table of contents is to the left).
 You can then run ``doconce sphinx_dir``, invoke a text editor with the
@@ -1256,7 +1378,6 @@ You can then run ``doconce sphinx_dir``, invoke a text editor with the
 edit the following ``nosidebar`` to ``false`` and ``rightsidebar`` to ``true``.
 Alternatively, you may write a little script using ``doconce replace``
 to replace a portion of text in ``conf.py`` by a new one::
-
 
         doconce replace "elif html_theme == 'scipy_lectures':
             html_theme_options = {
@@ -1282,10 +1403,8 @@ Obviously, we could also have changed colors in the edit above.
 The final alternative is to save the edited ``conf.py`` file somewhere
 and reuse it the next time ``doconce sphinx_dir`` is run::
 
-
         doconce sphinx_dir theme=scipy_lectures \ 
                            conf.py=../some/path/conf.py mydoc
-
 
 The manual Sphinx procedure
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1294,16 +1413,15 @@ If it is not desirable to use the autogenerated scripts explained
 above, here is the complete manual procedure of generating a
 Sphinx document from a file ``mydoc.do.txt``.
 
-*Step 1.* Translate Doconce into the Sphinx format::
-
+**Step 1.**
+Translate DocOnce into the Sphinx format::
 
         Terminal> doconce format sphinx mydoc
 
-
-*Step 2.* Create a Sphinx root directory
+**Step 2.**
+Create a Sphinx root directory
 either manually or by using the interactive ``sphinx-quickstart``
 program. Here is a scripted version of the steps with the latter::
-
 
         mkdir sphinx-rootdir
         sphinx-quickstart <<EOF
@@ -1336,9 +1454,8 @@ of HTML pages. The ``doconce sphinx_dir`` generator makes an extended ``conv.py`
 file where, among other things, several useful Sphinx extensions
 are included.
 
-
-*Step 3.* Copy the ``mydoc.rst`` file to the Sphinx root directory::
-
+**Step 3.**
+Copy the ``mydoc.rst`` file to the Sphinx root directory::
 
         Terminal> cp mydoc.rst sphinx-rootdir
 
@@ -1349,9 +1466,9 @@ or simply copy your figure directories to ``sphinx-rootdir``.
 Links to local files in ``mydoc.rst`` must be modified to links to
 files in the ``_static`` directory, see comment above.
 
-*Step 4.* Edit the generated ``index.rst`` file so that ``mydoc.rst``
+**Step 4.**
+Edit the generated ``index.rst`` file so that ``mydoc.rst``
 is included, i.e., add ``mydoc`` to the ``toctree`` section so that it becomes::
-
 
         .. toctree::
            :maxdepth: 2
@@ -1360,12 +1477,11 @@ is included, i.e., add ``mydoc`` to the ``toctree`` section so that it becomes::
 
 (The spaces before ``mydoc`` are important!)
 
-*Step 5.* Generate, for instance, an HTML version of the Sphinx source::
-
+**Step 5.**
+Generate, for instance, an HTML version of the Sphinx source::
 
         make clean   # remove old versions
         make html
-
 
 Sphinx can generate a range of different formats:
 standalone HTML, HTML in separate directories with ``index.html`` files,
@@ -1373,39 +1489,35 @@ a large single HTML file, JSON files, various help files (the qthelp, HTML,
 and Devhelp projects), epub, LaTeX, PDF (via LaTeX), pure text, man pages,
 and Texinfo files.
 
-*Step 6.* View the result::
-
+**Step 6.**
+View the result::
 
         Terminal> firefox _build/html/index.html
-
 
 Note that verbatim code blocks can be typeset in a variety of ways
 depending the argument that follows ``!bc``: ``cod`` gives Python
 (``code-block:: python`` in Sphinx syntax) and ``cppcod`` gives C++, but
 all such arguments can be customized both for Sphinx and LaTeX output.
 
-
 Wiki Formats
 ------------
 
-There are many different wiki formats, but Doconce only supports three:
+There are many different wiki formats, but DocOnce only supports three:
 `Googlecode wiki <http://code.google.com/p/support/wiki/WikiSyntax>`_,
 `MediaWiki <http://www.mediawiki.org/wiki/Help:Formatting>`_, and
 `Creole Wiki <http://www.wikicreole.org/wiki/Creole1.0>`_.
 These formats are called
 ``gwiki``, ``mwiki``, and ``cwiki``, respectively.
-Transformation from Doconce to these formats is done by::
-
+Transformation from DocOnce to these formats is done by::
 
         Terminal> doconce format gwiki mydoc.do.txt
         Terminal> doconce format mwiki mydoc.do.txt
         Terminal> doconce format cwiki mydoc.do.txt
 
-
 The produced MediaWiki can be tested in the `sandbox of
 wikibooks.org <http://en.wikibooks.org/wiki/Sandbox>`_. The format
 works well with Wikipedia, Wikibooks, and
-`ShoutWiki <http://doconcedemo.shoutwiki.com/wiki/Doconce_demo_page>`_,
+`ShoutWiki <http://doconcedemo.shoutwiki.com/wiki/DocOnce_demo_page>`_,
 but not always well elsewhere
 (see `this example <http://doconcedemo.jumpwiki.com/wiki/First_demo>`_).
 
@@ -1413,19 +1525,17 @@ Large MediaWiki documents can be made with the
 `Book creator <http://en.wikipedia.org/w/index.php?title=Special:Book&bookcmd=book_creator>`_.
 From the MediaWiki format one can go to other formats with aid
 of `mwlib <http://pediapress.com/code/>`_. This means that one can
-easily use Doconce to write `Wikibooks <http://en.wikibooks.org>`_
+easily use DocOnce to write `Wikibooks <http://en.wikibooks.org>`_
 and publish these in PDF and MediaWiki format, while
 at the same time, the book can also be published as a
 standard LaTeX book, a Sphinx web document, or a collection of HTML files.
-
-
 
 The Googlecode wiki document, ``mydoc.gwiki``, is most conveniently stored
 in a directory which is a clone of the wiki part of the Googlecode project.
 This is far easier than copying and pasting the entire text into the
 wiki editor in a web browser.
 
-When the Doconce file contains figures, each figure filename must in
+When the DocOnce file contains figures, each figure filename must in
 the ``.gwiki`` file be replaced by a URL where the figure is
 available. There are instructions in the file for doing this. Usually,
 one performs this substitution automatically (see next section).
@@ -1434,8 +1544,8 @@ Google Docs
 -----------
 
 Google Docs are normally made online in the interactive editor. However,
-you may upload a Doconce document to Google Docs. This requires transforming
-the Doconce document to one of the accepted formats for Google Docs:
+you may upload a DocOnce document to Google Docs. This requires transforming
+the DocOnce document to one of the accepted formats for Google Docs:
 
  * OpenOffice: ``doconce format rst`` and then run
    ``rst2odt`` (or ``rst2odt.py``). Upload the ``.odt`` file, click
@@ -1463,74 +1573,67 @@ Google Docs. Support for mathematics is probably impossible until
 Google Docs can import LaTeX files, but LaTeX mathematics can be embedded
 in Google Docs and the `googledoc2latex <http://code.google.com/p/googledoc2latex>`_ script can convert a Google document to LaTeX.
 
-Tweaking the Doconce Output
+Tweaking the DocOnce Output
 ---------------------------
 
 Occasionally, one would like to tweak the output in a certain format
-from Doconce. One example is figure filenames when transforming
-Doconce to reStructuredText. Since Doconce does not know if the
+from DocOnce. One example is figure filenames when transforming
+DocOnce to reStructuredText. Since DocOnce does not know if the
 ``.rst`` file is going to be filtered to LaTeX or HTML, it cannot know
 if ``.eps`` or ``.png`` is the most appropriate image filename.
 The solution is to use a text substitution command or code with, e.g., sed,
 perl, python, or scitools subst, to automatically edit the output file
-from Doconce. It is then wise to run Doconce and the editing commands
-from a script to automate all steps in going from Doconce to the final
+from DocOnce. It is then wise to run DocOnce and the editing commands
+from a script to automate all steps in going from DocOnce to the final
 format(s). The ``make.sh`` files in ``docs/manual`` and ``docs/tutorial``
 constitute comprehensive examples on how such scripts can be made.
-
 
 Demos
 -----
 
-The current text is generated from a Doconce format stored in the file::
-
+The current text is generated from a DocOnce format stored in the file::
 
         doc/tutorial/tutorial.do.txt
 
 The file ``make.sh`` in the ``tutorial`` directory of the
-Doconce source code contains a demo of how to produce a variety of
+DocOnce source code contains a demo of how to produce a variety of
 formats.  The source of this tutorial, ``tutorial.do.txt`` is the
 starting point.  Running ``make.sh`` and studying the various generated
 files and comparing them with the original ``tutorial.do.txt`` file,
-gives a quick introduction to how Doconce is used in a real case.
+gives a quick introduction to how DocOnce is used in a real case.
 
 There is another demo in the ``docs/manual`` directory which
 translates the more comprehensive documentation, ``manual.do.txt``, to
 various formats. The ``make.sh`` script runs a set of translations.
 
-
-
-Installation of Doconce and its Dependencies
+Installation of DocOnce and its Dependencies
 ============================================
 
 Below, we explain the manual installation of all software that may be
-needed when working with Doconce documents.
+needed when working with DocOnce documents.
 The impatient way to install what is needed is to run the
-`doconce_install_all.sh <doconce_install_all.sh>`_ script.
+`install_doconce.sh <install_doconce.sh>`_ (or
+`install_doconce.py <install_doconce.py>`_) script.
 
-Doconce
+DocOnce
 -------
 
-Doconce itself is pure Python code hosted at `<https://github.com/hplgit/doconce>`_.  Its installation from the
+DocOnce itself is pure Python code hosted at `<https://github.com/hplgit/doconce>`_.  Its installation from the
 Git source follows the standard procedure::
 
-
-        # Doconce
+        # DocOnce
         git clone git@github.com:hplgit/doconce.git
         cd doconce
         sudo python setup.py install
         cd ..
 
-Since Doconce is frequently updated, it is recommended to use the
+Since DocOnce is frequently updated, it is recommended to use the
 above procedure and whenever a problem occurs, make sure to
 update to the most recent version::
-
 
         cd doconce
         git pull origin master
         sudo python setup.py install
-
-
 
 Dependencies
 ------------
@@ -1542,8 +1645,10 @@ software. However, if you want other formats as output
 as preprocesors, spellcheck, file differences, bibliographies,
 and so on, the software below must be installed.
 
-.. Make a debpkg_doconce.txt file with everything that is needed on Debian
+To install all needed packages on a GNU/Linux Debian system, such as
+Ubuntu, you can jump to the script in the section `Quick Debian/Ubuntu Install`_.
 
+.. Make a debpkg_doconce.txt file with everything that is needed on Debian
 
 Preprocessors
 ~~~~~~~~~~~~~
@@ -1551,24 +1656,20 @@ Preprocessors
 If you make use of the `Preprocess <http://code.google.com/p/preprocess>`_
 preprocessor, this program must be installed::
 
-
         svn checkout http://preprocess.googlecode.com/svn/trunk/ preprocess
         cd preprocess
         cd doconce
         sudo python setup.py install
         cd ..
 
-
 A much more advanced alternative to Preprocess is
 `Mako <http://www.makotemplates.org>`_. Its installation is most
 conveniently done by ``pip``::
-
 
         pip install Mako
 
 This command requires ``pip`` to be installed. On Debian Linux systems,
 such as Ubuntu, the installation is simply done by::
-
 
         sudo apt-get install python-pip
 
@@ -1583,31 +1684,26 @@ Image file handling
 ~~~~~~~~~~~~~~~~~~~
 
 Different output formats require different formats of image files.
-For example, PostScript or Encapuslated PostScript is required for ``latex``
-output, while HTML needs JPEG, GIF, or PNG formats.
-Doconce calls up programs from the ImageMagick suite for converting
-image files to a proper format if needed. The `ImageMagick suite <http://www.imagemagick.org/script/index.php>`_ can be installed on all major platforms.
-On Debian Linux (including Ubuntu) systems one can simply write::
-
+For example, PostScript or Encapuslated PostScript is required for
+``latex`` output, while HTML needs JPEG, GIF, or PNG formats.  DocOnce
+calls up programs from the ImageMagick suite for converting image
+files to a proper format if needed. The `ImageMagick suite <http://www.imagemagick.org/script/index.php>`_ can be installed on all
+major platforms.  On Debian Linux (including Ubuntu) systems one can
+simply write::
 
         sudo apt-get install imagemagick
-
 
 The convenience program ``doconce combine_images``, for combining several
 images into one, will use ``montage`` and ``convert`` from ImageMagick and
 the ``pdftk``, ``pdfnup``, and ``pdfcrop`` programs from the ``texlive-extra-utils``
 Debian package. The latter gets installed by::
 
-
         sudo apt-get install texlive-extra-utils
-
 
 Automatic image conversion from EPS to PDF calls up ``epstopdf``, which
 can be installed by::
 
-
         sudo apt-get install texlive-font-utils
-
 
 Spellcheck
 ~~~~~~~~~~
@@ -1615,10 +1711,7 @@ Spellcheck
 The utility ``doconce spellcheck`` applies the ``ispell`` program for
 spellcheck. On Debian (including Ubuntu) it is installed by::
 
-
         sudo apt-get install ispell
-
-
 
 Bibliography
 ~~~~~~~~~~~~
@@ -1627,17 +1720,13 @@ The Python package `Publish <https://bitbucket.org/logg/publish>`_ is needed if 
 in your document. On the website, click on *Clone*, copy the
 command and run it::
 
-
         hg clone https://bitbucket.org/logg/publish
 
 Thereafter go to the ``publish`` directory and run the ``setup.py`` script
 for installing Publish::
 
-
         cd publish
         sudo python setup.py
-
-
 
 Ptex2tex for LaTeX Output
 ~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1646,14 +1735,12 @@ To make LaTeX documents with very flexible choice of typesetting of
 verbatim code blocks you need `ptex2tex <http://code.google.com/p/ptex2tex>`_,
 which is installed by::
 
-
         svn checkout http://ptex2tex.googlecode.com/svn/trunk/ ptex2tex
         cd ptex2tex
         sudo python setup.py install
 
 It may happen that you need additional style files, you can run
 a script, ``cp2texmf.sh``::
-
 
         cd latex
         sh cp2texmf.sh  # copy stylefiles to ~/texmf directory
@@ -1663,7 +1750,6 @@ This script copies some special stylefiles that
 that ``ptex2tex`` potentially makes use of. Some more standard stylefiles
 are also needed. These are installed by::
 
-
         sudo apt-get install texlive
 
 on Debian Linux (including Ubuntu) systems. TeXShop on Mac comes with
@@ -1671,7 +1757,7 @@ the necessary stylefiles (if not, they can be found by googling and installed
 manually in the ``~/texmf/tex/latex/misc`` directory).
 
 Note that the ``doconce ptex2tex`` command, which needs no installation
-beyond Doconce itself, can be used as a simpler alternative to the ``ptex2tex``
+beyond DocOnce itself, can be used as a simpler alternative to the ``ptex2tex``
 program.
 
 The *minted* LaTeX style is offered by ``ptex2tex`` and ``doconce ptext2tex``
@@ -1679,18 +1765,15 @@ and popular among many
 users. This style requires the package `Pygments <http://pygments.org>`_
 to be installed. On Debian Linux::
 
-
         sudo apt-get install python-pygments
 
 Alternatively, the package can be installed manually::
-
 
         hg clone ssh://hg@bitbucket.org/birkenfeld/pygments-main pygments
         cd pygments
         sudo python setup.py install
 
 One can also do the simple::
-
 
         pip install sphinx
 
@@ -1729,14 +1812,12 @@ program, meaning that if you do not use ``ptex2tex``, you do not need
 
 Relevant Debian packages that gives you all of these LaTeX packages are::
 
-
         texlive
         texlive-extra-utils
         texlive-latex-extra
         texlive-font-utils
 
 On old Ubuntu 12.04 one has to do ``sudo add-apt-repository ppa:texlive-backports/ppa`` and ``sudo apt-get update`` first, or alternatively install these as well::
-
 
         texlive-math-extra
         texlive-bibtex-extra
@@ -1754,14 +1835,12 @@ If you want to use the *anslistings* code environment with ``ptex2tex``
 the `ptex2tex source <https://code.google.com/p/ptex2tex/source/browse/trunk/latex/styles/with_license/anslistings.sty>`_. It should get installed
 by the ``cp2texmf.sh`` script executed above.
 
-
 reStructuredText (reST) Output
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The ``rst`` output from Doconce allows further transformation to LaTeX,
+The ``rst`` output from DocOnce allows further transformation to LaTeX,
 HTML, XML, OpenOffice, and so on, through the `docutils <http://docutils.sourceforge.net>`_ package.  The installation of the
 most recent version can be done by::
-
 
         svn checkout \ 
           http://docutils.svn.sourceforge.net/svnroot/docutils/trunk/docutils
@@ -1771,16 +1850,13 @@ most recent version can be done by::
 
 The command::
 
-
         pip install sphinx
 
 installs Docutils along with Sphinx and Pygments.
 
 To use the OpenOffice suite you will typically on Debian systems install::
 
-
         sudo apt-get install unovonv libreoffice libreoffice-dmaths
-
 
 There is a possibility to create PDF files from reST documents
 using ReportLab instead of LaTeX. The enabling software is
@@ -1795,7 +1871,6 @@ Output to ``sphinx`` requires of course the
 `Sphinx software <http://sphinx.pocoo.org>`_,
 installed by::
 
-
         hg clone https://bitbucket.org/birkenfeld/sphinx
         cd sphinx
         sudo python setup.py install
@@ -1803,11 +1878,9 @@ installed by::
 
 An alternative is::
 
-
         pip install sphinx
 
-
-Doconce comes with many Sphinx themes that are not part of the
+DocOnce comes with many Sphinx themes that are not part of the
 standard Sphinx source distribution. Some of these themes require
 additional Python/Sphinx modules to be installed:
 
@@ -1819,17 +1892,18 @@ additional Python/Sphinx modules to be installed:
 
  * impressjs: `<https://github.com/shkumagai/sphinxjp.themes.impressjs>`_
 
+ * sagecellserver: `<https://github.com/kriskda/sphinx-sagecell>`_
+
 These must be downloaded or cloned, and ``setup.py`` must be run as shown
 above.
 
 Markdown and Pandoc Output
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The Doconce format ``pandoc`` outputs the document in the Pandoc
+The DocOnce format ``pandoc`` outputs the document in the Pandoc
 extended Markdown format, which via the ``pandoc`` program can be
 translated to a range of other formats. Installation of `Pandoc <http://johnmacfarlane.net/pandoc/>`_, written in Haskell, is most
 easily done by::
-
 
         sudo apt-get install pandoc
 
@@ -1841,14 +1915,13 @@ Epydoc Output
 When the output format is ``epydoc`` one needs that program too, installed
 by::
 
-
         svn co https://epydoc.svn.sourceforge.net/svnroot/epydoc/trunk/epydoc epydoc
         cd epydoc
         sudo make install
         cd ..
 
-
-*Remark.* Several of the packages above installed from source code
+**Remark.**
+Several of the packages above installed from source code
 are also available in Debian-based system through the
 ``apt-get install`` command. However, we recommend installation directly
 from the version control system repository as there might be important
@@ -1857,13 +1930,13 @@ run ``svn update``, and then ``sudo python setup.py install``. For
 Mercurial (``hg``) directories, go to the directory, run
 ``hg pull; hg update``, and then ``sudo python setup.py install``.
 
-The ``doconce diff`` command
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Analyzing file differences
+~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The ``doconce diff file1 file prog`` command for illustrating differences between
 two files ``file1`` and ``file2`` using the program ``prog`` requires ``prog``
 to be installed. By default, ``prog`` is ``difflib`` which comes with Python
-and is always present if you have Doconce installed. Another choice, ``diff``,
+and is always present if you have DocOnce installed. Another choice, ``diff``,
 should be available on all Unix/Linux systems. Other choices, their
 URL, and their ``sudo apt-get install`` command on Debian (Ubuntu) systems
 appear in the table below.
@@ -1880,12 +1953,13 @@ appear in the table below.
 ``tkdiff.tcl``                                                                             `tkdiff <https://sourceforge.net/projects/tkdiff/>`_                                       not in Debian                                                                              
 =========================================================================================  =========================================================================================  =========================================================================================  
 
+.. _install:debian:script:
+
 Quick Debian/Ubuntu Install
 ---------------------------
 
 On Debian (including Ubuntu) systems, it is straightforward to install the
-long series of Doconce dependencies::
-
+long series of DocOnce dependencies::
 
         # Version control systems
         sudo apt-get install -y mercurial git subversion
@@ -1893,36 +1967,31 @@ long series of Doconce dependencies::
         # Python
         sudo apt-get install -y idle ipython python-pip python-pdftools texinfo
         
-        # These lines are only necessary for Ubuntu 12.04 to install texlive 2012
-        ubuntu_version=`lsb_release -r | awl '{print $2}'`
-        if [ $ubuntu_version = "12.04" ]; then
-          sudo add-apt-repository ppa:texlive-backports/ppa
-          sudo apt-get update
-        fi
         # LaTeX
         sudo apt-get install -y texlive texlive-extra-utils texlive-latex-extra texlive-math-extra texlive-font-utils
         # or sudo apt-get install -y texlive-full  # get everything
         sudo apt-get install -y latexdiff auctex
         
         # Image and movie tools
-        sudo apt-get install -y imagemagick netpbm mjpegtools pdftk giftrans gv evince smpeg-plaympeg mplayer totem ffmpeg libav-tools
+        sudo apt-get install -y imagemagick netpbm mjpegtools pdftk giftrans gv libav-tools libavcodec-extra-53 libx264-dev ffmpeg mencoder evince mplayer gnome-mplayer totem vlc browser-plugin-vlc
         
         # Misc
         sudo apt-get install -y ispell pandoc libreoffice unoconv libreoffice-dmaths curl a2ps wdiff meld xxdiff diffpdf kdiff3 diffuse
         
         # More Python software
-        pip install sphinx  # install pygments and docutils too
-        pip install mako
-        pip install -e svn+http://preprocess.googlecode.com/svn/trunk#egg=preprocess
-        pip install -e hg+https://bitbucket.org/logg/publish#egg=publish
+        sudo pip install sphinx  # install pygments and docutils too
+        sudo pip install mako
+        sudo pip install -e svn+http://preprocess.googlecode.com/svn/trunk#egg=preprocess
+        sudo pip install -e hg+https://bitbucket.org/logg/publish#egg=publish
         
-        pip install -e hg+https://bitbucket.org/ecollins/cloud_sptheme#egg=cloud_sptheme
-        pip install -e git+https://github.com/ryan-roemer/sphinx-bootstrap-theme#egg=sphinx-bootstrap-theme
-        pip install -e hg+https://bitbucket.org/miiton/sphinxjp.themes.solarized#egg=sphinxjp.themes.solarized
-        pip install -e git+https://github.com/shkumagai/sphinxjp.themes.impressjs#egg=sphinxjp.themes.impressjs
-        pip install -e svn+https://epydoc.svn.sourceforge.net/svnroot/epydoc/trunk/epydoc#egg=epydoc
+        sudo pip install -e hg+https://bitbucket.org/ecollins/cloud_sptheme#egg=cloud_sptheme
+        sudo pip install -e git+https://github.com/ryan-roemer/sphinx-bootstrap-theme#egg=sphinx-bootstrap-theme
+        sudo pip install -e hg+https://bitbucket.org/miiton/sphinxjp.themes.solarized#egg=sphinxjp.themes.solarized
+        sudo pip install -e git+https://github.com/shkumagai/sphinxjp.themes.impressjs#egg=sphinxjp.themes.impressjs
+        sudo pip install -e git+https://github.com/kriskda/sphinx-sagecell#egg=sphinx-sagecell
+        sudo pip install -e svn+https://epydoc.svn.sourceforge.net/svnroot/epydoc/trunk/epydoc#egg=epydoc
         
-        # Doconce itself
+        # DocOnce itself
         rm -rf srclib   # put downloaded software in srclib
         mkdir srclib
         cd srclib
@@ -1939,12 +2008,5 @@ long series of Doconce dependencies::
         cd latex
         sh cp2texmf.sh  # copy stylefiles to ~/texmf directory
         cd ../../..
-
-
-
-
-
-
-
 
 

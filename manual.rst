@@ -1,24 +1,25 @@
-.. Automatically generated reST file from Doconce source
+.. Automatically generated reStructuredText file from Doconce source
    (https://github.com/hplgit/doconce/)
 
-Doconce Description
+.. |nbsp| unicode:: 0xA0
+   :trim:
+
+DocOnce Description
 ===================
 
 :Author: Hans Petter Langtangen
-:Date: Aug 31, 2013
+:Date: Jun 20, 2014
 
 .. lines beginning with # are doconce comment lines
 
 .. (documents can also have mako comment lines)
 
-
-
 .. _what:is:doconce:
 
-What Is Doconce?
+What Is DocOnce?
 ================
 
-Doconce is a very simple and minimally tagged markup language that
+DocOnce is a very simple and minimally tagged markup language that
 looks like ordinary ASCII text, much like what you would use in an
 email, but the text can be transformed to numerous other formats,
 including HTML, Sphinx, LaTeX, PDF, reStructuredText (reST), Markdown,
@@ -27,106 +28,110 @@ Epytext, and also plain (untagged) text for email.
 From reST or Markdown you can go to XML, OpenOffice, MS
 Word, HTML, LaTeX, PDF, DocBook, GNU Texinfo, and more.
 
-Doconce supports a working strategy of never duplicating information.
+DocOnce supports a working strategy of never duplicating information.
 Text is written in a single place and then transformed to a number of
 different destinations of diverse type: scientific reports, software
 manuals, books, thesis, software source code, wikis, blog posts, emails,
 etc.  The slogan is: "Write once, include anywhere".
 
-Here are some Doconce features:
+Here are some DocOnce features:
 
-  * Doconce addresses small and large documents containing
+  * DocOnce addresses small and large documents containing
     *text with much computer source code and
     LaTeX mathematics*, where the output is desired in different formats
     such as LaTeX, pdfLaTeX, Sphinx, HTML,
     MediaWiki, blogger.com, and wordpress.com.
-    A piece of Doconce text can enter (e.g.) a classical
+    A piece of DocOnce text can enter (e.g.) a classical
     science book, an ebook, a web document, and a blog post.
 
-  * Doconce targets in particular large book projects where many different
+  * DocOnce targets in particular large book projects where many different
     pieces of text and software can be assembled and published in different
     formats for different devices.
 
-  * Doconce enables authors who write for many times of media
+  * DocOnce enables authors who write for many times of media
     (blog posts, wikis, LaTeX manuscripts, Sphinx, HTML) to use a common
     source language such that lots of different pieces can easily be
     brought together later to form a coherent (big) document.
 
-  * Doconce has good support for copying computer code
+  * DocOnce has good support for copying computer code
     directly from the source code files via regular expressions
     for the start and end lines.
 
-  * Doconce first runs two preprocessors (Preprocess and Mako), which
+  * DocOnce first runs two preprocessors (Preprocess and Mako), which
     allow programming constructs (includes, if-tests, function calls)
     as part of the text. This feature makes it easy to write *one text*
     with different flavors: long vs short text, Python vs Matlab code
     examples, experimental vs mature content.
 
-  * Doconce can be converted to plain *untagged* text,
+  * DocOnce can be converted to plain *untagged* text,
     often desirable for email and computer code documentation.
 
-  * Doconce markup does include tags, so the format is more tagged than
+  * DocOnce markup does include tags, so the format is more tagged than
     Markdown, but less than reST, and very much less than
     LaTeX and HTML.
 
-  * Compared to the related tools Sphinx and Markdown, Doconce
+  * Compared to the related tools Sphinx and Markdown, DocOnce
     allows more types of equations (especially systems of
     equations with references), has more flexible
     inclusion of source code, integrates preprocessors, has
     special support for exercises, and produces
     cleaner LaTeX and HTML output.
 
-*History.* Doconce was developed in 2006 at a time when most popular
-markup languages used quite some tagging.  Later, almost untagged
-markup languages like Markdown and the Pandoc translator became
-popular. Doconce is not a replacement of Pandoc, which is a
-considerably more sophisticated project. Moreover, Doconce was
-developed mainly to fulfill the needs for a flexible source code base
-for books with much mathematics and computer code.
+**History.**
+The DocOnce development started in 2006 at a time when
+most popular markup languages used quite some tagging (LaTeX,
+reStructuredText, HTML).  Later, almost untagged markup languages,
+especially `Markdown <http://daringfireball.net/projects/markdown/>`_
+and its sisters `MultiMarkdown <http://fletcherpenney.net/multimarkdown/>`_ and `Pandoc-extended
+Markdown <http://johnmacfarlane.net/pandoc/>`_, became popular. DocOnce
+looks much like Markdown and is in particular close to the
+functionality and nature of MultiMarkdown. The advantage of DocOnce,
+however, is a series of features for supporting both small and large
+documents (books in particular) with much mathematics and computer
+code. DocOnce can also output Sphinx (not supported by Pandoc or
+MultiMarkdown), a format that is very attractive for presenting
+scientific material on the web.  A recent dialect of DocOnce allows
+Markdown syntax, extended with DocOnce syntax as you like, as valid
+input to the DocOnce translator.
 
-*Disclaimer.* Doconce is a simple tool, largely based on interpreting
-and handling text through regular expressions. The possibility for
-tweaking the layout is obviously limited since the text can go to
-all sorts of sophisticated markup languages. Moreover, because of
-limitations of regular expressions, some formatting of Doconce syntax
-may face problems when transformed to HTML, LaTeX, Sphinx, and similar
-formats.
+**Disclaimer.**
+DocOnce applies *text transformations*, mostly via
+regular expressions. This is not a fool-proof method of translation
+compared to real parsing. The possibility for tweaking the layout in
+the DocOnce document is obviously limited (compared to LaTeX and HTML
+in particular) since the text can go to all sorts of sophisticated
+markup languages. This can be compensated, however, by clever use of
+the programmable preprocessors and by automatic editing of the output
+(via regular expressions).
 
-
-
-
-
-Installation of Doconce and its Dependencies
+Installation of DocOnce and its Dependencies
 ============================================
 
 Below, we explain the manual installation of all software that may be
-needed when working with Doconce documents.
+needed when working with DocOnce documents.
 The impatient way to install what is needed is to run the
-`doconce_install_all.sh <doconce_install_all.sh>`_ script.
+`install_doconce.sh <install_doconce.sh>`_ (or
+`install_doconce.py <install_doconce.py>`_) script.
 
-Doconce
+DocOnce
 -------
 
-Doconce itself is pure Python code hosted at `<https://github.com/hplgit/doconce>`_.  Its installation from the
+DocOnce itself is pure Python code hosted at `<https://github.com/hplgit/doconce>`_.  Its installation from the
 Git source follows the standard procedure::
 
-
-        # Doconce
+        # DocOnce
         git clone git@github.com:hplgit/doconce.git
         cd doconce
         sudo python setup.py install
         cd ..
 
-Since Doconce is frequently updated, it is recommended to use the
+Since DocOnce is frequently updated, it is recommended to use the
 above procedure and whenever a problem occurs, make sure to
 update to the most recent version::
-
 
         cd doconce
         git pull origin master
         sudo python setup.py install
-
-
 
 Dependencies
 ------------
@@ -138,8 +143,10 @@ software. However, if you want other formats as output
 as preprocesors, spellcheck, file differences, bibliographies,
 and so on, the software below must be installed.
 
-.. Make a debpkg_doconce.txt file with everything that is needed on Debian
+To install all needed packages on a GNU/Linux Debian system, such as
+Ubuntu, you can jump to the script in the section `Quick Debian/Ubuntu Install`_.
 
+.. Make a debpkg_doconce.txt file with everything that is needed on Debian
 
 Preprocessors
 ~~~~~~~~~~~~~
@@ -147,24 +154,20 @@ Preprocessors
 If you make use of the `Preprocess <http://code.google.com/p/preprocess>`_
 preprocessor, this program must be installed::
 
-
         svn checkout http://preprocess.googlecode.com/svn/trunk/ preprocess
         cd preprocess
         cd doconce
         sudo python setup.py install
         cd ..
 
-
 A much more advanced alternative to Preprocess is
 `Mako <http://www.makotemplates.org>`_. Its installation is most
 conveniently done by ``pip``::
-
 
         pip install Mako
 
 This command requires ``pip`` to be installed. On Debian Linux systems,
 such as Ubuntu, the installation is simply done by::
-
 
         sudo apt-get install python-pip
 
@@ -179,31 +182,26 @@ Image file handling
 ~~~~~~~~~~~~~~~~~~~
 
 Different output formats require different formats of image files.
-For example, PostScript or Encapuslated PostScript is required for ``latex``
-output, while HTML needs JPEG, GIF, or PNG formats.
-Doconce calls up programs from the ImageMagick suite for converting
-image files to a proper format if needed. The `ImageMagick suite <http://www.imagemagick.org/script/index.php>`_ can be installed on all major platforms.
-On Debian Linux (including Ubuntu) systems one can simply write::
-
+For example, PostScript or Encapuslated PostScript is required for
+``latex`` output, while HTML needs JPEG, GIF, or PNG formats.  DocOnce
+calls up programs from the ImageMagick suite for converting image
+files to a proper format if needed. The `ImageMagick suite <http://www.imagemagick.org/script/index.php>`_ can be installed on all
+major platforms.  On Debian Linux (including Ubuntu) systems one can
+simply write::
 
         sudo apt-get install imagemagick
-
 
 The convenience program ``doconce combine_images``, for combining several
 images into one, will use ``montage`` and ``convert`` from ImageMagick and
 the ``pdftk``, ``pdfnup``, and ``pdfcrop`` programs from the ``texlive-extra-utils``
 Debian package. The latter gets installed by::
 
-
         sudo apt-get install texlive-extra-utils
-
 
 Automatic image conversion from EPS to PDF calls up ``epstopdf``, which
 can be installed by::
 
-
         sudo apt-get install texlive-font-utils
-
 
 Spellcheck
 ~~~~~~~~~~
@@ -211,10 +209,7 @@ Spellcheck
 The utility ``doconce spellcheck`` applies the ``ispell`` program for
 spellcheck. On Debian (including Ubuntu) it is installed by::
 
-
         sudo apt-get install ispell
-
-
 
 Bibliography
 ~~~~~~~~~~~~
@@ -223,17 +218,13 @@ The Python package `Publish <https://bitbucket.org/logg/publish>`_ is needed if 
 in your document. On the website, click on *Clone*, copy the
 command and run it::
 
-
         hg clone https://bitbucket.org/logg/publish
 
 Thereafter go to the ``publish`` directory and run the ``setup.py`` script
 for installing Publish::
 
-
         cd publish
         sudo python setup.py
-
-
 
 Ptex2tex for LaTeX Output
 ~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -242,14 +233,12 @@ To make LaTeX documents with very flexible choice of typesetting of
 verbatim code blocks you need `ptex2tex <http://code.google.com/p/ptex2tex>`_,
 which is installed by::
 
-
         svn checkout http://ptex2tex.googlecode.com/svn/trunk/ ptex2tex
         cd ptex2tex
         sudo python setup.py install
 
 It may happen that you need additional style files, you can run
 a script, ``cp2texmf.sh``::
-
 
         cd latex
         sh cp2texmf.sh  # copy stylefiles to ~/texmf directory
@@ -259,7 +248,6 @@ This script copies some special stylefiles that
 that ``ptex2tex`` potentially makes use of. Some more standard stylefiles
 are also needed. These are installed by::
 
-
         sudo apt-get install texlive
 
 on Debian Linux (including Ubuntu) systems. TeXShop on Mac comes with
@@ -267,7 +255,7 @@ the necessary stylefiles (if not, they can be found by googling and installed
 manually in the ``~/texmf/tex/latex/misc`` directory).
 
 Note that the ``doconce ptex2tex`` command, which needs no installation
-beyond Doconce itself, can be used as a simpler alternative to the ``ptex2tex``
+beyond DocOnce itself, can be used as a simpler alternative to the ``ptex2tex``
 program.
 
 The *minted* LaTeX style is offered by ``ptex2tex`` and ``doconce ptext2tex``
@@ -275,18 +263,15 @@ and popular among many
 users. This style requires the package `Pygments <http://pygments.org>`_
 to be installed. On Debian Linux::
 
-
         sudo apt-get install python-pygments
 
 Alternatively, the package can be installed manually::
-
 
         hg clone ssh://hg@bitbucket.org/birkenfeld/pygments-main pygments
         cd pygments
         sudo python setup.py install
 
 One can also do the simple::
-
 
         pip install sphinx
 
@@ -325,14 +310,12 @@ program, meaning that if you do not use ``ptex2tex``, you do not need
 
 Relevant Debian packages that gives you all of these LaTeX packages are::
 
-
         texlive
         texlive-extra-utils
         texlive-latex-extra
         texlive-font-utils
 
 On old Ubuntu 12.04 one has to do ``sudo add-apt-repository ppa:texlive-backports/ppa`` and ``sudo apt-get update`` first, or alternatively install these as well::
-
 
         texlive-math-extra
         texlive-bibtex-extra
@@ -350,14 +333,12 @@ If you want to use the *anslistings* code environment with ``ptex2tex``
 the `ptex2tex source <https://code.google.com/p/ptex2tex/source/browse/trunk/latex/styles/with_license/anslistings.sty>`_. It should get installed
 by the ``cp2texmf.sh`` script executed above.
 
-
 reStructuredText (reST) Output
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The ``rst`` output from Doconce allows further transformation to LaTeX,
+The ``rst`` output from DocOnce allows further transformation to LaTeX,
 HTML, XML, OpenOffice, and so on, through the `docutils <http://docutils.sourceforge.net>`_ package.  The installation of the
 most recent version can be done by::
-
 
         svn checkout \
           http://docutils.svn.sourceforge.net/svnroot/docutils/trunk/docutils
@@ -367,16 +348,13 @@ most recent version can be done by::
 
 The command::
 
-
         pip install sphinx
 
 installs Docutils along with Sphinx and Pygments.
 
 To use the OpenOffice suite you will typically on Debian systems install::
 
-
         sudo apt-get install unovonv libreoffice libreoffice-dmaths
-
 
 There is a possibility to create PDF files from reST documents
 using ReportLab instead of LaTeX. The enabling software is
@@ -391,7 +369,6 @@ Output to ``sphinx`` requires of course the
 `Sphinx software <http://sphinx.pocoo.org>`_,
 installed by::
 
-
         hg clone https://bitbucket.org/birkenfeld/sphinx
         cd sphinx
         sudo python setup.py install
@@ -399,11 +376,9 @@ installed by::
 
 An alternative is::
 
-
         pip install sphinx
 
-
-Doconce comes with many Sphinx themes that are not part of the
+DocOnce comes with many Sphinx themes that are not part of the
 standard Sphinx source distribution. Some of these themes require
 additional Python/Sphinx modules to be installed:
 
@@ -415,17 +390,18 @@ additional Python/Sphinx modules to be installed:
 
  * impressjs: `<https://github.com/shkumagai/sphinxjp.themes.impressjs>`_
 
+ * sagecellserver: `<https://github.com/kriskda/sphinx-sagecell>`_
+
 These must be downloaded or cloned, and ``setup.py`` must be run as shown
 above.
 
 Markdown and Pandoc Output
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The Doconce format ``pandoc`` outputs the document in the Pandoc
+The DocOnce format ``pandoc`` outputs the document in the Pandoc
 extended Markdown format, which via the ``pandoc`` program can be
 translated to a range of other formats. Installation of `Pandoc <http://johnmacfarlane.net/pandoc/>`_, written in Haskell, is most
 easily done by::
-
 
         sudo apt-get install pandoc
 
@@ -437,14 +413,13 @@ Epydoc Output
 When the output format is ``epydoc`` one needs that program too, installed
 by::
 
-
         svn co https://epydoc.svn.sourceforge.net/svnroot/epydoc/trunk/epydoc epydoc
         cd epydoc
         sudo make install
         cd ..
 
-
-*Remark.* Several of the packages above installed from source code
+**Remark.**
+Several of the packages above installed from source code
 are also available in Debian-based system through the
 ``apt-get install`` command. However, we recommend installation directly
 from the version control system repository as there might be important
@@ -453,13 +428,13 @@ run ``svn update``, and then ``sudo python setup.py install``. For
 Mercurial (``hg``) directories, go to the directory, run
 ``hg pull; hg update``, and then ``sudo python setup.py install``.
 
-The ``doconce diff`` command
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Analyzing file differences
+~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The ``doconce diff file1 file prog`` command for illustrating differences between
 two files ``file1`` and ``file2`` using the program ``prog`` requires ``prog``
 to be installed. By default, ``prog`` is ``difflib`` which comes with Python
-and is always present if you have Doconce installed. Another choice, ``diff``,
+and is always present if you have DocOnce installed. Another choice, ``diff``,
 should be available on all Unix/Linux systems. Other choices, their
 URL, and their ``sudo apt-get install`` command on Debian (Ubuntu) systems
 appear in the table below.
@@ -476,12 +451,13 @@ appear in the table below.
 ``tkdiff.tcl``                                                                             `tkdiff <https://sourceforge.net/projects/tkdiff/>`_                                       not in Debian                                                                              
 =========================================================================================  =========================================================================================  =========================================================================================  
 
+.. _install:debian:script:
+
 Quick Debian/Ubuntu Install
 ---------------------------
 
 On Debian (including Ubuntu) systems, it is straightforward to install the
-long series of Doconce dependencies::
-
+long series of DocOnce dependencies::
 
         # Version control systems
         sudo apt-get install -y mercurial git subversion
@@ -489,36 +465,31 @@ long series of Doconce dependencies::
         # Python
         sudo apt-get install -y idle ipython python-pip python-pdftools texinfo
         
-        # These lines are only necessary for Ubuntu 12.04 to install texlive 2012
-        ubuntu_version=`lsb_release -r | awl '{print $2}'`
-        if [ $ubuntu_version = "12.04" ]; then
-          sudo add-apt-repository ppa:texlive-backports/ppa
-          sudo apt-get update
-        fi
         # LaTeX
         sudo apt-get install -y texlive texlive-extra-utils texlive-latex-extra texlive-math-extra texlive-font-utils
         # or sudo apt-get install -y texlive-full  # get everything
         sudo apt-get install -y latexdiff auctex
         
         # Image and movie tools
-        sudo apt-get install -y imagemagick netpbm mjpegtools pdftk giftrans gv evince smpeg-plaympeg mplayer totem ffmpeg libav-tools
+        sudo apt-get install -y imagemagick netpbm mjpegtools pdftk giftrans gv libav-tools libavcodec-extra-53 libx264-dev ffmpeg mencoder evince mplayer gnome-mplayer totem vlc browser-plugin-vlc
         
         # Misc
         sudo apt-get install -y ispell pandoc libreoffice unoconv libreoffice-dmaths curl a2ps wdiff meld xxdiff diffpdf kdiff3 diffuse
         
         # More Python software
-        pip install sphinx  # install pygments and docutils too
-        pip install mako
-        pip install -e svn+http://preprocess.googlecode.com/svn/trunk#egg=preprocess
-        pip install -e hg+https://bitbucket.org/logg/publish#egg=publish
+        sudo pip install sphinx  # install pygments and docutils too
+        sudo pip install mako
+        sudo pip install -e svn+http://preprocess.googlecode.com/svn/trunk#egg=preprocess
+        sudo pip install -e hg+https://bitbucket.org/logg/publish#egg=publish
         
-        pip install -e hg+https://bitbucket.org/ecollins/cloud_sptheme#egg=cloud_sptheme
-        pip install -e git+https://github.com/ryan-roemer/sphinx-bootstrap-theme#egg=sphinx-bootstrap-theme
-        pip install -e hg+https://bitbucket.org/miiton/sphinxjp.themes.solarized#egg=sphinxjp.themes.solarized
-        pip install -e git+https://github.com/shkumagai/sphinxjp.themes.impressjs#egg=sphinxjp.themes.impressjs
-        pip install -e svn+https://epydoc.svn.sourceforge.net/svnroot/epydoc/trunk/epydoc#egg=epydoc
+        sudo pip install -e hg+https://bitbucket.org/ecollins/cloud_sptheme#egg=cloud_sptheme
+        sudo pip install -e git+https://github.com/ryan-roemer/sphinx-bootstrap-theme#egg=sphinx-bootstrap-theme
+        sudo pip install -e hg+https://bitbucket.org/miiton/sphinxjp.themes.solarized#egg=sphinxjp.themes.solarized
+        sudo pip install -e git+https://github.com/shkumagai/sphinxjp.themes.impressjs#egg=sphinxjp.themes.impressjs
+        sudo pip install -e git+https://github.com/kriskda/sphinx-sagecell#egg=sphinx-sagecell
+        sudo pip install -e svn+https://epydoc.svn.sourceforge.net/svnroot/epydoc/trunk/epydoc#egg=epydoc
         
-        # Doconce itself
+        # DocOnce itself
         rm -rf srclib   # put downloaded software in srclib
         mkdir srclib
         cd srclib
@@ -536,8 +507,6 @@ long series of Doconce dependencies::
         sh cp2texmf.sh  # copy stylefiles to ~/texmf directory
         cd ../../..
 
-
-
 .. Here are some comment lines that do not affect any formatting
 
 .. these lines are converted to comments in the output format.
@@ -548,7 +517,6 @@ long series of Doconce dependencies::
 
 .. the comment if there are no blank lines after the comment.
 
-
 .. One can use ## and the mako preprocessor to remove comments
 
 .. *before* doconce sees the text. That can be useful when
@@ -557,65 +525,53 @@ long series of Doconce dependencies::
 
 .. The mako tool also supports <%doc> .. </%doc>
 
-
-
-
 Demos
 -----
 
-
-The current text is generated from a Doconce format stored in the
+The current text is generated from a DocOnce format stored in the
 directory::
-
 
         doc/manual/manual.do.txt
 
-file in the Doconce source code tree. Here you can run a
+file in the DocOnce source code tree. Here you can run a
 ``make.sh`` script to generate a lot of different
 formats: HTML, LaTeX, plain text, etc., stored in the subdirectory ``demo``.
 
 Another demo is found in::
-
 
         doc/tutorial/tutorial.do.txt
 
 In the ``tutorial`` directory there is also a ``make.sh`` file producing a
 lot of formats in the subdirectory ``demo``.
 
-.. Example on including another Doconce file:
-
-
+.. Example on including another DocOnce file:
 
 .. _doconce2formats:
 
-From Doconce to Other Formats
+From DocOnce to Other Formats
 =============================
 
-Transformation of a Doconce document ``mydoc.do.txt`` to various other
+Transformation of a DocOnce document ``mydoc.do.txt`` to various other
 formats apply the script ``doconce format``::
 
+        Terminal> doconce format formatname mydoc.do.txt
 
-        Terminal> doconce format format mydoc.do.txt
+or drop the extension::
 
-or just::
-
-
-        Terminal> doconce format format mydoc
-
+        Terminal> doconce format formatname mydoc
 
 Generating a makefile
 ---------------------
 
 Producing HTML, Sphinx, and in particular LaTeX documents from
-Doconce sources requires a few commands. Often you want to
+DocOnce sources requires a few commands. Often you want to
 produce several different formats. The relevant commands should
 then be placed in a script that acts as a "makefile".
 
 The ``doconce makefile`` can be used to automatically generate
 such a makefile, more precisely a Python script ``make.py``, which
-carries out the commands explained below. If our Doconce source
+carries out the commands explained below. If our DocOnce source
 is in ``main_myproj.do.txt``, we run::
-
 
         doconce makefile main_myproj html pdflatex sphinx
 
@@ -627,23 +583,53 @@ A handy feature of the generated ``make.py`` script is that it
 inserts checks for successful runs of the many ``doconce`` commands,
 and if something goes wrong, the script aborts.
 
-
 Preprocessing
 -------------
 
 The ``preprocess`` and ``mako`` programs are used to preprocess the
-file, and options to ``preprocess`` and/or ``mako`` can be added after the
-filename. For example::
+file. The DocOnce program detects whether ``preprocess`` and/or ``mako``
+statements are present and runs the corresponding programs, first
+``preprocess`` and then ``mako``.
 
+Variables to ``preprocess`` and/or ``mako`` can be added after the
+filename with the syntax ``-DMYVAR``, ``-DMYVAR=val`` or ``MYVAR=val``.
 
-        Terminal> doconce format latex mydoc -Dextra_sections -DVAR1=5     # preprocess
-        Terminal> doconce format latex yourdoc extra_sections=True VAR1=5  # mako
+ * The form ``-DMYVAR`` defines the variable ``MYVAR`` for ``preprocess`` (like the
+   same syntax for the C preprocessor - ``MYVAR`` is defined, but has
+   not specific value). When running ``mako``, ``-DMYVAR`` means that
+   ``MYVAR`` has the (Python) value ``True``.
+
+ * The expressions ``-DMYVAR=val`` and ``MYVAR=val`` are
+   equivalent. When running ``preprocess``, ``MYVAR`` is defined and has
+   the value ``val`` (``# #ifdef MYVAR`` and ``# #if MYVAR == "val"`` are both
+   true tests), while for ``mako``, ``MYVAR`` exists as
+   variable and has the value ``val`` (``% if MYVAR == "val"`` is true).
+
+Note that ``MYVAR=False`` defines ``MYVAR`` in ``preprocess`` and
+any test ``# #ifdef MYVAR`` is always true, regardless of the value one has
+set ``MYVAR`` to, so a better test is
+``# #if MYVAR == True``. In general, it is recommended to go with
+``preprocess`` directives if the tests are very simple, as in
+``# #ifdef MYVAR`` or ``# #if FORMAT == "latex"``, otherwise use
+only ``mako`` syntax like ``% if MYVAR or YOURVAR:`` to incorporate
+``if`` tests in the preprocessor phases.
+
+Two examples on defining preprocessor variables are::
+
+        Terminal> doconce format sphinx mydoc -Dextra_sections -DVAR1=5
+        Terminal> doconce format sphinx mydoc extra_sections=True VAR1=5
 
 The variable ``FORMAT`` is always defined as the current format when
-running ``preprocess`` or ``mako``. That is, in the last example, ``FORMAT`` is
-defined as ``latex``. Inside the Doconce document one can then perform
-format specific actions through tests like ``#if FORMAT == "latex"``
-(for ``preprocess``) or ``% if FORMAT == "latex":`` (for ``mako``).
+running ``preprocess`` or ``mako``. That is, in the above examples, ``FORMAT`` is
+defined as ``sphinx``. Inside the DocOnce document one can then perform
+format specific actions through tests like ``#if FORMAT == "sphinx"``
+(for ``preprocess``) or ``% if FORMAT == "sphinx":`` (for ``mako``).
+
+The result of running ``preprocess`` on a DocOnce file ``mydoc.do.txt``
+is available in a file ``tmp_preprocess__mydoc.do.txt``. Similarly,
+the result of running ``mako`` is available in
+``tmp_mako__mydoc.do.txt``. By examining these files one can see exactly
+what the preprocessors have done.
 
 Removal of inline comments
 --------------------------
@@ -653,22 +639,20 @@ running ``preprocess`` and ``mako``, respectively.
 
 Inline comments in the text are removed from the output by::
 
-
         Terminal> doconce format latex mydoc --skip_inline_comments
 
-One can also remove all such comments from the original Doconce
+One can also remove all such comments from the original DocOnce
 file by running::
-
 
         Terminal> doconce remove_inline_comments mydoc
 
-This action is convenient when a Doconce document reaches its final form
+This action is convenient when a DocOnce document reaches its final form
 and comments by different authors should be removed.
 
 Notes
 -----
 
-Doconce does not have a tag for longer notes, because implementation
+DocOnce does not have a tag for longer notes, because implementation
 of a "notes feature" is so easy using the ``preprocess`` or ``mako``
 programs. Just introduce some variable, say ``NOTES``, that you define
 through ``-DNOTES`` (or not) when running ``doconce format ...``. Inside
@@ -692,9 +676,8 @@ HTML
 Basics
 ~~~~~~
 
-Making an HTML version of a Doconce file ``mydoc.do.txt``
+Making an HTML version of a DocOnce file ``mydoc.do.txt``
 is performed by::
-
 
         Terminal> doconce format html mydoc
 
@@ -713,6 +696,16 @@ Pygments style is set by ``--pygments_html_style=style``, where ``style``
 can be ``default``, ``emacs``, ``perldoc``, and other valid names for
 Pygments styles.
 
+Handling of Movies
+~~~~~~~~~~~~~~~~~~
+
+MP4, WebM, and Ogg movies are typeset with the HTML5 ``video`` tag
+and the HTML code tries to load as many versions among MP4, WebM,
+and Ogg as exist (and the files are loaded in the mentioned order).
+If just the specified file is to be loaded, use the
+``--no_mp4_webm_ogg_alternatives`` command-line option.
+Other movie formats, e.g., ``.flv``, ``.mpeg`` and ``.avi``, are embedded via
+the older ``embed`` tag.
 
 HTML Styles
 ~~~~~~~~~~~
@@ -735,7 +728,7 @@ specified as ``--html_style=name``, where ``name`` can be
  * ``bloodish``: as ``bluish``, but dark read as color.
 
 Using ``--css=filename`` where ``filename`` is a non-existing file makes
-Doconce write the built-in style to that file. Otherwise the HTML
+DocOnce write the built-in style to that file. Otherwise the HTML
 links to the CSS stylesheet in ``filename``. Several stylesheets can
 be specified: ``--ccs=file1.css,file2.css,file3.css``.
 
@@ -744,8 +737,8 @@ HTML templates
 
 Templates are HTML files with "slots" ``%(main)s`` for the main body
 of text, ``%(title)s`` for the title, and ``%(date)s`` for the date.
-Doconce comes with a few templates. The usage of templates is
-described in a "separate document": "". That document describes how you your Doconce-generated
+DocOnce comes with a few templates. The usage of templates is
+described in a "separate document": "". That document describes how you your DocOnce-generated
 HTML file can have any specified layout.
 
 The HTML file can be embedded in a template with your own tailored
@@ -753,17 +746,16 @@ design, see a `tutorial <http://hplgit.github.io/doconce/doc/pub/tech_wrapper.ht
 valid HTML code and can have three "slots": ``%(title)s`` for a title,
 ``%(date)s`` for a date, and ``%(main)s`` for the main body of text. The
 latter is the
-Doconce document translated to HTML. The title becomes the first
-heading in the Doconce document, or the title (but a title is not
+DocOnce document translated to HTML. The title becomes the first
+heading in the DocOnce document, or the title (but a title is not
 recommended when using templates). The date is extracted from the
 ``DATE:`` line. With the template feature one can easily embed
-the text in the look and feel of a website. Doconce comes with
+the text in the look and feel of a website. DocOnce comes with
 two templates in ``bundled/html_styles``. Just copy the directory
 containing the template and the CSS and JavaScript files to your
 document directory, edit the template as needed (also check that
 paths to the ``css`` and ``js`` subdirectories are correct - according
 to how you store the template files), and run::
-
 
         Terminal> doconce format html mydoc --html_template=mytemplate.html
 
@@ -776,14 +768,14 @@ The HTML File Collection
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
 There are usually a range of files needed for an HTML document arising
-from a Doconce source. The needed files are listed in
+from a DocOnce source. The needed files are listed in
 ``.basename_html_file_collection``, where ``basename`` is the filestem of
-the Doconce file (i.e., the Doconce source is in ``basename.do.txt``).
+the DocOnce file (i.e., the DocOnce source is in ``basename.do.txt``).
 
 Filenames
 ~~~~~~~~~
 
-An HTML version of a Doconce document is often made in different styles,
+An HTML version of a DocOnce document is often made in different styles,
 calling for a need to rename the HTML output file. This is conveniently
 done by the ``--html_output=basename`` option, where ``basename`` is the
 filestem of the associated HTML files. The
@@ -791,7 +783,6 @@ filestem of the associated HTML files. The
 for the HTML document. Here is an example on making three versions of
 the HTML document: ``mydoc_bloodish.html``, ``mydoc_solarized``, and
 ``mydoc_vagrant``::
-
 
         Terminal> doconce format html mydoc --html_style=bloodish \
                   --html_output=mydoc_bloodish
@@ -804,16 +795,15 @@ the HTML document: ``mydoc_bloodish.html``, ``mydoc_solarized``, and
                   --html_template=templates/my_adapted_vagrant_template.html
         Terminal> doconce split_html mydoc_vagrant.html
 
-
 Blog Posts
 ----------
 
-Doconce can be used for writing blog posts provided the blog site accepts
+DocOnce can be used for writing blog posts provided the blog site accepts
 raw HTML code. Google's Blogger service (``blogger.com`` or
 ``blogname.blogspot.com``) is particularly well suited since it also
 allows extensive LaTeX mathematics via MathJax.
 
-1. Write the text of the blog post as a Doconce document without any
+1. Write the text of the blog post as a DocOnce document without any
    title, author, and date.
 
 2. Generate HTML as described above.
@@ -828,15 +818,25 @@ for demonstrations of blog posts at ``blogspot.no``.
 
 
 .. warning::
-    In the readers' comments after the blog post one cannot paste raw HTML
-    code with MathJax
-    scripts so there is no support for mathematics in the discussion forum.
+    The comment field after the blog post does not recognize MathJax (LaTeX)
+    mathematics or code with indentation. However, using a MathJax
+    bookmarklet, e.g., at `<http://checkmyworking.com/misc/mathjax-bookmarklet/>`_, one can get the mathematics properly rendered. The comment fields are
+    not suitable for computer code, though, as HTML tags are not allowed.
+
+
+
 
 
 .. note::
-   Figure files must be uploaded to some web site and the filenames name must
-   be replaced by the relevant URL. This can be automatically edited::
+   Figure files must be uploaded to some web site and the local filenames name must
+   be replaced by the relevant URL. This is usually done by using the
+   ``--figure_prefix=http://project.github.io/...`` option to give some URL
+   as prefix to all figure names (a similar ``--movie_prefix=`` option exists as
+   well).
    
+   Changing figure names in a blog post can also be done "manually" by
+   some editing code in the script that compiles the DocOnce document
+   to HTML format::
    
            cp mydoc.do.txt mydoc2.do.txt
            url="https//raw.github.com/someuser/someuser.github.com"
@@ -848,6 +848,12 @@ for demonstrations of blog posts at ``blogspot.no``.
            doconce format html mydoc2
            # Paste mydoc2.html into a new blog post page
 
+
+
+
+.. See here if MathJax stops working in HTML pages on blogger and elsewhere:
+
+.. `<http://weiqigao.blogspot.no/2013/03/enabling-mathjax-in-blogger.html>`_
 
 Blog posts at Google can also be published `automatically through email <http://support.google.com/blogger/bin/answer.py?hl=en&answer=41452>`_.
 A Python program can send the contents of the HTML file
@@ -862,7 +868,7 @@ Look at a `simple doconce example <http://doconce.wordpress.com>`_
 and a `scientific report <http://doconcereportdemo.wordpress.com/>`_
 to see blog posts with mathematics and code on WordPress.
 
-Speaking of WordPress, the related project `<http://pressbooks.com>`_ can take raw HTML code (from Doconce, for
+Speaking of WordPress, the related project `<http://pressbooks.com>`_ can take raw HTML code (from DocOnce, for
 instance) and produce very nice-looking books.  There is no support
 for mathematics in the text, though.
 
@@ -871,29 +877,34 @@ Pandoc and Markdown
 
 Output in Pandoc's extended Markdown format results from::
 
-
         Terminal> doconce format pandoc mydoc
 
-The name of the output file is ``mydoc.mkd``.
+The name of the output file is ``mydoc.md``.
 From this format one can go to numerous other formats::
 
-
-        Terminal> pandoc -R -t mediawiki -o mydoc.mwk --toc mydoc.mkd
+        Terminal> pandoc -R -t mediawiki -o mydoc.mwk --toc mydoc.md
 
 Pandoc supports ``latex``, ``html``, ``odt`` (OpenOffice), ``docx`` (Microsoft
 Word), ``rtf``, ``texinfo``, to mention some. The ``-R`` option makes
 Pandoc pass raw HTML or LaTeX to the output format instead of ignoring it,
 while the ``--toc`` option generates a table of contents.
 See the `Pandoc documentation <http://johnmacfarlane.net/pandoc/README.html>`_
-for the many features of the ``pandoc`` program. The HTML output from
+for the many features of the ``pandoc`` program.
+
+Markdown to HTML conversion
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The HTML output from
 ``pandoc`` needs adjustments to provide full support for MathJax LaTeX
 mathematics, and for this purpose one should use ``doconce md2html``::
-
 
         Terminal> doconce format pandoc mydoc
         Terminal> doconce m2html mydoc
 
 The result ``mydoc.html`` can be viewed in a browser.
+
+Using Pandoc to go from LaTeX to MS Word or HTML
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Pandoc is useful to go from LaTeX mathematics to, e.g., HTML or MS
 Word.  There are two ways (experiment to find the best one for your
@@ -901,7 +912,6 @@ document): ``doconce format pandoc`` and then translating using ``doconce
 md2latex`` (which runs ``pandoc``), or ``doconce format latex``, and then
 going from LaTeX to the desired format using ``pandoc``.
 Here is an example on the latter strategy::
-
 
         Terminal> doconce format latex mydoc
         Terminal> doconce ptex2tex mydoc
@@ -911,7 +921,7 @@ Here is an example on the latter strategy::
 When we go through ``pandoc``, only single equations, ``align``, or ``align*``
 environments are well understood for output to HTML.
 
-Note that Doconce applies the ``Verb`` macro from the ``fancyvrb`` package
+Note that DocOnce applies the ``Verb`` macro from the ``fancyvrb`` package
 while ``pandoc`` only supports the standard ``verb`` construction for
 inline verbatim text.  Moreover, quite some additional ``doconce
 replace`` and ``doconce subst`` edits might be needed on the ``.mkd`` or
@@ -919,16 +929,12 @@ replace`` and ``doconce subst`` edits might be needed on the ``.mkd`` or
 to MS Word.  Also when going to reStructuredText using Pandoc, it can
 be advantageous to go via LaTeX.
 
-Here is an example where we take a Doconce snippet (without title, author,
-and date), maybe with some unnumbered equations, and quickly generate
-HTML with mathematics displayed my MathJax::
+Strict Markdown
+~~~~~~~~~~~~~~~
 
-
-        Terminal> doconce format pandoc mydoc
-        Terminal> pandoc -t html -o mydoc.html -s --mathjax mydoc.mkd
-
-The ``-s`` option adds a proper header and footer to the ``mydoc.html`` file.
-This recipe is a quick way of makeing HTML notes with (some) mathematics.
+The option ``--strict_markdown_output`` generates plain or strict
+Markdown without the many extension that Pandoc accepts in Markdown
+syntax.
 
 GitHub-flavored Markdown
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -937,8 +943,9 @@ Adding the command-line option ``github-md`` turns on the GutHub-flavored
 Markdown dialect, which is used for the issue tracker on `GitHub <http://github.com>`_. A special feature is the support of task lists:
 unnumbered lists with ``[x]`` (task done) or ``[ ]`` (task not done).
 (Tables get typeset directly as HTML and the syntax for code highlighting
-is different from Pandoc extended Markdown.) Here is an example::
-
+is different from Pandoc extended Markdown.) Below is a typical
+response in a GitHub issue tracker
+where one first quotes the issue and then provides an answer::
 
         !bquote
         ===== Problems with a function =====
@@ -977,19 +984,96 @@ is different from Pandoc extended Markdown.) Here is an example::
 
 Say this text is stored in a file ``mycomments.do.txt``. Running::
 
-
         Terminal> doconce format pandoc mycomments --github_md
 
-produces ``mycomments.md`` which can be pasted into the Write field of
+produces the Markdown file ``mycomments.md``, which can be pasted into
+the Write field of
 the GitHub issue tracker. Turning on Preview shows the typesetting of
 the quote, compute code, inline verbatim, headings, the task list, and
 the table.
 
+MultiMarkdown
+~~~~~~~~~~~~~
+
+The option ``--multimarkdown_output`` generates the MultiMarkdown
+version of Markdown (as opposed to Pandoc-extended Markdown (default),
+strict Markdown, or GitHub-flavored Markdown).
+
+Strapdown rendering of Markdown text
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+`Strapdown <http://strapdownjs.com>`_ is a tool that can render Markdown
+text nicely in a web browser by just inserting an HTML header and
+footer in the Markdown file and load the file into a browser.
+The option ``--strapdown`` outputs the relevant header and footer.
+The output file must be renamed such that it gets the extension ``.html``::
+
+        Terminal> doconce format pandoc mydoc --strict_markdown_output \
+                  --strapdown --bootstrap_bootwatch_theme=slate
+        Terminal> mv mydoc.md mydoc.html
+
+The ``--bootstrap_bootwatch_theme=theme`` option is used to choose
+a `Bootswatch <http://bootswatch.com/>`_ theme whose names are
+found on the `Strapdown page <http://strapdownjs.com>`_.
 
 LaTeX
 -----
 
+
+.. note::
+   XeLaTeX and pdfLaTeX are used very much in the same way as standard
+   LaTeX. The minor differences are described in separate sections
+   of the documentation of the DocOnce to LaTeX translation.
+
+
+
+
 Making a LaTeX file ``mydoc.tex`` from ``mydoc.do.txt`` is done in two steps:
+1) compile the DocOnce source to the ``ptex2tex`` format, and 2) compile
+the ``ptex2tex`` format to standard LaTeX.
+The `ptex2tex <http://code.google.com/p/ptex2tex>`_ format can be
+viewed as an extended LaTeX. For DocOnce users, the ``ptex2tex`` format
+essentially means that the file consists of
+
+1. ``if-else`` statements for the ``preprocess`` processor such that
+   LaTeX constructions can be activated or deactivated, and
+
+2. all code environments can be typeset according to a ``.ptex2tex.cfg``
+   configuration file.
+
+Point 2 is only of interest if you aim to use a special computer code
+formatting that requires you to use a configuration file and
+the ``ptex2tex`` program.
+
+The reason for generating ``ptex2tex`` and not standard LaTeX directly
+from DocOnce was that the ``ptex2tex`` format shows a range of possible
+LaTeX constructions for controlling the layout. It can be instructive
+for LaTeX users to look at this code before choosing specific parts
+for some desired layout. Experts may also want to edit this code
+(which should be automated by a script such that the edits can be
+repeated when the DocOnce source is modified, see Step 2b below).
+(Direct control of the LaTeX layout in the ``doconce format`` program
+would not spit out alternative LaTeX constructs as is now done through
+the ``ptex2tex`` step.)
+
+Going from ``ptex2tex`` format to standard LaTeX format is enabled by
+either the ``ptex2tex`` program or DocOnce's (simplified) version of it:
+``doconce ptex2tex``. Details are given below.
+
+
+.. admonition:: Information on typesetting of inline verbatim
+
+   The ``ptex2tex`` and the ``doconce ptex2tex`` programs take inline verbatim
+   code, typeset with backticks in DocOnce, and translate this to::
+   
+           \Verb!text!
+   
+   Thereafter, if ``text`` does not contain illegal characters for the ``\texttt``
+   command, the latter is used instead since then LaTeX can insert
+   linebreaks in the inline verbatim text and hence avoid overfull hboxes.
+
+
+
 
 .. Note: putting code blocks inside a list is not successful in many
 
@@ -997,10 +1081,9 @@ Making a LaTeX file ``mydoc.tex`` from ``mydoc.do.txt`` is done in two steps:
 
 .. environment, as used here.
 
-
-*Step 1.* Filter the doconce text to a pre-LaTeX form ``mydoc.p.tex`` for
-the ``ptex2tex`` program (or ``doconce ptex2tex``)::
-
+**Step 1.**
+Filter the doconce text to the ``ptex2tex`` "pre-LaTeX form"
+``mydoc.p.tex``::
 
         Terminal> doconce format latex mydoc
 
@@ -1019,53 +1102,61 @@ as `<http://goo.gl/>`_, `<http://tinyurl.com/>`_, and
 The default, ``--device=screen``, creates a PDF file for reading
 on a screen where links are just clickable.
 
-*Step 2.* Run ``ptex2tex`` (if you have it) to make a standard LaTeX file::
+There are many additional options (run ``doconce format --help`` and
+look for options starting with ``--latex`` to get a more verbose description):
 
+ * ``--latex_font=helvetica,palatino``
+
+ * ``--latex_papersize=a4,a6``
+
+ * ``--latex_bibstyle=plain``
+
+ * ``--latex_title_layout=titlepage,std,beamer,doconce_heading``
+
+ * ``--latex_style=std,Springer_lncse,Springer_llncs,Springer_T2,...``
+
+ * ``--latex_list_of_exercises=loe,toc,none``
+
+ * ``--latex_fancy_header``
+
+ * ``--latex_section_headings=std,blue,strongblue,gray,gray-wide``
+
+ * ``--latex_colored_table_rows=blue,gray,no``
+
+ * ``--latex_todonotes``
+
+ * ``--latex_double_spacing``
+
+ * ``--latex_preamble=filename``
+
+ * ``--latex_admon=mdfbox,graybox2,grayicon,yellowicon,paragraph,colors1,colors2``
+
+ * ``--latex_admon_color=0.34,0.02,0.8``
+
+ * ``--latex_admon_envir_map=2``
+
+ * ``--latex_exercise_numbering=absolute,chapter``
+
+ * ``--latex_movie=media9,href,multimedia,movie15``
+
+ * ``--latex_movie_controls=on``
+
+ * ``--latex_external_movie_viewer`` (for ``movie15`` package)
+
+ * ``--xelatex``
+
+**Step 2.**
+Run ``ptex2tex`` (if you have installed the
+Python ptex2tex package) to make a standard LaTeX file::
 
         Terminal> ptex2tex mydoc
 
-In case you do not have ``ptex2tex``, you may run a (very) simplified version::
-
+In case you do not have ``ptex2tex``, you may run the (simplified) version
+that comes with DocOnce::
 
         Terminal> doconce ptex2tex mydoc
 
-
-Note that Doconce generates a ``.p.tex`` file with some preprocessor macros
-that can be used to steer certain properties of the LaTeX document.
-For example, to turn on the Helvetica font instead of the standard
-Computer Modern font, run::
-
-
-        Terminal> ptex2tex -DHELVETICA mydoc
-        Terminal> doconce ptex2tex mydoc -DHELVETICA  # alternative
-
-The title, authors, and date are by default typeset in a non-standard
-way to enable a nicer treatment of multiple authors having
-institutions in common. However, the standard LaTeX "maketitle" heading
-is also available through ``-DLATEX_HEADING=traditional``.
-A separate titlepage can be generated by
-``-DLATEX_HEADING=titlepage``.
-
-Preprocessor variables to be defined or undefined are
-
- * ``XELATEX`` for processing by ``xelatex``
-
- * ``PALATINO`` for the Palatino font
-
- * ``HELVETICA`` for the Helvetica font
-
- * ``A4PAPER`` for A4 paper size
-
- * ``A6PAPER`` for A6 paper size (suitable for reading PDFs on phones)
-
- * ``MOVIE`` for specifying how movies are handled: the value ``media9``
-   implies the ``media9`` package and the ``\includemedia`` command (default),
-   while other values are ``movie15`` (``\includemovie`` command),
-   ``multimedia`` (for Beamer-style ``\movie`` command),
-   or ``href-run`` (for the plain `\h`run:file`_` command)
-
- * ``MOVIE_CONTROLS`` adds buttons for starting/stopping movies if the
-   ``media9`` package is used.
+The ``ptex2tex`` command can set two preprocessor variables:
 
  * ``PREAMBLE`` to turn the LaTeX preamble on or off (i.e., complete document
    or document to be included elsewhere - and note that
@@ -1074,56 +1165,29 @@ Preprocessor variables to be defined or undefined are
 
  * ``MINTED`` for inclusion of the minted package for typesetting of
    code with the Pygments tool (which requires ``latex``
-   or ``pdflatex`` to be run with the ``-shell-escape`` option)
+   or ``pdflatex`` to be run with the ``-shell-escape`` option); not used
+   for ``doconce ptex2tex`` only in the ``ptex2tex`` program
 
- * ``TODONOTES`` for using the fancy ``todonotes`` package for typesetting
-   inline comments (looks much like track changes in MS Word). This
-   macro has only effect if inline comments are used (name, colon,
-   and comment inside brackets).
-
- * ``LINENUMBERS`` for inclusion of line numbers in the text.
-
- * ``COLORED_TABLE_ROWS`` for coloring every other table rows (set this
-   variable to ``gray`` or ``blue``).
-
- * ``BLUE_SECTION_HEADINGS`` for blue section and subsection headings
-
- * ``LATEX_HEADING`` for the typesetting of the title, author, parts of
-   preamble (values: ``traditional`` for traditional LaTeX heading,
-   ``titlepage`` for a separate titlepage, ``Springer_collection`` for
-   edited volumes on Springer, ``beamer`` for Beamer slides, ``doconce_heading``
-   (default) for listing institutions after names).
-
- * ``LATEX_STYLE`` for speficying the style:
-   ``std`` for standard LaTeX, ``Springer_lncse``, ``Springer_T2``,
-   ``Springer_llncse`` (the latter three are not tested).
-   The style dictates the type of ``documentclass`` as well as inclusion of
-   special packages and commands.
-
-If you are not satisfied with the Doconce preamble, you can provide
+If you are not satisfied with the generated DocOnce preamble, you can provide
 your own preamble by adding the command-line option ``--latex_preamble=myfile``.
-In case ``myfile`` contains a documentclass definition, Doconce assumes
+In case ``myfile`` contains a documentclass definition, DocOnce assumes
 that the file contains the *complete* preamble you want (not that all
 the packages listed in the default preamble are required and must be
 present in ``myfile``). Otherwise, ``myfile`` is assumed to contain
-*additional* LaTeX code to be added to the Doconce default preamble.
+*additional* LaTeX code to be added to the DocOnce default preamble.
 
 The ``ptex2tex`` tool makes it possible to easily switch between many
-different fancy formattings of computer or verbatim code in LaTeX
-documents. After any ``!bc`` command in the Doconce source you can
-insert verbatim block styles as defined in your ``.ptex2tex.cfg``
-file, e.g., ``!bc sys`` for a terminal session, where ``sys`` is set to
-a certain environment in ``.ptex2tex.cfg`` (e.g., ``CodeTerminal``).
-There are about 40 styles to choose from, and you can easily add
-new ones.
+different fancy formattings of computer code in LaTeX documents. After
+any ``!bc`` command in the DocOnce source you can insert verbatim block
+styles as defined in your ``.ptex2tex.cfg`` file, e.g., ``!bc sys`` for a
+terminal session, where ``sys`` is set to a certain environment in
+``.ptex2tex.cfg`` (e.g., ``CodeTerminal``).  There are about 40 styles to
+choose from, and you can easily add new ones.
 
-Also the ``doconce ptex2tex`` command supports preprocessor directives
-for processing the ``.p.tex`` file. The command allows specifications
+The ``doconce ptex2tex`` allows specifications
 of code environments as well. Here is an example::
 
-
-        Terminal> doconce ptex2tex mydoc -DLATEX_HEADING=traditional \
-                  -DPALATINO -DA6PAPER \
+        Terminal> doconce ptex2tex mydoc \
                   "sys=\begin{quote}\begin{verbatim}@\end{verbatim}\end{quote}" \
                   fpro=minted fcod=minted shcod=Verbatim envir=ans:nt
 
@@ -1145,8 +1209,8 @@ If no environments like ``sys``, ``fpro``, or the common
 ``envir`` are defined on the command line, the plain ``\begin{Verbatim}``
 and ``\end{Verbatim}`` instructions are used.
 
-
-*Step 2b (optional).* Edit the ``mydoc.tex`` file to your needs.
+**Step 2b (optional).**
+Edit the ``mydoc.tex`` file to your needs.
 For example, you may want to substitute ``section`` by ``section*`` to
 avoid numbering of sections, you may want to insert linebreaks
 (and perhaps space) in the title, etc. This can be automatically
@@ -1155,14 +1219,12 @@ commands. The former works with substituting text directly, while the
 latter performs substitutions using regular expressions.
 You will use ``doconce replace`` to edit ``section{`` to ``section*{``::
 
-
         Terminal> doconce replace 'section{' 'section*{' mydoc.tex
 
 For fixing the line break of a title, you may pick a word in the
 title, say "Using", and insert a break after than word. With
 ``doconce subst`` this is easy employing regular expressions with
 a group before "Using" and a group after::
-
 
         Terminal> doconce subst 'title\{(.+)Using (.+)\}' \
                   'title{\g<1> \\\\ [1.5mm] Using \g<2>' mydoc.tex
@@ -1173,9 +1235,9 @@ substitutions. You are anyway encourged to make a script for
 generating PDF from the LaTeX file so the ``doconce subst`` or
 ``doconce replace`` commands can be put inside the script.
 
-*Step 3.* Compile ``mydoc.tex``
+**Step 3.**
+Compile ``mydoc.tex``
 and create the PDF file::
-
 
         Terminal> latex mydoc
         Terminal> latex mydoc
@@ -1184,20 +1246,21 @@ and create the PDF file::
         Terminal> latex mydoc
         Terminal> dvipdf mydoc
 
+See the next two sections for compilation with XeLaTeX or pdfLaTeX.
 
-If one wishes to run ``ptex2tex`` and use the minted LaTeX package for
+If one wishes to use the minted LaTeX package for
 typesetting code blocks (``Minted_Python``, ``Minted_Cpp``, etc., in
 ``ptex2tex`` specified through the ``*pro`` and ``*cod`` variables in
 ``.ptex2tex.cfg`` or ``$HOME/.ptex2tex.cfg``), the minted LaTeX package is
-needed.  This package is included by running ``ptex2tex`` with the
-``-DMINTED`` option::
-
+needed.  This package is automatically included by ``doconce ptex2tex`` if
+the minted style is used, while you have to include the
+``-DMINTED`` preprocessor option when running the ``ptex2tex`` program::
 
         Terminal> ptex2tex -DMINTED mydoc
 
-In this case, ``latex`` must be run with the
+If the minted style is used, ``latex`` (or ``pdflatex`` or ``xelatex``)
+*must* be run with the
 ``-shell-escape`` option::
-
 
         Terminal> latex -shell-escape mydoc
         Terminal> latex -shell-escape mydoc
@@ -1205,11 +1268,6 @@ In this case, ``latex`` must be run with the
         Terminal> bibitem mydoc     # if bibliography
         Terminal> latex -shell-escape mydoc
         Terminal> dvipdf mydoc
-
-When running ``doconce ptex2tex mydoc envir=minted`` (or other minted
-specifications with ``doconce ptex2tex``), the minted package is automatically
-included so there is no need for the ``-DMINTED`` option.
-
 
 PDFLaTeX
 --------
@@ -1217,68 +1275,64 @@ PDFLaTeX
 Running ``pdflatex`` instead of ``latex`` follows almost the same steps,
 but the start is::
 
-
         Terminal> doconce format latex mydoc
 
 Then ``ptex2tex`` is run as explained above, and finally::
-
 
         Terminal> pdflatex -shell-escape mydoc
         Terminal> makeindex mydoc   # if index
         Terminal> bibitem mydoc     # if bibliography
         Terminal> pdflatex -shell-escape mydoc
 
-
 XeLaTeX
 -------
 
 XeLaTeX is an alternative to pdfLaTeX and is run in almost the
-same way, except for the ``-DXELATEX`` flag to ptex2tex::
+same way, except for the ``--xelatex`` flag to ``doconce format``::
 
-
-        Terminal> doconce format pdflatex mydoc
-        Terminal> doconce ptex2tex mydoc -DXELATEX
-        Terminal> ptex2tex -DXELATEX mydoc  # alternative
+        Terminal> doconce format pdflatex mydoc --xelatex
+        Terminal> doconce ptex2tex mydoc
         Terminal> xelatex mydoc
 
+From PDF to e-book formats
+--------------------------
 
+PDF (as generated from LaTeX above) can be read on most devices today.
+However, for Kindle and other devices specialized for e-books you
+need to convert to their format. The `Calibre <http://calibre-ebook.com/>`_
+program can produce epub, mobi, and other e-book formats from PDF,
+see a `description <http://www.dedoimedo.com/computers/latex-lyx-e-books.html>`_.
 
 Plain ASCII Text
 ----------------
 
-We can go from Doconce "back to" plain untagged text suitable for viewing
+We can go from DocOnce "back to" plain untagged text suitable for viewing
 in terminal windows, inclusion in email text, or for insertion in
 computer source code::
 
-
         Terminal> doconce format plain mydoc.do.txt  # results in mydoc.txt
-
 
 reStructuredText
 ----------------
 
-Going from Doconce to reStructuredText gives a lot of possibilities to
-go to other formats. First we filter the Doconce text to a
+Going from DocOnce to reStructuredText gives a lot of possibilities to
+go to other formats. First we filter the DocOnce text to a
 reStructuredText file ``mydoc.rst``::
-
 
         Terminal> doconce format rst mydoc.do.txt
 
 We may now produce various other formats::
-
 
         Terminal> rst2html.py  mydoc.rst > mydoc.html # html
         Terminal> rst2latex.py mydoc.rst > mydoc.tex  # latex
         Terminal> rst2xml.py   mydoc.rst > mydoc.xml  # XML
         Terminal> rst2odt.py   mydoc.rst > mydoc.odt  # OpenOffice
 
-
 The OpenOffice file ``mydoc.odt`` can be loaded into OpenOffice and
 saved in, among other things, the RTF format or the Microsoft Word format.
 However, it is more convenient to use the program ``unovonv``
 to convert between the many formats OpenOffice supports *on the command line*.
 Run::
-
 
         Terminal> unoconv --show
 
@@ -1287,13 +1341,12 @@ For example, the following commands take
 ``mydoc.odt`` to Microsoft Office Open XML format,
 classic MS Word format, and PDF::
 
-
         Terminal> unoconv -f ooxml mydoc.odt
         Terminal> unoconv -f doc mydoc.odt
         Terminal> unoconv -f pdf mydoc.odt
 
-
-*Remark about Mathematical Typesetting.* At the time of this writing, there is no easy way to go from Doconce
+**Remark about Mathematical Typesetting.**
+At the time of this writing, there is no easy way to go from DocOnce
 and LaTeX mathematics to reST and further to OpenOffice and the
 "MS Word world". Mathematics is only fully supported by ``latex`` as
 output and to a wide extent also supported by the ``sphinx`` output format.
@@ -1311,42 +1364,63 @@ Sphinx
 Sphinx documents demand quite some steps in their creation. We have automated
 most of the steps through the ``doconce sphinx_dir`` command::
 
-
         Terminal> doconce sphinx_dir author="authors' names" \
                   title="some title" version=1.0 dirname=sphinxdir \
-                  theme=mytheme file1 file2 file3 ...
+                  theme=mytheme mydoc
 
 The keywords ``author``, ``title``, and ``version`` are used in the headings
 of the Sphinx document. By default, ``version`` is 1.0 and the script
-will try to deduce authors and title from the doconce files ``file1``,
-``file2``, etc. that together represent the whole document. Note that
-none of the individual Doconce files ``file1``, ``file2``, etc. should
-include the rest as their union makes up the whole document.
+will try to deduce authors and title from the doconce file ``mydoc.do.txt``
 The default value of ``dirname`` is ``sphinx-rootdir``. The ``theme``
 keyword is used to set the theme for design of HTML output from
 Sphinx (the default theme is ``'default'``).
 
-With a single-file document in ``mydoc.do.txt`` one often just runs::
-
+One often just runs the simple command::
 
         Terminal> doconce sphinx_dir mydoc
 
-and then an appropriate Sphinx directory ``sphinx-rootdir`` is made with
+which creates the Sphinx directory ``sphinx-rootdir`` with
 relevant files.
 
 The ``doconce sphinx_dir`` command generates a script
 ``automake_sphinx.py`` for compiling the Sphinx document into an HTML
-document.  One can either run ``automake_sphinx.py`` or perform the
-steps in the script manually, possibly with necessary modifications.
-Normally, executing the script works well, but if you are new
-to Sphinx and end up producing quite some Sphinx documents, I encourave
-you to read the Sphinx documentation and study the ``automake_sphinx.py``
-file.
+document.  Run::
 
-*Links.* The ``automake_sphinx.py`` script copies directories named ``fig*``
+        Terminal> python automake_sphinx.py
+
+As the output also tells, you can see the Sphinx HTML version of the document
+by running::
+
+        Terminal> google-chrome sphinx-rootdir/_build/html/index.html
+
+or loading the ``index.html`` file manually into your favorite web browser.
+
+If you cycle through editing the DocOnce file and watching the
+HTML output, you should observe that ``automake_sphinx.py`` does not
+recompile the DocOnce file if the Sphinx ``.rst`` version already exists.
+In each edit-and-watch cycle do::
+
+        Terminal> rm mydoc.rst; python automake_sphinx.py
+
+
+.. admonition:: Tip
+
+   If you are new
+   to Sphinx and end up producing quite some Sphinx documents, you are encouraged
+   to read the Sphinx documentation and study the ``automake_sphinx.py``
+   file. Maybe you want to do things differently.
+
+
+
+
+The following paragraphs describes the many possibilities for steering
+the Sphinx output.
+
+**Links.**
+The ``automake_sphinx.py`` script copies directories named ``fig*``
 over to the Sphinx directory so that figures are accessible
 in the Sphinx compilation.  It also examines ``MOVIE:`` and ``FIGURE:``
-commands in the Doconce file to find other image files and copies
+commands in the DocOnce file to find other image files and copies
 these too. I strongly recommend to put files
 to which there are local links (not ``http:`` or ``file:`` URLs) in
 a directory named ``_static``. The ``automake_sphinx.py`` copies
@@ -1359,9 +1433,10 @@ accordingly. For example, a link to ``dir1/dir2/myfile.txt`` is changed
 to ``_static/myfile.txt`` and ``myfile.txt`` is copied to ``_static``.
 However, I recommend instead that you manually copy
 files to ``_static`` when you want to link to them, or let your
-script which compiles the Doconce document do it automatically.
+script which compiles the DocOnce document do it automatically.
 
-*Themes.* Doconce comes with a rich collection of HTML themes for Sphinx documents,
+**Themes.**
+DocOnce comes with a rich collection of HTML themes for Sphinx documents,
 much larger than what is found in the standard Sphinx distribution.
 Additional themes include
 ``agni``,
@@ -1384,7 +1459,7 @@ All the themes are packed out in the Sphinx directory, and the
 ``doconce sphinx_dir`` insert lots of extra code in the ``conf.py``
 file to enable easy specification and customization of themes.
 For example, modules are loaded for the additional themes that
-come with Doconce, code is inserted to allow customization of
+come with DocOnce, code is inserted to allow customization of
 the look and feel of themes, etc. The ``conf.py`` file is a
 good starting point for fine-tuning your favorite team, and your
 own ``conf.py`` file can later be supplied and used when running
@@ -1396,7 +1471,6 @@ A script
 For example,
 to realize the themes ``fenics``, ``pyramid``, and ``pylon`` one writes::
 
-
         Terminal> ./make-themes.sh fenics pyramid pylon
 
 The resulting directories with HTML documents are ``_build/html_fenics``
@@ -1406,13 +1480,14 @@ it is easy to check out various themes to find the one that is most
 attractive for your document.
 
 You may supply your own theme and avoid copying all the themes
-that come with Doconce into the Sphinx directory. Just specify
+that come with DocOnce into the Sphinx directory. Just specify
 ``theme_dir=path`` on the command line, where ``path`` is the relative
 path to the directory containing the Sphinx theme. You must also
 specify a configure file by ``conf.py=path``, where ``path`` is the
 relative path to your ``conf.py`` file.
 
-*Example.* Say you like the ``scipy_lectures`` theme, but you want
+**Example.**
+Say you like the ``scipy_lectures`` theme, but you want
 a table of contents to appear *to the right*, much in the same style
 as in the ``default`` theme (where the table of contents is to the left).
 You can then run ``doconce sphinx_dir``, invoke a text editor with the
@@ -1420,7 +1495,6 @@ You can then run ``doconce sphinx_dir``, invoke a text editor with the
 edit the following ``nosidebar`` to ``false`` and ``rightsidebar`` to ``true``.
 Alternatively, you may write a little script using ``doconce replace``
 to replace a portion of text in ``conf.py`` by a new one::
-
 
         doconce replace "elif html_theme == 'scipy_lectures':
             html_theme_options = {
@@ -1446,10 +1520,8 @@ Obviously, we could also have changed colors in the edit above.
 The final alternative is to save the edited ``conf.py`` file somewhere
 and reuse it the next time ``doconce sphinx_dir`` is run::
 
-
         doconce sphinx_dir theme=scipy_lectures \
                            conf.py=../some/path/conf.py mydoc
-
 
 The manual Sphinx procedure
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1458,16 +1530,15 @@ If it is not desirable to use the autogenerated scripts explained
 above, here is the complete manual procedure of generating a
 Sphinx document from a file ``mydoc.do.txt``.
 
-*Step 1.* Translate Doconce into the Sphinx format::
-
+**Step 1.**
+Translate DocOnce into the Sphinx format::
 
         Terminal> doconce format sphinx mydoc
 
-
-*Step 2.* Create a Sphinx root directory
+**Step 2.**
+Create a Sphinx root directory
 either manually or by using the interactive ``sphinx-quickstart``
 program. Here is a scripted version of the steps with the latter::
-
 
         mkdir sphinx-rootdir
         sphinx-quickstart <<EOF
@@ -1500,9 +1571,8 @@ of HTML pages. The ``doconce sphinx_dir`` generator makes an extended ``conv.py`
 file where, among other things, several useful Sphinx extensions
 are included.
 
-
-*Step 3.* Copy the ``mydoc.rst`` file to the Sphinx root directory::
-
+**Step 3.**
+Copy the ``mydoc.rst`` file to the Sphinx root directory::
 
         Terminal> cp mydoc.rst sphinx-rootdir
 
@@ -1513,9 +1583,9 @@ or simply copy your figure directories to ``sphinx-rootdir``.
 Links to local files in ``mydoc.rst`` must be modified to links to
 files in the ``_static`` directory, see comment above.
 
-*Step 4.* Edit the generated ``index.rst`` file so that ``mydoc.rst``
+**Step 4.**
+Edit the generated ``index.rst`` file so that ``mydoc.rst``
 is included, i.e., add ``mydoc`` to the ``toctree`` section so that it becomes::
-
 
         .. toctree::
            :maxdepth: 2
@@ -1524,12 +1594,11 @@ is included, i.e., add ``mydoc`` to the ``toctree`` section so that it becomes::
 
 (The spaces before ``mydoc`` are important!)
 
-*Step 5.* Generate, for instance, an HTML version of the Sphinx source::
-
+**Step 5.**
+Generate, for instance, an HTML version of the Sphinx source::
 
         make clean   # remove old versions
         make html
-
 
 Sphinx can generate a range of different formats:
 standalone HTML, HTML in separate directories with ``index.html`` files,
@@ -1537,39 +1606,35 @@ a large single HTML file, JSON files, various help files (the qthelp, HTML,
 and Devhelp projects), epub, LaTeX, PDF (via LaTeX), pure text, man pages,
 and Texinfo files.
 
-*Step 6.* View the result::
-
+**Step 6.**
+View the result::
 
         Terminal> firefox _build/html/index.html
-
 
 Note that verbatim code blocks can be typeset in a variety of ways
 depending the argument that follows ``!bc``: ``cod`` gives Python
 (``code-block:: python`` in Sphinx syntax) and ``cppcod`` gives C++, but
 all such arguments can be customized both for Sphinx and LaTeX output.
 
-
 Wiki Formats
 ------------
 
-There are many different wiki formats, but Doconce only supports three:
+There are many different wiki formats, but DocOnce only supports three:
 `Googlecode wiki <http://code.google.com/p/support/wiki/WikiSyntax>`_,
 `MediaWiki <http://www.mediawiki.org/wiki/Help:Formatting>`_, and
 `Creole Wiki <http://www.wikicreole.org/wiki/Creole1.0>`_.
 These formats are called
 ``gwiki``, ``mwiki``, and ``cwiki``, respectively.
-Transformation from Doconce to these formats is done by::
-
+Transformation from DocOnce to these formats is done by::
 
         Terminal> doconce format gwiki mydoc.do.txt
         Terminal> doconce format mwiki mydoc.do.txt
         Terminal> doconce format cwiki mydoc.do.txt
 
-
 The produced MediaWiki can be tested in the `sandbox of
 wikibooks.org <http://en.wikibooks.org/wiki/Sandbox>`_. The format
 works well with Wikipedia, Wikibooks, and
-`ShoutWiki <http://doconcedemo.shoutwiki.com/wiki/Doconce_demo_page>`_,
+`ShoutWiki <http://doconcedemo.shoutwiki.com/wiki/DocOnce_demo_page>`_,
 but not always well elsewhere
 (see `this example <http://doconcedemo.jumpwiki.com/wiki/First_demo>`_).
 
@@ -1577,19 +1642,17 @@ Large MediaWiki documents can be made with the
 `Book creator <http://en.wikipedia.org/w/index.php?title=Special:Book&bookcmd=book_creator>`_.
 From the MediaWiki format one can go to other formats with aid
 of `mwlib <http://pediapress.com/code/>`_. This means that one can
-easily use Doconce to write `Wikibooks <http://en.wikibooks.org>`_
+easily use DocOnce to write `Wikibooks <http://en.wikibooks.org>`_
 and publish these in PDF and MediaWiki format, while
 at the same time, the book can also be published as a
 standard LaTeX book, a Sphinx web document, or a collection of HTML files.
-
-
 
 The Googlecode wiki document, ``mydoc.gwiki``, is most conveniently stored
 in a directory which is a clone of the wiki part of the Googlecode project.
 This is far easier than copying and pasting the entire text into the
 wiki editor in a web browser.
 
-When the Doconce file contains figures, each figure filename must in
+When the DocOnce file contains figures, each figure filename must in
 the ``.gwiki`` file be replaced by a URL where the figure is
 available. There are instructions in the file for doing this. Usually,
 one performs this substitution automatically (see next section).
@@ -1598,8 +1661,8 @@ Google Docs
 -----------
 
 Google Docs are normally made online in the interactive editor. However,
-you may upload a Doconce document to Google Docs. This requires transforming
-the Doconce document to one of the accepted formats for Google Docs:
+you may upload a DocOnce document to Google Docs. This requires transforming
+the DocOnce document to one of the accepted formats for Google Docs:
 
  * OpenOffice: ``doconce format rst`` and then run
    ``rst2odt`` (or ``rst2odt.py``). Upload the ``.odt`` file, click
@@ -1627,27 +1690,25 @@ Google Docs. Support for mathematics is probably impossible until
 Google Docs can import LaTeX files, but LaTeX mathematics can be embedded
 in Google Docs and the `googledoc2latex <http://code.google.com/p/googledoc2latex>`_ script can convert a Google document to LaTeX.
 
-Tweaking the Doconce Output
+Tweaking the DocOnce Output
 ---------------------------
 
 Occasionally, one would like to tweak the output in a certain format
-from Doconce. One example is figure filenames when transforming
-Doconce to reStructuredText. Since Doconce does not know if the
+from DocOnce. One example is figure filenames when transforming
+DocOnce to reStructuredText. Since DocOnce does not know if the
 ``.rst`` file is going to be filtered to LaTeX or HTML, it cannot know
 if ``.eps`` or ``.png`` is the most appropriate image filename.
 The solution is to use a text substitution command or code with, e.g., sed,
 perl, python, or scitools subst, to automatically edit the output file
-from Doconce. It is then wise to run Doconce and the editing commands
-from a script to automate all steps in going from Doconce to the final
+from DocOnce. It is then wise to run DocOnce and the editing commands
+from a script to automate all steps in going from DocOnce to the final
 format(s). The ``make.sh`` files in ``docs/manual`` and ``docs/tutorial``
 constitute comprehensive examples on how such scripts can be made.
 
-
-
-The Doconce Markup Language
+The DocOnce Markup Language
 ===========================
 
-The Doconce format introduces four constructs to markup text:
+The DocOnce format introduces four constructs to markup text:
 lists, special lines, inline tags, and environments.
 
 Lists
@@ -1655,7 +1716,6 @@ Lists
 
 An unordered bullet list makes use of the ``*`` as bullet sign
 and is indented as follows::
-
 
            * item 1
         
@@ -1670,7 +1730,6 @@ and is indented as follows::
         
            * item 3
 
-
 This list gets typeset as
 
    * item 1
@@ -1684,19 +1743,16 @@ This list gets typeset as
      * subitem 2,
        also spans two lines
 
-
    * item 3
 
 In an ordered list, each item starts with an ``o`` (as the first letter
 in "ordered")::
-
 
            o item 1
            o item 2
              * subitem 1
              * subitem 2
            o item 3
-
 
 resulting in
 
@@ -1708,7 +1764,6 @@ resulting in
 
      * subitem 2
 
-
   3. item 3
 
 Ordered lists cannot have an ordered sublist, i.e., the ordering
@@ -1717,14 +1772,12 @@ applies to the outer list only.
 In a description list, each item is recognized by a dash followed
 by a keyword followed by a colon::
 
-
            - keyword1: explanation of keyword1
         
            - keyword2: explanation
              of keyword2 (remember to indent properly
              if there are multiple
              lines)
-
 
 The result becomes
 
@@ -1740,22 +1793,19 @@ The result becomes
 Special lines
 -------------
 
-The Doconce markup language has a concept called *special lines*.
+The DocOnce markup language has a concept called *special lines*.
 Such lines starts with a markup at the very beginning of the
 line and are used to mark document title, authors, date,
 sections, subsections, paragraphs, figures, movies, etc.
 
-
 Heading with title and author(s)
 --------------------------------
-
 
 Lines starting with ``TITLE:``, ``AUTHOR:``, and ``DATE:`` are optional and used
 to identify a title of the document, the authors, and the date. The
 title is treated as the rest of the line, so is the date, but the
 author text consists of the name and associated institution(s) with
 the syntax::
-
 
         name at institution1 and institution2 and institution3
 
@@ -1765,13 +1815,11 @@ to the author name, and the ``and`` with surrounding spaces is
 essential as delimiter between different institutions.
 An email address can optionally be included, using the syntax::
 
-
         name Email: somename@site.net at institution1 and institution2
 
 Multiple authors require multiple ``AUTHOR:`` lines. All information
 associated with ``TITLE:`` and ``AUTHOR:`` keywords must appear on a single
 line.  Here is an example::
-
 
         TITLE: On an Ultimate Markup Language
         AUTHOR: H. P. Langtangen at Center for Biomedical Computing, Simula Research Laboratory & Dept. of Informatics, Univ. of Oslo
@@ -1786,7 +1834,6 @@ only the author names appear. Some formats have
 "intelligence" in listing authors and institutions, e.g., the plain text
 format::
 
-
         Hans Petter Langtangen [1, 2]
         Kaare Dump  (dump@cyb.space.com) [3]
         A. Dummy Author
@@ -1799,17 +1846,14 @@ Similar typesetting is done for LaTeX and HTML formats.
 
 The current date can be specified as ``today``.
 
-
 Table of contents
 -----------------
 A table of contents can be generated by the line::
-
 
         TOC: on
 
 This line is usually placed after the ``DATE:`` line.
 The value ``off`` turns off the table of contents.
-
 
 Section headings
 ----------------
@@ -1832,13 +1876,11 @@ or equal signs (=):
 
 Headings can be surrounded by as many blanks as desired.
 
-Doconce also supports abstracts. This is typeset as a paragraph, but
+DocOnce also supports abstracts. This is typeset as a paragraph, but
 *must* be followed by a section heading (everything up to the first
 section heading is taken as part of the text of the abstract).
 
-
 Here are some examples::
-
 
         __Abstract.__ The following text just attempts to exemplify
         various section headings.
@@ -1862,7 +1904,6 @@ Here are some examples::
         
         __A Paragraph.__ The running text goes here.
 
-
 Figures
 -------
 
@@ -1872,16 +1913,14 @@ Figures
 
 .. !ec up to the caption line
 
-
 Figures are recognized by the special line syntax::
-
 
         FIGURE:[filename, height=400 width=600 frac=0.8] caption
         
 
-The filename can be without extension, and Doconce will search for an
+The filename can be without extension, and DocOnce will search for an
 appropriate file with the right extension. If the extension is wrong,
-say ``.eps`` when requesting an HTML format, Doconce tries to find another
+say ``.eps`` when requesting an HTML format, DocOnce tries to find another
 file, and if not, the given file is converted to a proper format
 (using ImageMagick's ``convert`` utility).
 
@@ -1909,17 +1948,17 @@ The caption may contain a label for referencing the figure.
     included in the formatted caption).
 
 
+
+
 .. _fig:viz:
 
-.. figure:: figs/streamtubes.png
+.. figure:: fig/wave1D.png
    :width: 400
 
-   *Streamtube visualization of a fluid flow*  (fig:viz)
-
+   *A wave*  (fig:viz)
 
 Combining several image files into one, in a table fashion, can be done by the
 ``montage`` program from the ImageMagick suite::
-
 
         montage -background white -geometry 100% -tile 2x \
                 file1.png file2.png ... file4.png result.png
@@ -1928,63 +1967,142 @@ The option ``-tile XxY`` gives ``X`` figures in the horizontal direction and
 ``Y`` in the vertical direction (``tile 2x`` means two figures per row
 and ``-tile x2`` means two rows).
 
+The ``montage`` program is only appropriate for bitmap images (PNG, JPEG, GIF,
+TIFF). Images in the PDF format should be mounted together
+using ``pdftk`` (to combine images to one file),
+``pdfnup`` (to align them in tabular format), and ``pdfcrop`` (to
+remove surrounding whitespace)::
+
+        Terminal> pdftk file1.pdf file2.pdf ... file4.pdf output tmp.pdf
+        Terminal> pdfnup --nup 2x2 tmp.pdf        # output in tmp-nup.pdf
+        Terminal> pdfcrop tmp-nup.pdf result.png  # output in FE1.png
+
 Movies
 ------
 
-Here is an example on the ``MOVIE:`` keyword for embedding movies. This
+Movies/videos are inserted using the ``MOVIE:`` keyword. This
 feature works well for the ``latex``, ``html``, ``rst``, and ``sphinx`` formats.
 Other formats try to generate some HTML file and link to that file
-for showing the movie::
+for showing the movie.
 
+The Basic Command
+~~~~~~~~~~~~~~~~~
+
+As with ``FIGURE``, the ``MOVIE`` command expands just *one line* and is of
+the form::
 
         MOVIE: [filename, height=xxx width=yyy] possible caption
-        
 
+Note that there must be a blank line after every ``MOVIE:`` command.
+The width and height parameters are not required, but leaving them out
+may lead to movie sizes you do not want.
 
-.. latex/PDF format can make use of the movie15 package for displaying movies,
-
-.. or just plain \h`run: ...`_{...}
-
+Here is a movie in the MPEG format:
 
 .. raw:: html
         
-        <embed src="figs/mjolnir.mpeg" width=600 height=470 autoplay="false" loop="true"></embed>
+        <embed src="mov/wave.mpeg" width=600 height=470 autoplay="false" loop="true"></embed>
         <p><em></em></p>
 
+realized by the specific command::
+
+        MOVIE: [mov/wave.mpeg, width=600 height=470]
+
+And here is a movie in the Ogg format:
+
+.. raw:: html
+        
+        <div>
+        <video  loop controls width='600' height='365' preload='none'>
+            <source src='mov/wave.mp4'  type='video/mp4;  codecs="avc1.42E01E, mp4a.40.2"'>
+            <source src='mov/wave.webm' type='video/webm; codecs="vp8, vorbis"'>
+            <source src='mov/wave.ogg'  type='video/ogg;  codecs="theora, vorbis"'>
+        </video>
+        </div>
+        <p><em>A movie in Ogg format.</em></p>
+
+A URL works too as movie address::
+
+        MOVIE: [http://hplgit.github.io/animate/doc/pub/mov-animate/demo.ogg] Ogg movie in cyberspace.
+
+.. raw:: html
+        
+        <div>
+        <video  loop controls width='640' height='365' preload='none'>
+            <source src='http://hplgit.github.io/animate/doc/pub/mov-animate/demo.mp4'  type='video/mp4;  codecs="avc1.42E01E, mp4a.40.2"'>
+            <source src='http://hplgit.github.io/animate/doc/pub/mov-animate/demo.webm' type='video/webm; codecs="vp8, vorbis"'>
+            <source src='http://hplgit.github.io/animate/doc/pub/mov-animate/demo.ogg'  type='video/ogg;  codecs="theora, vorbis"'>
+        </video>
+        </div>
+        <p><em>Ogg movie in cyberspace.</em></p>
 
 
-.. MOVIE: [figs/wavepacket.gif, width=600 height=470]
+.. admonition:: Important
+
+   Movies will not work properly in ``sphinx`` format unless they are located
+   in a directory (tree) with a name starting with ``mov``. Make it a habit
+   to place figures in ``fig-X`` and movies in ``mov-X`` directories, where ``X``
+   is a short logical name for the current document (or let the names of
+   the directories be just ``fig`` and ``mov``).
 
 
-.. MOVIE: [figs/wavepacket2.mpeg, width=600 height=470]
 
 
-The LaTeX format results in a file that can either make use of
-the movie15 package (requires the PDF to be shown in Acrobat Reader)
-or just a plain address to the movie. The HTML, reST, and
-Sphinx formats will play
-the movie right away by embedding the file in a standard HTML code,
-provided the output format is HTML.
-For all other formats a URL to an HTML file, which can play the code,
-is inserted in the output document.
+MP4, WebM, and Ogg Movies in HTML
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-When movies are embedded in the PDF file via LaTeX and
-the ``movie15`` package wanted, one has to turn on the preprocessor
-variable ``MOVIE15``. There is an associated variable
-``EXTERNAL_MOVIE_VIEWER`` which can be defined to launch an external
-viewer when displaying the PDF file (in Acrobat Reader)::
+If a movie is in Ogg, MP4, or WebM format, and the output format is HTML,
+DocOnce will check if the movie file is also in the other formats among
+Ogg, MP4, and WebM, and include these as well such that the movie has
+backup formats in case the browser does not support a particular format.
+Providing a movie in Ogg, MP4, *and* WebM format is therefore the safest
+way to ensure that the movie can be played in any browser on any device.
 
 
-        Terminal> ptex2tex -DMOVIE15 -DEXTERNAL_MOVIE_VIEWER mydoc
+.. note::
+   If you specify a movie in Ogg or WebM format and it also exists in
+   MP4 format, the MP4 format will be loaded first. To avoid having
+   alternative movie formats in HTML, use the ``--no_mp4_webm_ogg_alternatives``
+   command-line option when running ``doconce format``.
 
 
-The HTML, reST, and Sphinx formats can also treat filenames of the form
-``myframes*.png``. In that case, an HTML file for showing the sequence of frames
-is generated, and a link to this file is inserted in the output document.
-That is, a simple "movie viewer" for the frames is made.
 
-Many publish their scientific movies on YouTube or Vimeo, and Doconce recognizes
-YouTube and Vimeo URLs as movies. When the output from Doconce
+
+Movie Handling in Various Formats
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Movies are easiest shown in the HTML format.
+The reST and Sphinx formats apply the same raw HTML code as the
+HTML format and therefore have the same capabilities.
+The LaTeX format supports different methods for embedding
+movies via the option ``-latex_movie=...``. Proper values are listed below.
+
+1. ``href``: the `\h`run:file`_{link}` is used for all movies (default).
+
+2. ``media9``:
+   the ``media9`` package is used for Flash and MP4 movies, ``movie15``
+   for MPEG and AVI files, and a simple `\h`run:file`_{link}` command
+   for other formats. Only Acrobat Reader supports displaying these
+   type of movies.
+
+3. ``multimedia``: the ``\movie`` command (known from LaTeX Beamer) is used
+   for movies.
+
+4. ``movie15``: the old ``movie15`` package is used.
+
+For all other formats, an HTML file that acts as a movie player is
+generated and linked from the output document. This movie player
+has essentially the same code as the HTML format would have, except
+that the ``video`` tag is not used, only the ``embed`` tag. Some wiki
+types do have support for videos, e.g., Wikipedia can work with
+Ogg files, but DocOnce has not yet implemented robust schemes for
+anything but LaTeX, HTML, and Sphinx output.
+
+YouTube and Vimeo Movies
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+Many publish their scientific movies on YouTube or Vimeo, and DocOnce recognizes
+YouTube and Vimeo URLs as movies. When the output from DocOnce
 is an HTML file, the movie will
 be embedded, otherwise a URL to the YouTube or Vimeo page is inserted.
 You should equip the ``MOVIE:`` command with the right width and height
@@ -1996,27 +2114,1441 @@ of *embedded* YouTube and Vimeo movies. The recipe goes as follows:
 
 A typical ``MOVIE`` command with a YouTube movie is then::
 
-
         MOVIE: [http://www.youtube.com/watch?v=sI2uCHH3qIM, width=420 height=315]
         
         MOVIE: [http://vimeo.com/55562330, width=500 height=278] CFD.
 
-Note that there must be a blank line after every ``MOVIE:`` command.
-The width and height parameters are not required, but leaving them out
-may lead to movie sizes you do not want.
+Animation Based on Filename Generators
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+It is possible to define a movie from a set of files, usually plot files,
+which can be shown in sequence to create an animation.
+If the files are local on the computer, one can specify them by a
+simple Unix wildcard notation, as in::
+
+        MOVIE: [../experiments/frame_*.png]
+
+Output in the HTML, reST, and Sphinx formats will make use of inline
+JavaScript code to show the frames in sequence.
+LaTeX employs the ``animate`` package for the same purpose.
+Other formats generates a file (``movie_playerX.py``, where ``X`` is a number)
+containing the HTML code with JavaScript to show and control the animation.
+The DocOnce document has a link to this movie viewer.
+
+There is an alternative syntax to the Unix wildcard notation::
+
+        MOVIE: [../experiments/frame_%04d.png:0->320]
+
+The filename is specified via printf syntax (typically the same
+syntax as used to generate the individual frame files). The postfix
+``:0->320`` specifies the lower and upper limit of the counter
+that is used in the printf specification ``%04d``.
+This latter syntax must be used if the plot files reside on some
+web server, e.g.::
+
+        MOVIE: [http://some.where.net/experiments/frame_%04d.png:0->320]
+
+Here is an example:
 
 .. raw:: html
         
-        <iframe width="420" height="315" src="http://www.youtube.com/embed/sI2uCHH3qIM" frameborder="0" allowfullscreen></iframe>
+        <script language="Javascript">
+        <!---
+        var num_images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000 = 321;
+        var img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000 = 800;
+        var img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000 = 600;
+        var interval_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000 = 300;
+        var images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000 = new Array();
+        
+        function preload_images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000()
+        {
+           t = document.getElementById("progress");
+        
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[0] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[0].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0000.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[1] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[1].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0001.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[2] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[2].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0002.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[3] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[3].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0003.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[4] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[4].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0004.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[5] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[5].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0005.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[6] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[6].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0006.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[7] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[7].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0007.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[8] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[8].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0008.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[9] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[9].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0009.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[10] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[10].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0010.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[11] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[11].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0011.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[12] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[12].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0012.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[13] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[13].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0013.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[14] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[14].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0014.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[15] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[15].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0015.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[16] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[16].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0016.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[17] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[17].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0017.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[18] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[18].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0018.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[19] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[19].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0019.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[20] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[20].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0020.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[21] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[21].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0021.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[22] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[22].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0022.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[23] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[23].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0023.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[24] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[24].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0024.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[25] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[25].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0025.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[26] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[26].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0026.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[27] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[27].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0027.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[28] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[28].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0028.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[29] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[29].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0029.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[30] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[30].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0030.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[31] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[31].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0031.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[32] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[32].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0032.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[33] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[33].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0033.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[34] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[34].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0034.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[35] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[35].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0035.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[36] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[36].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0036.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[37] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[37].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0037.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[38] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[38].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0038.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[39] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[39].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0039.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[40] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[40].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0040.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[41] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[41].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0041.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[42] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[42].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0042.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[43] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[43].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0043.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[44] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[44].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0044.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[45] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[45].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0045.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[46] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[46].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0046.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[47] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[47].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0047.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[48] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[48].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0048.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[49] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[49].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0049.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[50] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[50].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0050.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[51] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[51].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0051.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[52] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[52].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0052.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[53] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[53].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0053.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[54] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[54].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0054.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[55] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[55].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0055.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[56] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[56].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0056.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[57] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[57].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0057.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[58] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[58].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0058.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[59] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[59].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0059.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[60] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[60].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0060.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[61] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[61].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0061.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[62] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[62].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0062.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[63] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[63].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0063.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[64] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[64].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0064.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[65] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[65].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0065.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[66] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[66].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0066.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[67] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[67].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0067.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[68] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[68].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0068.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[69] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[69].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0069.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[70] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[70].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0070.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[71] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[71].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0071.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[72] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[72].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0072.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[73] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[73].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0073.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[74] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[74].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0074.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[75] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[75].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0075.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[76] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[76].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0076.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[77] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[77].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0077.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[78] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[78].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0078.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[79] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[79].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0079.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[80] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[80].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0080.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[81] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[81].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0081.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[82] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[82].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0082.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[83] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[83].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0083.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[84] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[84].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0084.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[85] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[85].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0085.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[86] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[86].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0086.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[87] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[87].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0087.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[88] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[88].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0088.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[89] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[89].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0089.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[90] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[90].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0090.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[91] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[91].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0091.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[92] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[92].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0092.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[93] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[93].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0093.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[94] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[94].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0094.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[95] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[95].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0095.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[96] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[96].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0096.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[97] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[97].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0097.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[98] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[98].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0098.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[99] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[99].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0099.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[100] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[100].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0100.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[101] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[101].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0101.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[102] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[102].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0102.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[103] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[103].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0103.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[104] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[104].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0104.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[105] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[105].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0105.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[106] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[106].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0106.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[107] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[107].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0107.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[108] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[108].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0108.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[109] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[109].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0109.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[110] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[110].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0110.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[111] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[111].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0111.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[112] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[112].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0112.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[113] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[113].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0113.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[114] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[114].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0114.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[115] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[115].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0115.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[116] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[116].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0116.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[117] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[117].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0117.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[118] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[118].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0118.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[119] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[119].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0119.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[120] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[120].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0120.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[121] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[121].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0121.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[122] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[122].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0122.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[123] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[123].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0123.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[124] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[124].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0124.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[125] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[125].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0125.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[126] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[126].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0126.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[127] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[127].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0127.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[128] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[128].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0128.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[129] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[129].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0129.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[130] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[130].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0130.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[131] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[131].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0131.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[132] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[132].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0132.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[133] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[133].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0133.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[134] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[134].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0134.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[135] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[135].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0135.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[136] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[136].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0136.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[137] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[137].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0137.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[138] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[138].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0138.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[139] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[139].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0139.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[140] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[140].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0140.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[141] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[141].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0141.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[142] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[142].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0142.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[143] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[143].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0143.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[144] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[144].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0144.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[145] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[145].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0145.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[146] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[146].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0146.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[147] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[147].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0147.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[148] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[148].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0148.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[149] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[149].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0149.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[150] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[150].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0150.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[151] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[151].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0151.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[152] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[152].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0152.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[153] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[153].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0153.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[154] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[154].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0154.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[155] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[155].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0155.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[156] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[156].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0156.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[157] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[157].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0157.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[158] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[158].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0158.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[159] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[159].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0159.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[160] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[160].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0160.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[161] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[161].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0161.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[162] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[162].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0162.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[163] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[163].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0163.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[164] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[164].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0164.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[165] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[165].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0165.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[166] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[166].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0166.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[167] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[167].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0167.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[168] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[168].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0168.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[169] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[169].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0169.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[170] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[170].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0170.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[171] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[171].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0171.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[172] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[172].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0172.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[173] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[173].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0173.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[174] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[174].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0174.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[175] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[175].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0175.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[176] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[176].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0176.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[177] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[177].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0177.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[178] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[178].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0178.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[179] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[179].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0179.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[180] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[180].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0180.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[181] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[181].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0181.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[182] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[182].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0182.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[183] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[183].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0183.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[184] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[184].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0184.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[185] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[185].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0185.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[186] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[186].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0186.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[187] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[187].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0187.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[188] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[188].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0188.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[189] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[189].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0189.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[190] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[190].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0190.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[191] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[191].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0191.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[192] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[192].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0192.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[193] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[193].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0193.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[194] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[194].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0194.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[195] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[195].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0195.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[196] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[196].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0196.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[197] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[197].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0197.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[198] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[198].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0198.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[199] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[199].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0199.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[200] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[200].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0200.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[201] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[201].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0201.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[202] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[202].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0202.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[203] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[203].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0203.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[204] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[204].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0204.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[205] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[205].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0205.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[206] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[206].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0206.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[207] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[207].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0207.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[208] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[208].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0208.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[209] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[209].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0209.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[210] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[210].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0210.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[211] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[211].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0211.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[212] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[212].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0212.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[213] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[213].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0213.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[214] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[214].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0214.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[215] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[215].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0215.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[216] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[216].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0216.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[217] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[217].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0217.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[218] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[218].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0218.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[219] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[219].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0219.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[220] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[220].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0220.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[221] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[221].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0221.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[222] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[222].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0222.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[223] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[223].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0223.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[224] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[224].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0224.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[225] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[225].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0225.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[226] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[226].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0226.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[227] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[227].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0227.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[228] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[228].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0228.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[229] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[229].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0229.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[230] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[230].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0230.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[231] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[231].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0231.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[232] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[232].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0232.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[233] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[233].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0233.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[234] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[234].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0234.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[235] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[235].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0235.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[236] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[236].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0236.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[237] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[237].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0237.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[238] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[238].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0238.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[239] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[239].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0239.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[240] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[240].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0240.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[241] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[241].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0241.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[242] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[242].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0242.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[243] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[243].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0243.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[244] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[244].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0244.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[245] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[245].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0245.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[246] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[246].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0246.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[247] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[247].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0247.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[248] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[248].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0248.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[249] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[249].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0249.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[250] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[250].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0250.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[251] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[251].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0251.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[252] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[252].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0252.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[253] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[253].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0253.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[254] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[254].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0254.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[255] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[255].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0255.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[256] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[256].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0256.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[257] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[257].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0257.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[258] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[258].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0258.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[259] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[259].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0259.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[260] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[260].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0260.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[261] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[261].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0261.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[262] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[262].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0262.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[263] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[263].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0263.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[264] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[264].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0264.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[265] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[265].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0265.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[266] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[266].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0266.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[267] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[267].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0267.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[268] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[268].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0268.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[269] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[269].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0269.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[270] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[270].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0270.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[271] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[271].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0271.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[272] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[272].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0272.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[273] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[273].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0273.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[274] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[274].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0274.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[275] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[275].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0275.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[276] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[276].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0276.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[277] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[277].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0277.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[278] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[278].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0278.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[279] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[279].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0279.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[280] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[280].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0280.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[281] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[281].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0281.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[282] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[282].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0282.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[283] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[283].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0283.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[284] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[284].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0284.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[285] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[285].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0285.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[286] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[286].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0286.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[287] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[287].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0287.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[288] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[288].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0288.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[289] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[289].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0289.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[290] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[290].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0290.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[291] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[291].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0291.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[292] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[292].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0292.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[293] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[293].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0293.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[294] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[294].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0294.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[295] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[295].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0295.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[296] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[296].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0296.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[297] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[297].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0297.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[298] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[298].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0298.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[299] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[299].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0299.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[300] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[300].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0300.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[301] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[301].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0301.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[302] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[302].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0302.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[303] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[303].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0303.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[304] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[304].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0304.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[305] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[305].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0305.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[306] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[306].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0306.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[307] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[307].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0307.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[308] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[308].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0308.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[309] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[309].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0309.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[310] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[310].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0310.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[311] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[311].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0311.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[312] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[312].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0312.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[313] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[313].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0313.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[314] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[314].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0314.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[315] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[315].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0315.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[316] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[316].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0316.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[317] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[317].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0317.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[318] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[318].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0318.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[319] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[319].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0319.png";
+                
+           t.innerHTML = "Preloading image ";
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[320] = new Image(img_width_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000, img_height_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+           images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[320].src = "http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0320.png";
+                
+           t.innerHTML = "";
+        }
+        
+        function tick_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000()
+        {
+           if (frame_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000 > num_images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000 - 1)
+               frame_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000 = 0;
+        
+           document.name_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000.src = images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000[frame_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000].src;
+           frame_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000 += 1;
+           tt = setTimeout("tick_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000()", interval_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+        }
+        
+        function startup_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000()
+        {
+           preload_images_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000();
+           frame_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000 = 0;
+           setTimeout("tick_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000()", interval_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000);
+        }
+        
+        function stopit_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000()
+        { clearTimeout(tt); }
+        
+        function restart_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000()
+        { tt = setTimeout("tick_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000()", interval_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000); }
+        
+        function slower_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000()
+        { interval_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000 = interval_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000/0.7; }
+        
+        function faster_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000()
+        { interval_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000 = interval_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000*0.7; }
+        
+        // --->
+        </script>
+        
+        <form>
+        &nbsp;
+        <input type="button" value="Start movie" onClick="startup_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000()">
+        <input type="button" value="Pause movie" onClick="stopit_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000()">
+        <input type="button" value="Restart movie" onClick="restart_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000()">
+        &nbsp;
+        <input type="button" value="Slower" onClick="slower_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000()">
+        <input type="button" value="Faster" onClick="faster_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000()">
+        </form>
+        
+        <p><div ID="progress"></div></p>
+        <img src="http://hplgit.github.io/animate/doc/pub/mov-animate/frames/frame_0000.png" name="name_http___hplgit_github_io_animate_doc_pub_mov_animate_frames_frame_0000" border=2/>
 
 
+.. admonition:: Recommendations
 
-.. raw:: html
-        
-        <iframe width="500" height="278" src="http://player.vimeo.com/video/55562330" frameborder="0" allowfullscreen></iframe>
-        
-        <em>CFD.</em>
-        
+   It is challenging to write robust DocOnce code with movies.
+   The recommended formats in HTML are MP4, WebM, and Ogg. One should
+   preferably make all three. These also works in reST and Sphinx.
+   
+   The filename generation works very well in LaTeX, while true movie formats
+   pose big challenges. On Linux systems, the ``media9``
+   does not work well because a proper Flash player for embedding in
+   the PDF file is not always available. The ``movie15`` package also leads
+   to problems because Acrobat Reader depends on an external player to
+   show the files, and the correct plugins to launch players with support
+   for a given format are not trivial to install. Even the plain `h`run:file`_`
+   command relies on an external player and not all formats will be
+   supported on a given computer.
+   
+   To have really robust code, use filename generators and not movie files::
+   
+           MOVIE: [../experiments/frame_*.png]
+   
+   One can, of course, write flexible DocOnce code and decide at run time
+   if HTML output should have movie files or filename generators.
+   A relevant snippet using Mako is::
+   
+           % FORMAT in ("latex", "pdflatex") or HTMLMOVIE == "files":
+           MOVIE: [../experiments/frame_*.png]
+           
+           % else:
+           MOVIE: [../experiments/movie.ogg]
+           
+           % endif
+   
+   With the ``-DHTMLMOVIE=files`` flag, animation of individual files will
+   be performed, while any other value than ``files`` leads to
+   use of the ``movie.ogg`` in all but LaTeX formats. In HTML one will try
+   to load ``movie.mp4`` (if it exists) and then ``movie.webm`` (if it exists)
+   and then finally ``movie.ogg``.
+   
+   There is no way to control the number of frames per second in
+   LaTeX animations based on filename generators such as ``myframes*.png``.
+   However, with a little auto editing in a script one can control
+   the frame rates of the various movies. The rate is specified as ``2``
+   in lines on the form::
+   
+           \begin{animateinline}[controls,loop]{2} % frames: f000.png -> f098.png
+   
+   Setting the rate to 12 instead for this particular movie based on the
+   ``f%03.png`` files, the following ``doconce subst`` command does the job
+   in a script::
+   
+           doconce subst ',loop]{2}( .+: f000)' ',loop{12}\g<1>' mydoc.do.txt
+
 
 
 
@@ -2027,16 +3559,49 @@ Another type of special lines starts with ``@@@CODE`` and enables copying
 of computer code from a file directly into a verbatim environment, see
 the section `Blocks of Verbatim Computer Code`_ below.
 
+Inserting the Output from Operating System Commands
+---------------------------------------------------
+
+When DocOnce is used to document computer program and results from
+computer code it is important to ensure that the document contains
+the latest version of the code and the corresponding output.
+The former is handled by the ``@@@CODE`` directive, while the latter
+has its own directive ``@@@OSCMD``. The syntax reads::
+
+        @@@OSCMD cmd
+
+where ``cmd`` is any text that can be run in the operating system.
+The output is copied into the DocOnce source. For example::
+
+        @@@OSCMD python -c 'print "Hello,\nWorld!"'
+
+results in::
+
+        Terminal> python -c 'print "Hello,\nWorld!"'
+        Hello,
+        World!
+
+There is a command-line option ``--os_prompt=`` that can be used to
+set the (terminal) prompt that prefixes the command:
+
+ * ``--os_prompt=None`` results in no prompt, just the command.
+
+ * ``--os_prompt=nocmd`` results in no prompt and no command, just the output.
+
+ * ``--os_prompt=Terminal>`` is the default setting (as in the example above).
 
 .. _inline:tagging:
 
 Inline Tagging
 --------------
 
-Doconce supports tags for *emphasized phrases*, **boldface phrases**,
+DocOnce supports tags for *emphasized phrases*, **boldface phrases**,
 and ``verbatim text`` (also called type writer text, for inline code),
 <font color="blue">colored words</font>,
 plus LaTeX/TeX inline mathematics, such as v = sin(x).
+Links are easy to define, either with a `text <http://google.com>`_ or
+just a plain `<http://google.com>`_.
+Also non-breaking space (to avoid linebreak) can be specified.
 
 Emphasized Words
 ~~~~~~~~~~~~~~~~
@@ -2044,12 +3609,9 @@ Emphasized Words
 Emphasized text is typeset inside a pair of asterisk, and there should
 be no spaces between an asterisk and the emphasized text, as in::
 
-
         *emphasized words*
 
-
 Boldface font is recognized by an underscore instead of an asterisk::
-
 
         _several words in boldface_ followed by *ephasized text*.
 
@@ -2062,7 +3624,6 @@ Inline Verbatim Text
 Verbatim text, typically used for short inline code,
 is typeset between back-ticks::
 
-
         `call myroutine(a, b)` looks like a Fortran call
         while `void myfunc(double *a, double *b)` must be C.
 
@@ -2071,24 +3632,25 @@ The typesetting result looks like this:
 while ``void myfunc(double *a, double *b)`` must be C.
 
 It is recommended to have inline verbatim text on the same line in
-the Doconce file, because some formats (LaTeX and ``ptex2tex``) will have
+the DocOnce file, because some formats (LaTeX and ``ptex2tex``) will have
 problems with inline verbatim text that is split over two lines.
 
 
 .. note::
    Watch out for mixing back-ticks and asterisk (i.e., verbatim and
-   emphasized code): the Doconce interpreter is not very smart so inline
+   emphasized code): the DocOnce interpreter is not very smart so inline
    computer code can soon lead to problems in the final format. Go back to the
-   Doconce source and modify it so the format to which you want to go
+   DocOnce source and modify it so the format to which you want to go
    becomes correct (sometimes a trial and error process - sticking to
    very simple formatting usually avoids such problems).
+
+
 
 
 Links to Web Addresses
 ~~~~~~~~~~~~~~~~~~~~~~
 
 Web addresses with links are typeset as::
-
 
         some URL like "Search Google": "http://google.com".
 
@@ -2098,7 +3660,6 @@ link and the URL in double quotes.
 
 To have the URL address itself as link text, put an "URL" or URL
 before the address enclosed in double quotes::
-
 
         Click on this link: URL: "https://github.com/hplgit/doconce".
 
@@ -2115,7 +3676,6 @@ Mail Addresses
 Links that launches a mail to a specified address is written as
 ordinary URLs, typically as::
 
-
         Send "mail": "mailto:hpl@simula.no"
         # Alternative:
         to "`hpl@simula.no`": "mailto:hpl@simula.no".
@@ -2131,10 +3691,9 @@ Links to files ending in ``.txt``, ``.html``, ``.pdf``, ``.py``, ``.f``,
 ``.c``, ``.cpp``, ``.cxx``, ``.pl``, and ``.java`` follows the same
 setup::
 
+        see the "DocOnce Manual": "manual.do.txt".
 
-        see the "Doconce Manual": "manual.do.txt".
-
-which appears as see the `Doconce Manual <manual.do.txt>`_.
+which appears as see the `DocOnce Manual <manual.do.txt>`_.
 However, linking to local files like this needs caution:
 
   * In the ``html`` format the links work well if the files are
@@ -2150,16 +3709,15 @@ However, linking to local files like this needs caution:
 
 As a consequence, we strongly recommend that one copies the relevant
 files to a ``_static`` or ``_static-name`` directory and makes links to
-files in this directory only (``name`` is the nickname of the Doconce
+files in this directory only (``name`` is the nickname of the DocOnce
 document, usually the name of the parent directory or main document).
-Other links to files should use the full URL. If Doconce is used
+Other links to files should use the full URL. If DocOnce is used
 for HTML output only, then plain links to local files work fine.
 
 If you want a link to a local source code file and have it
 viewed in the browser rather than being downloaded, we recommend
 to transform the source code file to HTML format by running
 ``pygmentize``, e.g.::
-
 
         Terminal> pygmentize -l bash -f html -O full,style=emacs \
                   -o _static/make.sh.html subdir/make.sh
@@ -2169,15 +3727,12 @@ Then you can link to ``_static/make.sh.html`` instead of
 has the file available as ``src/myprog.py`` in her
 software and the document links to ``_static/myprog.py``::
 
-
         See the code URL:"src/myprog.py" ("view: "_static/myprog.py.html").
-
 
 Links to files with other extensions are typeset with
 *the filename as link text*. The syntax consists of
 the keyword URL, followed by a colon, and then the filename enclosed
 in double quotes::
-
 
         URL: "manual.html"
 
@@ -2207,12 +3762,105 @@ resulting in the link `<manual.html>`_.
 
 .. adjusted.)
 
+Quotes
+~~~~~~
+
+Quotations employ either the emphasized font or double quotation marks.
+In the latter case, one should not use the character ``"`` but rather
+the (LaTeX-inspired) construction with double backticks and two single
+quotes::
+
+        This is a sentence with ``words to be quoted''.
+
+To candidates for find double quotes that should be transferred to the above
+type of quotation (which is a common mistake),
+one can run a regular expression search like::
+
+        Terminal> find . -name '*.do.txt' -exec grep -E \
+                  '[^("]"[A-Za-z0-9 ,]+" *[^:`)"]' {} \; -print
+
+This search may give many false hits as double quotes are frequently
+used in computer code and preprocessor instructions (URLs and hyperlinks
+should not give hits in the above regular expressions).
+
+Non-Breaking Space
+~~~~~~~~~~~~~~~~~~
+
+The non-breaking space character is tilde::
+
+        Here comes a long line with a specification of a number with unit at the end,
+        which is an example that requires a "non-breaking space character":
+        "http://en.wikipedia.org/wiki/Non-breaking_space": 7.4~km is traveled
+        in~$7.4/5.5\approx 1.345$~s. (Computer code, where the tilde has a
+        meaning, as in `y = ~x`, is not affected. The non-breaking character only
+        works between characters, numbers, and the math dollar sign.)
+
+This is rendered as
+
+
+..
+
+    Here comes a long line with a specification of a number with unit at the end,
+    which is an example that requires a `non-breaking space character <http://en.wikipedia.org/wiki/Non-breaking_space>`_: 7.4 |nbsp| km is traveled
+    in |nbsp| 7.4/5.5\approx 1.345 |nbsp| s. (Computer code, where the tilde has a
+    meaning, as in ``y = ~x``, is not affected. The non-breaking character only
+    works between characters, numbers, and the math dollar sign.)
+
+
+
+Footnotes
+~~~~~~~~~
+
+Typesetting of footnotes employs a common email or Extended Markdown syntax::
+
+        Footnotes are typeset according to the output format[^typesetting].
+        The syntax is optional spaces, opening bracket, hat,
+        a name without spaces [^remedy-for-name-with-spaces], and closing
+        bracket. The logical name of the footnote is not used in LaTeX,
+        HTML, reStructuredText, or Sphinx, because these languages employ
+        numbered footnotes. Other formats employ the logical name.
+        
+          [^typesetting]: Typesetting of the footnote depends on the format.
+        Plain text does nothing, LaTeX removes the
+        definition and inserts the footnote as part of the LaTeX text.
+        reStructuredText and Sphinx employ a similar type of typesetting
+        as Extended Markdown and DocOnce, and in HTML we keep the same
+        syntax, just displayed properly in HTML.
+        
+        Footnotes are preferably defined after the paragraph they are used.
+        The definition is the footnote syntax (some optional space, bracket,
+        hat, name, bracket) followed by colon and a text.
+        
+        [^remedy-for-name-with-spaces]: Just put in dashes or underscores in
+        case of spaces.
+
+The text above looks as follows.
+
+Footnotes are typeset according to the output format [#typesetting]_.
+The syntax is optional spaces, opening bracket, hat,
+a name without spaces [#remedy-for-name-with-spaces]_, and closing
+bracket. The logical name of the footnote is not used in LaTeX,
+HTML, reStructuredText, or Sphinx, because these languages employ
+numbered footnotes. Other formats employ the logical name.
+
+.. [#typesetting] Typesetting of the footnote depends on the format.
+   Plain text does nothing, LaTeX removes the
+   definition and inserts the footnote as part of the LaTeX text.
+   reStructuredText and Sphinx employ a similar type of typesetting
+   as Extended Markdown and DocOnce, and in HTML we keep the same
+   syntax, just displayed properly in HTML.
+
+Footnotes are preferably defined after the paragraph they are used.
+The definition is the footnote syntax (some optional space, bracket,
+hat, name, bracket) followed by colon and a text.
+
+.. [#remedy-for-name-with-spaces] Just put in dashes or underscores in
+   case of spaces.
 
 Inline Comments
 ~~~~~~~~~~~~~~~
 
-Doconce also supports inline comments in the text::
-
+DocOnce also supports inline comments in the text::
 
         [name: comment]
 
@@ -2225,15 +3873,44 @@ if desired.)
 
 The name and comment are visible in the output unless ``doconce format``
 is run with a command-line argument ``--skip_inline_comments``
-(see the section `From Doconce to Other Formats`_ for an example). Inline comments
+(see the section `From DocOnce to Other Formats`_ for an example). Inline comments
 are helpful during development of a document since different authors
 and readers can comment on formulations, missing points, etc.
 All such comments can easily be removed from the ``.do.txt`` file
-(see the section `From Doconce to Other Formats`_).
+(see the section `From DocOnce to Other Formats`_).
 
 Inline comments are typeset in a simple way (boldface name and the
 comment in parenthesis), but in LaTeX very visible color boxes
 are used (via the ``todonotes`` package).
+
+Forced Line Breaks
+~~~~~~~~~~~~~~~~~~
+
+By ending a line with ``<linebreak>`` the output format has a forced
+linebreak at this point. This can be used to typeset poems,
+songs (if not in a verbatim block), or the origin of quotes.
+Here is an example::
+
+        !bquote
+        *Program writing is substantially more demanding than book
+        writing. Why is it so? I think the main reason is that a larger
+        attention span is needed when working on a large computer program
+        than when doing other intellectual tasks.* <linebreak>
+        Donald Knuth cite[p. 18]{Knuth85}, computer scientist, 1938-.
+        !equote
+
+is rendered as
+
+
+..
+
+    *Program writing is substantially more demanding than book
+    writing. Why is it so? I think the main reason is that a larger
+    attention span is needed when working on a large computer program
+    than when doing other intellectual tasks.* 
+    
+    | Donald Knuth [Ref1]_ (p. 18), computer scientist, 1938-.
+
 
 
 Inline Mathematics
@@ -2245,10 +3922,9 @@ hence nice math formatting is only obtained in LaTeX, HTML, MediaWiki,
 and Sphinx (Epytext has some inline math support that is utilized).
 However, mathematical expressions in LaTeX syntax often contains
 special formatting commands, which may appear annoying in plain
-text. Doconce therefore supports an extended inline math syntax where
+text. DocOnce therefore supports an extended inline math syntax where
 the writer can provide an alternative syntax suited for formats close
 to plain ASCII::
-
 
         Here is an example on a linear system
         ${\bf A}{\bf x} = {\bf b}$|$Ax=b$,
@@ -2268,13 +3944,12 @@ Comments
 --------
 
 Comments intended to be (sometimes) visible in the output document and
-read by readers are known as *inline comments* in Doconce and
+read by readers are known as *inline comments* in DocOnce and
 described in the section `Inline Tagging`_.
 
-Here we address comments in the Doconce source file that are not
+Here we address comments in the DocOnce source file that are not
 intended to be visible in the output document. Basic comment
 lines start with the hash ``#``::
-
 
         #
         # Here are some comment lines that do not affect any formatting.
@@ -2286,13 +3961,13 @@ formats because following lines are taken as part of the comment if
 there is not a blank line after the comment.
 
 The Mako preprocessor supports comments that are filtered out *before*
-Doconce starts translating the document. Such comments are very valuable
+DocOnce starts translating the document. Such comments are very valuable
 as they will never interfere with the output format and they are only
-present in the Doconce source. Mako has two types of comments:
+present in the DocOnce source. Mako has two types of comments:
 lines starting with a double hash ``##`` and lines enclosed by
 the ``<%doc>`` (beginning) and ``<%doc/>`` (closing) tags.
 
-If you need a lot of comments in the Doconce file, consider using
+If you need a lot of comments in the DocOnce file, consider using
 Mako comments instead of the single hash, unless you want the
 comments to be in the source code of the output document.
 
@@ -2300,12 +3975,10 @@ To comment out or remove large sections, consider using the Preprocess
 preprocessor and an if-else block with a variable that is undefined
 (typically something like a test ``# #ifdef EXTRA`` in Preprocess).
 
-
 Cross-Referencing
 -----------------
 
 References and labels are supported. The syntax is simple::
-
 
         label{section:verbatim}   # defines a label
         For more information we refer to Section ref{section:verbatim}.
@@ -2341,60 +4014,262 @@ Generalized Cross-Referencing
 -----------------------------
 
 Sometimes a series of individual documents may be assembled to one
-large document. The assembly impacts how references to sections
-are written: when referring to a section in the same document, a label
-can be used, while references to sections in other documents are
-written differently, sometimes involving a link (URL) and a citation.
-Especially if both the individual documents and the large assembly document
-are to exist side by side, a flexible way of referencing is needed.
-For this purpose, Doconce offers *generalized references* which allows
-a reference to have two different formulations, one for internal
-references and one for external references. Since LaTeX supports
-references to labels in external documents via the ``xr`` package,
-the generalized references in Doconce has a syntax that may utilize
-the ``xr`` feature in LaTeX.
+large document, typically a book.
+In the book one wants to make cross references between chapters
+and sections, while these become references to external documents
+when the chapters (or sections) are compiled as stand-alone
+documents. For example, one can in a DocOnce file ``file1.do.txt``
+have text like::
 
+        ...as shown in Section ref{sec:eqs}.
+
+with `` defined in another file ``file2.do.txt``.
+If ``file1.do.txt`` and ``file2.do.txt`` are combined to a single
+document, the reference is treated correctly, but if ``file1.do.txt``
+is compiled as a single document, the label ``sec:eqs`` becomes
+undefined. Then one would instead write::
+
+        ...as shown in the document "Mathematical Equations":
+        "http://some.net/doc/matheqs.html" cite{math_eqs_2020}.
+
+However, LaTeX has functionality for referring to labels
+in external documents: these work fine when the ``xr`` package
+is used and the external documents are listed as
+``externaldocument{name}``. In that case, we would write
+the above reference as::
+
+        \externaldocument{file2}
+        ...
+        ...as shown in Section ref{sec:eqs} in cite{math_eqs_2020}.
+
+To treat all these cases simultanesouly, DocOnce
+features *generalized references* which allows
+a reference to have different formulations, depending on whether
+the label is present in the document or is present in an
+external document.
 The syntax of generalized references reads::
-
 
         ref[internal][cite][external]
 
-If all ``label`_` references in the text ``internal`` are references
-to labels in the present document, the above ``ref`` command is replaced
-by the text ``internal``. Otherwise, if cite is non-empty and the format
-is ``latex`` or ``pdflatex`` one assumes that the references in ``internal``
-are to external documents declared by a comment line ``#
-Externaldocuments: testdoc, mydoc`` (usually after the title, authors,
-and date). In this case the output text is ``internal cite`` and the
-LaTeX package ``xr`` is used to handle the labels in the external documents.
-If none of the two situations above applies, the ``external``
-text will be the output.
+If all ``label`_` references in the text ``internal`` are
+to labels defined in the DocOnce document, the
+generalized reference becomes the text ``internal``.
+If one or more labels are not present in the document and
+``latex`` or ``pdflatex`` is output format, the generalized reference becomes the
+text ``internal`` plus ``cite``, while for all other formats the
+text in ``external`` is used.
 
-Here is an example on a specific generalized reference::
+The example above can now be written as the generalized reference::
 
+        ...as shown in ref[Section ref{sec:eqs}][ in cite{math_eqs_2020}][
+        the document "Mathematical Equations":
+        "http://some.net/doc/matheqs.html" cite{math_eqs_2020}].
+
+When `` is found in the current DocOnce document,
+the generalized reference becomes::
+
+        Section ref{sec:eqs}
+
+If not, and ``latex`` or ``pdflatex`` is output, the reference becomes::
+
+        Section ref{sec:eqs}] in cite{math_eqs_2020}
+
+while in all other cases the reference becomes::
+
+        the document "Mathematical Equations":
+        "http://some.net/doc/matheqs.html" cite{math_eqs_2020}
+
+For the reference to a label in an external document
+to work in the LaTeX case it is required to list this
+document in the DocOnce file as::
+
+        # Externaldocuments: file2
+
+Several external documents can be listed with comma as delimiter::
+
+        # Externaldocuments: file2, file3, myfile
+
+on *a single line*. The ``Externaldocuments`` comment leads to use
+of the ``xr`` package and insertion of ``\externaldocument{file2}``
+in the LaTeX output file. It is a good habit to place
+the ``Externaldocument`` comment after the title, author, and date.
+
+Very often a reference to a chapter in a book becomes just
+a reference to a complete document, not a specific section,
+if chapters are compiled individually. For ``latex`` and ``pdflatex``
+output one would then do a reference `the chapter `ch:eqs`_`
+as just ``[Ref2]_``. That is, one would just use
+the ``cite`` text and not ``internal`` plus ``cite``. This is enabled
+by writing the generalized reference with ``refch`` instead of
+``ref``::
+
+        ...as shown in refch[Chapter ref{ch:eqs}][cite{eqs_doc_2008}][
+        the document "Some Equations": "http://some.net/someeqs/"].
+
+The ``doconce ref_external`` command will read all the labels in the
+external documents listed in the ``Externaldocuments:`` comment
+and use the publish file of the current document to automatically
+generate substitution commands that translates ordinary references
+to generalized references. For example, ``doconce ref_external file1``
+will find the reference::
+
+        ......as shown in Section ref{sec:eqs}.
+
+as a reference to an label ``sec:eqs`` defined in ``file2``, grab
+the title of ``file2.do.txt`` and find the bibliographic data in
+the publish file and make a substitution command::
+
+        doconce subst "Section\s+ref{sec:eqs}" "..." $files
+
+where "..." is the generalized reference as shown in the
+examples above.
+In other words, with ``doconce ref_external`` one can automatically
+generate generalized references between, for example, chapters in
+a book that exist as stand-alone documents.
+
+
+.. warning::
+    Generalized references to equations work well in LaTeX, but
+    not in other formats as one cannot resolve the equation number
+    in the external document. It is then better to write different
+    text using the ``FORMAT`` variable in Mako::
+    
+            % if FORMAT in ("pdflatex", "latex"):
+            By combining ref[(ref{eqs:g1})-(ref{eqs:g4})][ in cite{some_doc}][
+            dummy] we can derive the expression ...
+            % else:
+            One can from cite{some_doc} derive the expression
+            % endif
+    
+    The ``doconce ref_external`` tool generates an ``external`` text
+    in case of references to equations that says
+    "reference to specific **equations** (label eqs:g1 and eqs:g4)
+    in external document "name": "link" is not recommended".
+    One can then search for this text and make a Mako if-else rewrite
+    as shown above.
+
+
+
+
+
+.. admonition:: Limited support
+
+   The ``doconce ref_external`` tool cannot correctly handle references
+   to a range of sections like::
+   
+           Sections ref{mydoc:sec1}-ref{mydoc:sec2}
+   
+   The automatically generated generalized references should always
+   be manually checked and edited.
+
+
+
+
+A Worked Example
+~~~~~~~~~~~~~~~~
+
+Here is an example on a specific working generalized reference where
+the LaTeX output also has a hyperlink::
 
         As explained in
         ref[Section ref{subsec:ex}][in "Langtangen, 2012":
         "http://hplgit.github.io/doconce/test/demo_testdoc.html#subsec:ex"
-        cite{testdoc:12}][a "section": "http://hplgit.github.io/doconce/test/demo_testdoc.html#subsec:ex" in
-        the document "A Document for Testing Doconce": "http://hplgit.github.io/doconce/test/demo_testdoc.html"
-        cite{testdoc:12}], Doconce documents may include movies.
+        cite{Doconce:test}][a "section":
+        "http://hplgit.github.io/doconce/test/demo_testdoc.html#subsec:ex" in
+        the document "A Document for Testing DocOnce":
+        "http://hplgit.github.io/doconce/test/demo_testdoc.html"
+        cite{Doconce:test}], DocOnce documents may include tables.
 
-In LaTeX, this becomes something like::
+With ``latex`` or ``pdflatex`` as output, this translates to::
 
+        As explained in
+        Section ref{subsec:ex}, DocOnce documents may include tables.
+
+if the label ``{subsec:ex}`` appears in the present DocOnce source, and
+otherwise::
+
+        As explained in
+        Section ref{subsec:ex} in "Langtangen, 2012":
+        "http://hplgit.github.io/doconce/test/demo_testdoc.html#subsec:ex"
+        cite{Doconce:test}, DocOnce documents may include tables.
+
+The latter DocOnce code is translated to the following
+LaTeX code::
 
         As explained in
         Section~\ref{subsec:ex} in
         \href{{http://hplgit.github.io/doconce/...}}{Langtangen, 2012}
-        \cite{testdoc:12}, Doconce documents may include movies.
+        \cite{Doconce:test}, DocOnce documents may include tables.
 
-Note that there is a specific numbered reference to an external
-document, if ``subsec:ex`` is not a label in the present document,
-and that we add a citation in the usual way, but also include
-a link to the document using the name of the other or some other
-relevant link text. The link can be the same or different from
-links used in the "external" part of the reference (LaTeX cannot
-have links to local files, so a complete URL must be used).
+In a format different from ``latex`` and ``pdflatex``, the effective DocOnce
+text becomes::
+
+        As explained in
+        a "section":
+        "http://hplgit.github.io/doconce/test/demo_testdoc.html#subsec:ex" in
+        the document "A Document for Testing DocOnce":
+        "http://hplgit.github.io/doconce/test/demo_testdoc.html"
+        cite{Doconce:test}, DocOnce documents may include tables.
+
+The rendered text in the current format becomes
+
+
+..
+
+    As explained in
+    a `section <http://hplgit.github.io/doconce/test/demo_testdoc.html#subsec:ex>`_ in
+    the document `A Document for Testing DocOnce <http://hplgit.github.io/doconce/test/demo_testdoc.html>`_
+    [Ref3]_, DocOnce documents may include tables.
+
+
+
+A complete "chapter" reference may look like::
+
+        As explained in
+        refch[Chapter ref{ch:testdoc}]["Langtangen, 2012":
+        "http://hplgit.github.io/doconce/test/demo_testdoc.html"
+        cite{Doconce:test}][the document
+        "A Document for Testing DocOnce":
+        "http://hplgit.github.io/doconce/test/demo_testdoc.html"
+        cite{Doconce:test}], DocOnce documents may include tables.
+
+The output now, if ``ch:testdoc`` is not a label in the document,
+becomes in the ``latex`` and ``pdflatex`` case::
+
+        As explained in
+        "Langtangen, 2012":
+        "http://hplgit.github.io/doconce/test/demo_testdoc.html"
+        cite{Doconce:test}, DocOnce documents may include tables.
+
+That is, the internal reference ``Chapter ...`` is omitted since
+it is not meaningful to refer to an external document as "Chapter".
+The resulting rendered text in the current format becomes
+
+..
+
+    As explained in
+    the document
+    `A Document for Testing DocOnce <http://hplgit.github.io/doconce/test/demo_testdoc.html>`_
+    [Ref3]_, DocOnce documents may include tables.
+
+
+
+Note that LaTeX cannot
+have links to local files, so a complete URL on the form
+``http://...`` must be used.
+
+
+.. admonition:: Tip
+
+   Use ``doconce ref_external`` to get an overview of the external
+   references in a file. Very often you want to rewrite the text
+   to reduce the amount of external referencing. Remember then
+   to compile your document before running ``doconce ref_external``
+   again since the command applies the compiled files to get information
+   (``tmp_preprocess_*`` or ``tmp_mako_*``) if you use any of the Preprocess
+   or Mako preprocessors.
+
+
 
 
 Index
@@ -2403,14 +4278,12 @@ Index
 An index can be created for the ``latex``, ``rst``, and ``sphinx`` formats
 by the ``idx`` keyword, following a LaTeX-inspired syntax::
 
-
         idx{some index entry}
         idx{main entry!subentry}
         idx{`verbatim_text` and more}
 
 The exclamation mark divides a main entry and a subentry. Backquotes
 surround verbatim text, which is correctly transformed in a LaTeX setting to::
-
 
         \index{verbatim\_text@\texttt{\rm\smaller verbatim\_text and more}}
 
@@ -2432,10 +4305,10 @@ tag in ``html`` output such that search engines can make use of the them.
 Bibliography/References
 -----------------------
 
-Doconce applies the software tool `Publish <https://bitbucket.org/logg/publish>`_ to handle the bibliography in a
+DocOnce applies the software tool `Publish <https://bitbucket.org/logg/publish>`_ to handle the bibliography in a
 document. With Publish it is easy to import BibTeX data and maintain a
 database in a clean, self-explanatory textual format. From the Publish
-format it is easy to go BibTeX and reST or straightforward Doconce
+format it is easy to go BibTeX and reST or straightforward DocOnce
 typesetting (and from there to HTML, plain text, wiki formats, and so
 on).
 
@@ -2451,7 +4324,6 @@ assume that you have two files, ``refs1.bib`` and ``refs2.bib``. These can
 be imported to a Publish database, residing in the file ``papers.pub``,
 by the commands::
 
-
         publish import refs1.bib
         publish import refs2.bib
 
@@ -2460,7 +4332,7 @@ institutions or journals. Publish already have a database of journals
 and institutions/departments, but when you add new, you also get
 a file ``venues.list`` (in the current working directory) which will be used
 for future imports in this directory. Make sure you store ``publish.pub``
-and ``venues.list`` along with your Doconce document files (e.g., add them to
+and ``venues.list`` along with your DocOnce document files (e.g., add them to
 your version control system).
 
 Requirements to input data
@@ -2474,6 +4346,8 @@ Requirements to input data
    demand.
 
 
+
+
 The utility ``doconce fix_bibtex4publish file.bib`` fixes several known
 issues with BibTeX files such that Publish has a better chance of
 accepting the entries. Run this utility first, then run Publish,
@@ -2483,7 +4357,6 @@ if it exists, and run the import statements again.
 Although references are visible as numbers only in the
 output, it is recommended to have apply a nice, consistent
 typesetting of your keys. It is suggested to use the following scheme::
-
 
         Langtangen_2003a          # single author
         Langtangen_Pedersen_2002  # two authors
@@ -2506,12 +4379,11 @@ Exporting the database
 Export of everything in the database to
 BibTeX is done by::
 
-
         publish export mybibtexfile.bib
 
 You can easily export subsets of the database, e.g., only papers associated
 with a particular author (the Publish manual has details on how this is
-done). Doconce will automatically export the database to BibTeX if
+done). DocOnce will automatically export the database to BibTeX if
 the output format is ``latex`` or ``pdflatex``.
 
 Referring to publications
@@ -2519,20 +4391,26 @@ Referring to publications
 
 We use the command::
 
-
         cite{key}
 
 to refer to a publication with bibliographic key ``key``.
-Here is an example: [Ref1]_ discussed propagation of
-large destructive water waves, [Ref2]_ gave
-an overview of numerical methods for solvin the Navier-Stokes equations,
+Here is an example: [Ref4]_ discussed propagation of
+large destructive water waves, [Ref5]_ gave
+an overview of numerical methods for solving the Navier-Stokes equations,
 while the use of Backward Kolmogorov equations for analyzing
-random vibrations was investigated in [Ref3]_.
-The book chapter [Ref4]_ contains information on
+random vibrations was investigated in [Ref6]_.
+The book chapter [Ref7]_ contains information on
 C++ software tools for programming multigrid methods. A real retro
-reference is [Ref5]_ about a big FORTRAN package.
+reference is [Ref8]_ about a big FORTRAN package.
 Multiple references are also possible, e.g., see
-[Ref1]_ [Ref4]_.
+[Ref4]_ [Ref7]_.
+
+A LaTeX-style cite command with additional detailed reference is also possible::
+
+        cite[details]{key}
+
+for example as in [Ref5]_ (Section 2)
+or [Ref5]_ (Equation (4.2)).
 
 In LaTeX, the ``cite`` command is directly translated to the
 corresponding LaTeX version of the command with a backslash; in reST
@@ -2546,14 +4424,13 @@ are cited.
 Specifying the Publish database
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The specification of the Publish database file in the Doconce document
+The specification of the Publish database file in the DocOnce document
 is done one a line containing ``BIBFILE: papers.pub`` (you may give
 the database file another name and store it in another directory).
 The references will be inserted at the place where this command appears.
 Before the command you will often want to have a headline with
 "References", "Bibliography", or similar.
 Here is an example::
-
 
         
         ======= References =======
@@ -2570,10 +4447,8 @@ LaTeX bibliography style
 The bibliography style is "plain" in LaTeX output. To change this, just
 edit the ``.p.tex`` file. For example::
 
-
         doconce format latex mydoc
         doconce replace 'bibliographystyle{plain}' 'bibliographystyle{abbrev}' mydoc.p.tex
-
 
 Tables
 ------
@@ -2590,7 +4465,6 @@ A table like
 
 is built up of pipe symbols and dashes::
 
-
           |--------------------------------|
           |time  | velocity | acceleration |
           |--------------------------------|
@@ -2600,7 +4474,7 @@ is built up of pipe symbols and dashes::
           |--------------------------------|
 
 The pipes and column values do not need to be aligned (but why write
-the Doconce source in an ugly way?). In the line below the heading,
+the DocOnce source in an ugly way?). In the line below the heading,
 one can insert the characters ``c``, ``r``, or ``l`` to specify the
 alignment of the columns (centered, right, or left, respectively).
 Similar character can be inserted in the line above the header to
@@ -2608,7 +4482,6 @@ algn the headings. Pipes ``|`` can also be inserted to indicate
 vertical rules in LaTeX tables (they are ignored for other formats).
 An example of centered headings (which is default anyway), first
 column left-adjusted and the others right-adjusted looks like::
-
 
           |--c--------c-----------c--------|
           |time  | velocity | acceleration |
@@ -2618,28 +4491,25 @@ column left-adjusted and the others right-adjusted looks like::
           | 4.0  | 1.1E+1   | 14.717624    |
           |--------------------------------|
 
-
 Note that not all formats offer alignment of heading or entries
 in tables (``rst`` and ``sphinx`` are examples). Also note that
-Doconce tables are very simple: neither entries nor
+DocOnce tables are very simple: neither entries nor
 headings can span several columns or rows. When that functionality
 is needed, one can make use of the preprocessor and if-tests on
 the format and insert format-specific code for tables.
 
 The command-line option ``--tables2csv`` (to ``doconce format``)
-makes Doconce dump each table to CSV format in a file ``table_X.csv``,
+makes DocOnce dump each table to CSV format in a file ``table_X.csv``,
 where ``X`` is the table number. This feature makes it easy to
 load tables into spreadsheet programs for further analysis.
 
-Data in CSV format can be transformed to Doconce table format
+Data in CSV format can be transformed to DocOnce table format
 by the ``doconce csv2table`` utility::
-
 
         Terminal> doconce csv2table somefile.csv > table.do.txt
 
 This is a quick way of writing tables. For example, we can
 write a text file ``tmp.csv`` with::
-
 
         time, velocity, acceleration
         0.0, 1.4186, -5.01
@@ -2647,7 +4517,6 @@ write a text file ``tmp.csv`` with::
         4.0, 1.1E+1, 14.717624
 
 Running ``doconce csv2table tmp.csv`` creates the table::
-
 
         |------c--------------c--------------c-------|
         | time         | velocity     | acceleration |
@@ -2657,22 +4526,20 @@ Running ``doconce csv2table tmp.csv`` creates the table::
         | 4.0          | 1.1E+1       | 14.717624    |
         |--------------------------------------------|
 
-
 Exercises, Problems, Projects, and Examples
 -------------------------------------------
 
-Doconce has special support for four types of "exercises", named
+DocOnce has special support for four types of "exercises", named
 *exercise*, *problem*, *project*, or *example*.
 These are all typeset as special kind of
-sections. Such sections start with a subsection
-headline, 5 ``=`` characters, and last up to the
+subsections. Such subsections start with a subsection
+headline surrounded 5 ``=`` characters, and last up to the
 next headline or the end of the file. The headline itself must
 consists of the word "Exercise", "Problem", "Project", or "Example", followed
 by a colon and a title of the exercise, problem, or project.
 The next line(s) may contain a label and specification of the
-name of result file (if the answer to the exercise is to be handed
-in) and a solution file. The Doconce code looks like this::
-
+name of the result file (if the answer to the exercise is to be handed
+in) and a solution file. The DocOnce code looks like this::
 
         ===== Project: Determine the Distance to the Moon =====
         label{proj:moondist}
@@ -2682,9 +4549,10 @@ in) and a solution file. The Doconce code looks like this::
         Here goes the running text of the project....
         
 
-Doconce will recognize the exercise, problem, project, or example *title*,
-the *label*, the *result file*, the *solution* (if any of
-these three entities is present), and the *running text*. In addition,
+DocOnce will recognize the exercise, problem, project, or example *title*,
+the optional *label*, the optional *name of the answer file* (``file=``), the
+optional name of the *solution* file (``solution=``),
+and the *running text*. In addition,
 one can add subexercise environments, starting with ``!bsubex`` and ending
 with ``!esubex``, on the beginning of separate lines.
 Within the main exercise or
@@ -2694,14 +4562,13 @@ directives ``!bans``, ``!eans``, ``!bsol``, ``!esol``, ``!bhint``, ``!ehint``, w
 all must appear on the beginning of a separate line (just as
 ``!bc`` and ``!ec``).
 
-The solution environment allows inline
-solution as an alternative to the ``solution=...`` directive mentioned above,
-which requires that the solution is in a separate file. Comment lines
-are inserted so that the beginning and end of answers and solutions can
-be identified and removed if desired.
+The solution environment with ``!bsol`` and ``!esol`` allows inline
+solution as an alternative to the ``solution=...`` directive mentioned
+above, which requires that the solution is in a separate file. Comment
+lines are inserted so that the beginning and end of answers and
+solutions can be identified and removed if desired.
 
 A full exercise set-up can be sketched as follows::
-
 
         ===== Exercise: Determine the Distance to the Moon =====
         label{exer:moondist}
@@ -2771,10 +4638,9 @@ A full exercise set-up can be sketched as follows::
 the keyword is marked for being left out of the heading, resulting in
 the heading "Find a solution to a problem".
 
-
 The various elements of exercises are collected in a special data
 structure (list of dictionaries) stored in a file ``.mydoc.exerinfo``,
-if ``mydoc.do.txt`` is the name of the Doconce file.  The file contains
+if ``mydoc.do.txt`` is the name of the DocOnce file.  The file contains
 a list of dictionaries, where keys in the dictionary corresponds to
 elements in the exercise: filename, solution file, answer, label, list
 of hints, list of subexercises, closing remarks, and the main body of
@@ -2787,26 +4653,26 @@ use of the elements in an exercise.  For example, one can image web
 formats where the hints are displayed one by one when needed and where
 the result file can be uploaded. One can also think of mechanisms for
 downloading the solution file if the result file meets certain
-criteria.  Doconce does not yet generate such functionality in any
+criteria.  DocOnce does not yet generate such functionality in any
 output format, but this is an intended future feature to be
 impelemented.
 
 For now, exercises, problems, projects, examples are typeset as ordinary
-Doconce sections (this is the most general approach that will work for many
+DocOnce sections (this is the most general approach that will work for many
 formats). One must therefore refer to an exercise, problem, project, or
 example by its label, which normally will translate to the section number
 (in LaTeX, for instance) or a link to the title of the section.
 The *title* is typeset without any leading "Exercise:", "Problem:",
 or "Project:" word, so that references like::
 
-
         see Problem ref{...}
 
 works well in all formats (i.e., no double "Problem Problem" appears).
 
-*Remark.* Examples are *not* typeset similarly to exercises unless one adds
+**Remark.**
+Examples are *not* typeset similarly to exercises unless one adds
 the command-line option ``--examples_as_exercises``. That is, without
-this option, any heading and starting with ``Example:`` makes Doconce
+this option, any heading and starting with ``Example:`` makes DocOnce
 treat the forthcoming text as ordinary text without any interpretation
 of exercise-style instructions.
 With the command-line option ``--examples_as_exercises``,
@@ -2814,7 +4680,26 @@ one can use the ``!bsubex`` and ``!bsol``
 commands to indicate a subproblem and a solution. In this way, the
 typesetting of the example looks like an exercise equipped with a solution.
 
+List of Exercises, Problems, and Projects
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+DocOnce also supports listing all exercises, problems, and projects
+with corresponding page numbers.
+By default, no such listing is enabled. When running
+``doconce format pdflatex`` (or ``latex``)
+there is a command-line option ``--list_of_exercises``
+that can be set to
+
+ * ``toc``: include exercises, problems, and projects as part of
+   the table of contents
+
+ * ``loe``: make a separate list of exercises, problems, and projects,
+   which appears after the table of contents
+
+There is a special LaTeX environment for the exercises that one can
+use to further tailor the appearance of exercises (given that one
+edits the ``.tex`` file, preferably by a script after each ``doconce format``
+command).
 
 .. _sec:verbatim:blocks:
 
@@ -2831,7 +4716,6 @@ directly after a section/paragraph heading or a table.
 
 Here is a plain code block::
 
-
         !bc
         % Could be a comment line in some file
         % And some data
@@ -2842,14 +4726,11 @@ Here is a plain code block::
 
 which gets rendered as::
 
-
         % Could be a comment line in some file
         % And some data
         1.003 1.025
         2.204 1.730
         3.001 1.198
-
-
 
 There may be an argument after the ``!bc`` tag to specify a certain
 environment (for ``ptex2tex``, ``doconce ptex2tex``, or Sphinx) for
@@ -2861,38 +4742,42 @@ plain verbatim typesetting (for ``ptex2tex`` this means the ``ccq``
 environment, which is defined in the config file ``.ptex2tex.cfg``,
 while for Sphinx it defaults to the ``python`` environment).
 
+By default, ``pro`` is used for complete programs in Python, ``cod`` is
+for a code snippet in Python, while ``xcod`` and ``xpro`` implies computer
+language specific typesetting where ``x`` can be ``f`` for Fortran, ``c``
+for C, ``cpp`` for C++, ``sh`` for Unix shells, ``pl`` for Perl, ``m`` for
+Matlab, ``cy`` for Cython, ``r`` for Ruby, and ``py`` for Python.  The
+argument ``sys`` means by default ``console`` for Sphinx and
+``CodeTerminal`` (ptex2tex environent) for LaTeX. Other specifications
+are ``dat`` for a data file or print out, ``latex`` for LaTeX`, ``js`` for
+JavaScript, ``html`` for HTML, ``pyshell`` for plain interactive Python
+shell sessions, and ``ipy`` for interactive IPython sessions (the latter
+does not introduce any environment in ``sphinx`` output, as interactive
+sessions are automatically recognized and handled in that format).
+(All these definitions of the arguments after ``!bc`` can be redefined
+in the ``.ptex2tex.cfg`` configuration file for ptex2tex/LaTeX and in
+the ``sphinx code-blocks`` comments for Sphinx, see below.)
+
 Since the config file for ``ptex2tex`` and command-line arguments for
 the alternative ``doconce ptex2tex`` program can define what some environments
 map onto with respect to typesetting, a similar possibility is
 supported for Sphinx as well.  The argument after ``!bc`` is in case of
 Sphinx output mapped onto a valid Pygments language for typesetting of
 the verbatim block by Pygments. This mapping takes place in an
-optional comment to be inserted in the Doconce source file, e.g.::
-
+optional comment to be inserted in the DocOnce source file, e.g.::
 
         # sphinx code-blocks: pycod=python cod=fortran cppcod=c++ sys=console
 
-Here, three arguments are defined: ``pycod`` for Python code,
-``cod`` also for Python code, ``cppcod`` for C++ code, and ``sys``
-for terminal sessions. The same arguments would be defined
-in ``.ptex2tex.cfg`` for how to typeset the blocks in LaTeX using
+Here, three arguments are defined: ``!bc pycod`` maps on to the
+Pygments style ``python`` for Python code,
+``!bc cod`` maps on to the Pygments style ``fortran`` for Fortran
+code, ``!bc cppcod``  maps on to the Pygments style ``c++`` for C++ code,
+and ``!bc sys`` maps on to the Pygments ``console`` style for
+terminal sessions. The same arguments would be defined
+in ``.ptex2tex.cfg`` or on the command line for ``doconce ptex2tex``
+for how to typeset the blocks in LaTeX using
 various verbatim styles (Pygments can also be used in a LaTeX
 context).
-
-By default, ``pro`` is used for complete programs in Python, ``cod`` is
-for a code snippet in Python, while ``xcod`` and ``xpro`` implies computer
-language specific typesetting where ``x`` can be ``f`` for Fortran, ``c``
-for C, ``cpp`` for C++, ``sh`` for Unix shells, ``pl`` for Perl, ``m`` for
-Matlab, ``cy`` for Cython, and ``py`` for Python.  The argument ``sys``
-means by default ``console`` for Sphinx and ``CodeTerminal`` (ptex2tex
-environent) for LaTeX. Other specifications are ``dat`` for a data file
-or print out, and ``ipy`` for interactive Python sessions (the latter
-does not introduce any environment  in ``sphinx`` output, as interactive
-sessions are automatically recognized and handled).  All these
-definitions of the arguments after ``!bc`` can be redefined in the
-``.ptex2tex.cfg`` configuration file for ptex2tex/LaTeX and in the
-``sphinx code-blocks`` comments for Sphinx. Support for other languages
-is easily added.
 
 .. (Any sphinx code-block comment, whether inside verbatim code
 
@@ -2903,60 +4788,55 @@ is easily added.
 .. first one is used.)
 
 
-The enclosing ``!ec`` tag of verbatim computer code blocks must
-be followed by a newline.  A common error in list environments is to
-forget to indent the plain text surrounding the code blocks. In
-general, we recommend to use paragraph headings instead of list items
-in combination with code blocks (it usually looks better, and some
-common errors are naturally avoided).
+.. admonition:: Tip
+
+   The enclosing ``!ec`` tag of verbatim computer code blocks must
+   be followed by a newline.  A common error in list environments is to
+   forget to indent the plain text surrounding the code blocks. In
+   general, we recommend to use paragraph headings instead of list items
+   in combination with code blocks (it usually looks better, and some
+   common errors are naturally avoided).
+
+
+
 
 Here is a verbatim code block with Python code (``pycod`` style)::
 
-
         !bc pycod
-        # regular expressions for inline tags:
-        inline_tag_begin = r'(?P<begin>(^|\s+))'
-        inline_tag_end = r'(?P<end>[.,?!;:)\s])'
-        INLINE_TAGS = {
-            'emphasize':
-            r'%s\*(?P<subst>[^ `][^*`]*)\*%s' % \
-            (inline_tag_begin, inline_tag_end),
-            'verbatim':
-            r'%s`(?P<subst>[^ ][^`]*)`%s' % \
-            (inline_tag_begin, inline_tag_end),
-            'bold':
-            r'%s_(?P<subst>[^ `][^_`]*)_%s' % \
-            (inline_tag_begin, inline_tag_end),
-        }
+        def f(x, y):
+            return x + y
+        
+        # Main program
+        from math import pi
+        print 'Testing f:', f(pi, 0)
         !ec
 
 The typeset result of this block becomes::
 
-
-        # regular expressions for inline tags:
-        inline_tag_begin = r'(?P<begin>(^|\s+))'
-        inline_tag_end = r'(?P<end>[.,?!;:)\s])'
-        INLINE_TAGS = {
-            'emphasize':
-            r'%s\*(?P<subst>[^ `][^*`]*)\*%s' % \
-            (inline_tag_begin, inline_tag_end),
-            'verbatim':
-            r'%s`(?P<subst>[^ ][^`]*)`%s' % \
-            (inline_tag_begin, inline_tag_end),
-            'bold':
-            r'%s_(?P<subst>[^ `][^_`]*)_%s' % \
-            (inline_tag_begin, inline_tag_end),
-        }
+        def f(x, y):
+            return x + y
+        
+        # Main program
+        from math import pi
+        print 'Testing f:', f(pi, 0)
 
 And here is a C++ code snippet (``cppcod`` style)::
 
+        !bc cppcod
+        void myfunc(double* x, const double& myarr) {
+            for (int i = 1; i < myarr.size(); i++) {
+                myarr[i] = myarr[i] - x[i]*myarr[i-1]
+            }
+        }
+        !ec
+
+with the rendered result::
 
         void myfunc(double* x, const double& myarr) {
             for (int i = 1; i < myarr.size(); i++) {
                 myarr[i] = myarr[i] - x[i]*myarr[i-1]
             }
         }
-
 
 .. When showing copy from file in !bc envir, intent a character - otherwise
 
@@ -2967,7 +4847,6 @@ And here is a C++ code snippet (``cppcod`` style)::
 Computer code can be copied directly from a file, if desired. The syntax
 is then::
 
-
         @@@CODE myfile.f
         @@@CODE myfile.f fromto: subroutine\s+test@^C\s{5}END1
 
@@ -2975,7 +4854,7 @@ The first line implies that all lines in the file ``myfile.f`` are
 copied into a verbatim block, typset in a ``!bc Xpro`` environment, where
 ``X`` is the extension of the filename, here ``f`` (i.e., the environment
 becomes ``!bc fpro`` and will typically lead to some Fortran-style
-formatting in Linux and Sphinx).  The
+formatting).  The
 second line has a ``fromto:`` directive, which implies copying code
 between two lines in the code, typset within a !`bc Xcod`
 environment (again, ``X`` is the filename extension, implying the
@@ -2989,8 +4868,12 @@ example above, we copy code from the line matching ``subroutine test``
 matching ``C END1`` (C followed by 5 blanks and then the text END1). The
 final line with the "to" text is not included in the verbatim block.
 
-Let us copy a whole file (the first line above)::
+One can also specify the code environment explictly rather than relying
+on the file extension::
 
+        @@@CODE somefile.py envir=X fromto: def myfunc@def yourfunc
+
+Let us copy a whole file (the first line above)::
 
         C     a comment
         
@@ -3008,10 +4891,8 @@ Let us copy a whole file (the first line above)::
               call test()
               return
 
-
 Let us then copy just a piece in the middle as indicated by the ``fromto:``
 directive above::
-
 
               subroutine test()
               integer i
@@ -3022,14 +4903,12 @@ directive above::
               end do
               return
 
-
-Note that the "to" line is not copied into the Doconce file, but the
+Note that the "to" line is not copied into the DocOnce file, but the
 "from" line is. Sometimes it is convenient to also neglect the
 "from" line, a feature that is allowed by replacing ``fromto:`` by
 ``from-to`` ("from with minus"). This allows for copying very similar
 code segments throughout a file, while still distinguishing between them.
 Copying the second set of parameters from the text::
-
 
         # --- Start Example 1 ---
         c = -1
@@ -3047,19 +4926,25 @@ Copying the second set of parameters from the text::
 
 is easy with::
 
-
         from-to: Start Example 2@End Example 2
 
 With only ``fromto:`` this would be impossible.
 
-(Remark for those familiar with ``ptex2tex``: The from-to
+Remark for those familiar with ``ptex2tex``: The from-to
 syntax is slightly different from that used in ``ptex2tex``. When
-transforming Doconce to LaTeX, one first transforms the document to a
+transforming DocOnce to LaTeX, one first transforms the document to a
 ``.p.tex`` file to be treated by ``ptex2tex``. However, the ``@@@CODE`` line
-is interpreted by Doconce and replaced by the mentioned
+is interpreted by DocOnce and replaced by the mentioned
 pro or cod environment which are defined in the ``ptex2tex`` configuration
-file.)
+file.
 
+Remark for those familiar with the ``listings`` package in LaTeX: the
+``listing`` package can copy code from files, but snippets must be
+specified through exact line numbers. The ``@@@CODE`` directive
+above works with regular expressions which are much less sensitive
+to edits of the source code file than the line numbers.
+Moreover, copy of code from file works in Dococe across formats
+(HTML, Sphinx, Markdown, etc.).
 
 .. _mathtext:
 
@@ -3071,14 +4956,12 @@ the opening tag is ``!bt`` (begin TeX) and the closing tag is
 ``!et``. It is important that ``!bt`` and ``!et`` appear on the beginning of the
 line and followed by a newline::
 
-
         !bt
         \begin{align}
         {\partial u\over\partial t} &= \nabla^2 u + f, label{myeq1}\\
         {\partial v\over\partial t} &= \nabla\cdot(q(u)\nabla v) + g. label{myeq2}
         \end{align}
         !et
-
 
 The support of LaTeX mathematics varies among the formats:
 
@@ -3098,7 +4981,7 @@ output beyond LaTeX (``latex`` and ``pdflatex`` formats), stick to
 simple ``\[`` and ``\]`` or ``equation`` and ``align`` or ``align*`` environments,
 and avoid referring to equations in MediaWikis.
 
-Going from Doconce to MS Word is most easily done by outputting in
+Going from DocOnce to MS Word is most easily done by outputting in
 the ``latex`` format and then using the Pandoc program to translate
 from LaTeX to MS Word (note that only a subset of LaTeX will be
 translated correctly).
@@ -3112,7 +4995,6 @@ plain text and wiki formats without support for mathematical
 typesetting. Such branching can be used with mako if-else statements
 alternatively::
 
-
         % if FORMAT in ("latex", "pdflatex", "html", "sphinx", "mwiki", "pandoc"):
         !bt
         \[ \sin^2x + \cos^2x = 1,\]
@@ -3123,16 +5005,14 @@ alternatively::
         !ec
         % endif
 
-
-
 Mathematics for PowerPoint/OpenOffice
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-If you have LaTeX mathematics written in Doconce, it is fairly easy
+If you have LaTeX mathematics written in DocOnce, it is fairly easy
 to generate PNG images of all mathematical formulas and equations for
 use with PowerPoint or OpenOffice presentations.
 
- 1. Make a Sphinx version of the Doconce file.
+ 1. Make a Sphinx version of the DocOnce file.
 
  2. Go to the Sphinx directory and load the ``conf.py`` file into
     a browser.
@@ -3162,12 +5042,12 @@ use with PowerPoint or OpenOffice presentations.
 Macros (Newcommands)
 --------------------
 
-Doconce supports a type of macros via a LaTeX-style *newcommand*
+DocOnce supports a type of macros via a LaTeX-style *newcommand*
 construction.  The newcommands defined in a file with name
-``newcommand_replace.tex`` are expanded when Doconce is filtered to
+``newcommand_replace.tex`` are expanded when DocOnce is filtered to
 other formats, except for LaTeX (since LaTeX performs the expansion
 itself).  Newcommands in files with names ``newcommands.tex`` and
-``newcommands_keep.tex`` are kept unaltered when Doconce text is
+``newcommands_keep.tex`` are kept unaltered when DocOnce text is
 filtered to other formats, except for the Sphinx format. Since Sphinx
 understands LaTeX math, but not newcommands if the Sphinx output is
 HTML, it makes most sense to expand all newcommands.  Normally, a user
@@ -3176,16 +5056,15 @@ will put all newcommands that appear in math blocks surrounded by
 least if they contribute to make the raw LaTeX math text easier to
 read in the formats that cannot render LaTeX.  Newcommands used
 elsewhere throughout the text will usually be placed in
-``newcommands_replace.tex`` and expanded by Doconce.  The definitions of
+``newcommands_replace.tex`` and expanded by DocOnce.  The definitions of
 newcommands in the ``newcommands*.tex`` files *must* appear on a single
 line (multi-line newcommands are too hard to parse with regular
 expressions).
 
-
 Admonitions
 -----------
 
-Doconce offers strong support for admonition environments, such
+DocOnce offers strong support for admonition environments, such
 as warning boxes, notification boxes, question boxes,
 and summary boxes. The boxes normally have an icon, a heading,
 and may also have a background color. A special box, the block,
@@ -3199,7 +5078,6 @@ The title of the box is fully customizable.
 
 Here are a few examples::
 
-
         !bwarning
         Here is a warning!
         !ewarning
@@ -3209,7 +5087,8 @@ Here are a few examples::
         !enotice
         
         !bblock This is a block.
-        A block has never any icon.
+        A block has never any icon. It is mostly used in slides
+        and gives the text block effect in LaTeX beamer.
         !eblock
         
         !bnotice Going deeper
@@ -3224,11 +5103,14 @@ Here are a few examples::
         marking different parts of the text
         !esummary
 
-The above Doconce code is in the present format rendered as
+The above DocOnce code is in the present format rendered as
 
 
 .. warning::
     Here is a warning!
+
+
+
 
 
 .. admonition:: Hint
@@ -3237,15 +5119,22 @@ The above Doconce code is in the present format rendered as
 
 
 
+
+
 .. admonition:: This is a block
 
    A block has never any icon.
+
+
+
 
 
 .. admonition:: Going deeper
 
    This is text meant to provide more details. The box has the
    layout of the notice box, but a custom title, here "Going deeper".
+
+
 
 
 Finally some summary:
@@ -3257,18 +5146,35 @@ Finally some summary:
    marking different parts of the text
 
 
+
+
 The layout of admonitions depend on the format.
 In ``rst`` and ``sphinx`` one applies the native admonitions, but
 in ``sphinx`` the ``automake_sphinx.py`` script manipulates the HTML
 file to set a gray background for all admonitions.
 In ``html`` one has a command-line argument ``--html_admon`` that
-can be set to different styles: ``--html_admon=white`` for
-white background and small icons, ``--html_admon=gray`` for
-larger icons with gray background and small font, ``--html_admon=yellow``
-and ``--html_admon=apricot``
-works as the ``gray`` style, but the color is different.
-With ``--html_admon=colors`` one gets quite bright colors
-as backgrounds for the different admonitions.
+can be set to different styles:
+
+ * ``--html_admon=gray`` for
+   icons with gray background and small font,
+
+ * ``--html_admon=yellow``
+   and ``--html_admon=apricot`` are similar,
+   but the icons and colors are different,
+
+ * ``--html_admon=colors`` has quite bright colors
+   as backgrounds for the different admonitions,
+
+ * ``--html_admon=lyx``
+   gives a white background and small icons,
+
+ * ``--html_admon=paragraph`` results in a simple paragraph with the
+   admon title as heading.
+
+The options ``--html_admon_bg_color=...`` and ``--html_admon_bd_color=...``
+can be used to override the default background and boundary frame colors
+of the admon styles (respectively). These options have only effect
+for the ``apricot``, ``yellow``, and ``gray`` styles.
 
 Some recommended combinations for admonitions in HTML are
 
@@ -3290,8 +5196,8 @@ icon (defined in ``vagrant.css``), while the others are yellow (defined
 in ``twitter_bootstrap.css``). The ``--html_admon`` color has no effect
 for the ``vagrant`` style.
 
-In ``latex`` and ``pdflatex``, the type of admonition is configured in the
-``.p.tex`` file through the ``ADMON`` preprocessor variable.
+In ``latex`` and ``pdflatex``, the type of admonition style is set by
+the command-line option ``--latex_admon=``.
 Several values are available:
 
  * ``paragraph`` is the simplest type of admonition and typeset
@@ -3302,11 +5208,11 @@ Several values are available:
 
  * ``colors2`` is like ``colors1`` but the text is wrapped around the icon.
 
- * ``graybox1`` is the default and gives rounded gray boxes with a potential
-   title and no icon.
+ * ``mdfbox`` is the default and gives rounded (gray) boxes with a potential
+   title and no icon (using the very flexible ``mdframed`` packaged in LaTeX)
 
  * ``graybox2`` has square corners, gray background, and is narrower
-   than ``graybox1``. One special feature of ``graybox2`` is the summary
+   than ``mdfbox``. One special feature of ``graybox2`` is the summary
    admon, which has a different look with horizontal rules only,
    and for A4 format, the summary box is half of the text width and
    wrapped with running text around (if it does not contain verbatim text,
@@ -3314,14 +5220,81 @@ Several values are available:
    summary box is effective in proposals to disperse small paragraphs
    of key points around.
 
- * ``graybox3`` has icons and a light gray background.
+ * ``grayicon`` has icons and a light gray background.
 
- * ``yellowbox`` has icons and a light yellow background.
+ * ``yellowicon`` has icons and a light yellow background.
+
+There is also an option ``--latex_admon_color=...`` that can be used
+to override the default color. Values are either saturated colors
+like ``gray!10`` or an RGB tuple ``0.95,0.91,0.97``. The chosen color
+replaces all default colors for all admon styles except ``paragraph``.
+For example, an oval white box is produced by ``--latex_admon=mdfbox``
+and ``--latex_admon_color=white``.
+
+The Box Environment
+~~~~~~~~~~~~~~~~~~~
+
+A plain box without any title or colored background,
+just a rectangular frame, is also
+available. The syntax goes like::
+
+        !bbox
+        !bt
+        \[ \nabla\cdot\bm{u} = 0  \quad\hbox{(mass balance)}\]
+        !et
+        !ebox
+
+resulting in
+
+
+.. The below box could be typeset as .. admonition: Attention
+   but we have decided not to do so (the box formatting is just ignored)
+
+
+        \[ \nabla\cdot\bm{u} = 0\quad\hbox{(mass balance)}\]
+
+
+Admonitions are usually used to typeset something that should be distinct
+from the running text: a warning, a remark, a notification, a question,
+a summary, while a box is often used to highlight a key finding
+in the running text: an equation, a hypothesis, a theorem, a
+rule, or a conclusion.
+
+Typesetting of Algorithms
+-------------------------
+
+DocOnce has no support for typesetting of algorithms, while LaTeX
+has quite sophisticated support. LaTeX writes need some strategy with
+dealing with algorithms in DocOnce: they should be sophisticated
+when the output is in LaTeX and they should be readable when the
+output is in other formats that have no native support for
+algorithms.
+
+The simplest solution is to use the preprocessor (Preprocess or Mako)
+to allow different solutions for different formats.
+There are basically three typesetting styles available: LaTeX
+algorithm environments, pseudo code in a verbatim block, and
+a nested list. A preprocessor variable, say ``ALG`` can be used
+to select the typesetting. With Mako we can write::
+
+        % if ALG == 'latex':
+        # Write native LaTeX code for the algorithm
+        % elif ALG == 'code':
+        # Write pseudo code in (e.g.) a python-like style
+        !bc pycode
+        if feature in element:
+        ...
+        !ec
+        % elif ALG == 'list':
+        # Use lists to express the algorithm
+          o if this element has the feature:
+            * ...
+        % endif
 
 Preprocessing Steps
 -------------------
 
-Doconce allows preprocessor commands for, e.g., including files,
+DocOnce allows preprocessor commands for, e.g., including files,
 leaving out text, or inserting special text depending on the format.
 Two preprocessors are supported: preprocess
 (`<http://code.google.com/p/preprocess>`_) and mako
@@ -3330,20 +5303,19 @@ statements much like the well-known preprocessor in C and C++ (but it
 does not allow sophisticated macro substitutions). The latter
 preprocessor is a very powerful template system.  With Mako you can
 automatically generate various type of text and steer the generation
-through Python code embedded in the Doconce document. An arbitrary set
+through Python code embedded in the DocOnce document. An arbitrary set
 of ``name=value`` command-line arguments (at the end of the command line)
 automatically define Mako variables that are substituted in the document.
 
-Doconce will detect if preprocess or Mako commands are used and run
-the relevant preprocessor prior to translating the Doconce source to a
+DocOnce will detect if preprocess or Mako commands are used and run
+the relevant preprocessor prior to translating the DocOnce source to a
 specific format.
 
 The preprocess and mako programs always have the variable ``FORMAT``
-defined as the desired output format of Doconce (``html``, ``latex``,
+defined as the desired output format of DocOnce (``html``, ``latex``,
 ``plain``, ``rst``, ``sphinx``, ``epydoc``, ``st``).  It is then easy to test on
 the value of ``FORMAT`` and take different actions for different
 formats. Below is an example::
-
 
         
         First some math:
@@ -3377,7 +5349,6 @@ formats. Below is an example::
         # #endif
         $x+y$ is 8.
 
-
 A variable ``DEVICE`` is also defined. It equals ``screen`` by default,
 but the command-line argument ``--device=paper`` can set ``DEVICE`` to
 ``paper`` (or another value). Testing on ``DEVICE`` inside the document
@@ -3385,36 +5356,33 @@ makes it possible to test if the output is on paper media, a sreen,
 or a particular device.
 
 Other user-defined variables for the preprocessor can be set at
-the command line as explained in the section `From Doconce to Other Formats`_.
+the command line as explained in the section `From DocOnce to Other Formats`_.
 
 More advanced use of mako can include Python code that may automate
 the writing of parts of the document.
 
-
-
 Splitting Documents into Smaller Pieces
 ---------------------------------------
 
-Long documents are conveniently split into smaller Doconce files.
+Long documents are conveniently split into smaller DocOnce files.
 However, there must be a master document including all the pieces,
 otherwise references to sections and the index will not work properly.
 The master document is preferably a file just containing a set of
 preprocessor include statements of the form ``#include "file.do.txt"``.
-The preprocessor will put together all the pieces so that Doconce
+The preprocessor will put together all the pieces so that DocOnce
 sees a long file with the complete text.
 
-
 For web documents it is often desired to split long pages into shorter
-ones. This is done by the Doconce command ``!split`` placed at the
+ones. This is done by the DocOnce command ``!split`` placed at the
 beginning of a line. The ``!split`` commands works with output in
 ``html``, ``rst``, ``sphinx``, ``latex``, and ``pdflatex``. The ``!split`` command
 are normally placed before section headings. It is very actively used
-when writing slides with Doconce. The ``doconce format`` command does not
+when writing slides with DocOnce. The ``doconce format`` command does not
 recognize ``!split`` instructions: one needs to run ``doconce split_*``
 as a postprocess, where the ``*`` means ``html``, ``rst``, or ``beamer``.
 
-*HTML.* Splitting an HTML document is done by::
-
+**HTML.**
+Splitting an HTML document is done by::
 
         Terminal> doconce format html mydoc
         Terminal> doconce split_html mydoc
@@ -3423,8 +5391,8 @@ The ``mydoc.html`` document created by the first command is replaced
 by a new HTML file, representing the first part of the document,
 after the second command. The various files that constitute the
 parts of the document are listed after the ``split_html`` command.
-The files have names ``mydoc.html``, ``._part0000_mydoc.html`` (equal to
-``mydoc.html``), ``._part0001_mydoc.html``, ``._part0002_mydoc.html``, and so
+The files have names ``mydoc.html``, ``._mydoc000.html`` (equal to
+``mydoc.html``), ``._mydoc001.html``, ``._mydoc002.html``, and so
 on. Recall that all the parts are needed if the HTML document is to be moved
 to another location (you can always check ``.mydoc_html_file_collection``
 for a list of all the files that are needed to display this HTML
@@ -3438,29 +5406,25 @@ equation numbering, which means that the standard LaTeX conventions
 are followed, while in the splitted document only the subset of
 equations with labels are given numbers.
 
-The HTML documents have very simple navigation buttons for the previous
-and next document. These are not customizable directly, but one can easily
-look up the HTML code and use ``doconce replace`` to edit the links to
-the images used for navigation. Some more colorful images arise from::
+The HTML documents have by default very simple navigation buttons for
+the previous and next document. These buttons are customizable::
 
+        Terminal> doconce split_html mydoc.html --nav_buttons=X
 
-        Terminal> doconce replace 'prev1.png' 'Knob_Left.png' \
-                  mydoc.html ._part*_mydoc.html
-        Terminal> doconce replace 'next1.png' 'Knob_Forward.png' \
-                  mydoc.html ._part*_mydoc.html
+where ``X`` can be ``text`` (pure text "Previous" and "Next", no
+buttons), ``gray1``, ``gray2``, ``bigblue``, ``blue``, or ``green`` as
+shown here, respectively (from left to right):
 
-This works because the ``Knob*.png`` images live in the same place in the
-Doconce repository as ``prev1.png`` and ``next1.png``. Other images can be
-used by replacing the whole URL.
+.. figure:: fig/nav_buttons.png
+   :width: 300
 
-With an HTML template one can have much more sophisticated navigation
-between parts. One example is the template
-in ``bundled/html_styles/style_vagrant/template_vagrant.html`` in the Doconce
-source.
+However, if ``--html_theme=`` is set to ``vagrant`` or any theme starting
+with ``bootstrap`` or ``bootswatch``, the navigation buttons are ignored,
+and Bootstrap-style buttons are used.
 
-*reStructuredText and Sphinx.* Here is a typical split of a large Sphinx document ``mydoc.rst``
+**reStructuredText and Sphinx.**
+Here is a typical split of a large Sphinx document ``mydoc.rst``
 into smaller pieces::
-
 
         Terminal> doconce sphinx_dir author="Some Author" \
                   title="Short title" theme=fenics dirname=mydir mydoc
@@ -3471,50 +5435,45 @@ into smaller pieces::
 The ``doconce format sphinx mydoc`` command is needed to produce ``mydoc.rst``,
 which is the starting point for the ``doconce split_rst`` command.
 The various files that constitute the complete Sphinx document are
-``mydoc.rst``, ``._part0000_mydoc.rst``, ``._part0001_mydoc.rst``, ``._part0002_mydoc.rst``,
+``mydoc.rst``, ``._mydoc000.rst``, ``._mydoc001.rst``, ``._mydoc002.rst``,
 and so on. The ``automake_sphinx.py`` script ensures that the Sphinx document
 is compiled correctly. If all links to local files are in a ``_static``
 directory, the whole Sphinx document exists in a complete version
 in the compiled directory (usually ``sphinx-rootdir/_build/html``) and
 can easily be moved around.
 
-
-LaTeX Beamer slides generated from Doconce source also apply ``!split`` to
+LaTeX Beamer slides generated from DocOnce source also apply ``!split`` to
 indicate the start of individual slides. However, the split is
 performed by the ``doconce slides_beamer`` command and does not result
 in individual files like ``split_rst`` and ``split_html`` do.
 
-
 Missing Features
 ----------------
 
-Doconce does not aim to support sophisticated typesetting, simply because
+DocOnce does not aim to support sophisticated typesetting, simply because
 sophisticated typesetting usually depend quite strongly on the particular
 output format chosen. When a particular feature needed is not supported
-by Doconce, it is recommended to hardcode that feature for a particular
+by DocOnce, it is recommended to hardcode that feature for a particular
 format and use the if-else construction of the preprocessor. For example,
 if a sophisticated table is desired in LaTeX output, do something like::
-
 
         
         # #if FORMAT in ("latex", "pdflatex")
         # insert native LaTeX code for fancy table
         # #else
-        # insert a Doconce-formatted "inline" table
+        # insert a DocOnce-formatted "inline" table
         # #endif
 
-
 Similarly, if certain adjustments are needed, like
-pagebreaks in LaTeX, hardcode that in the Doconce format (and recall
+pagebreaks in LaTeX, hardcode that in the DocOnce format (and recall
 that this is really LaTeX dependent - pagebreaks are not
 relevant HTML formats).
 
-Instead of inserting special code in the Doconce document, one can
-alternatively script editing of the output from Doconce. That is,
+Instead of inserting special code in the DocOnce document, one can
+alternatively script editing of the output from DocOnce. That is,
 we develop a Python or Bash script that runs the translation of
-a Doconce document to a ready docoment in another format. Inside this
-script, we may edit and fine-tune the output from Doconce.
-
+a DocOnce document to a ready docoment in another format. Inside this
+script, we may edit and fine-tune the output from DocOnce.
 
 Header and Footer
 -----------------
@@ -3522,70 +5481,66 @@ Header and Footer
 Some formats use a header and footer in the document. LaTeX and
 HTML are two examples of such formats. When the document is to be
 included in another document (which is often the case with
-Doconce-based documents), the header and footer are not wanted, while
+DocOnce-based documents), the header and footer are not wanted, while
 these are needed (at least in a LaTeX context) if the document is
 stand-alone. We have introduced the convention that if ``TITLE:``
 is found at the beginning of the line (i.e., the document
 has a title), the header and footer are included, otherwise not.
 
-
 .. _emacs:doconce:
 
-Emacs Doconce Formatter
+Emacs DocOnce Formatter
 -----------------------
 
+The file `.doconce-mode.el <https://github.com/hplgit/doconce/blob/master/misc/.doconce-mode.el>`_ in the DocOnce source distribution
+gives a "DocOnce Editing Mode" in Emacs.
 
-The file `.doconce-mode.el <https://github.com/hplgit/doconce/blob/master/misc/.doconce-mode.el>`_ in the Doconce source distribution
-gives a "Doconce Editing Mode" in Emacs.
-
-Here is how to get the Doconce Editing Mode in Emacs: Download `.doconce-mode.el <https://raw.github.com/hplgit/doconce/master/misc/.doconce-mode.el>`_ and save it in your home directory, then add these lines to ``~/.emacs``::
-
+Here is how to get the DocOnce Editing Mode in Emacs: Download `.doconce-mode.el <https://raw.github.com/hplgit/doconce/master/misc/.doconce-mode.el>`_ and save it in your home directory, then add these lines to ``~/.emacs``::
 
         (load-file "~/.doconce-mode.el")
 
 Emacs will now recognize files with extension ``.do.txt`` and enter
-the Doconce Editing Mode.
+the DocOnce Editing Mode.
 
-The major advantage with the Doconce Editing Mode in Emacs is that
+The major advantage with the DocOnce Editing Mode in Emacs is that
 many keyboard shortcuts are defined:
 
-==================================  ==================================  
-            Emacs key                             Action                
-==================================  ==================================  
-Ctrl+c f                            figure                              
-Ctrl+c v                            movie/video                         
-Ctrl+c h1                           heading level 1 (section/h1)        
-Ctrl+c h2                           heading level 2 (subsection/h2)     
-Ctrl+c h3                           heading level 2 (subsection/h3)     
-Ctrl+c hp                           heading for paragraph               
-Ctrl+c me                           math environment: !bt equation !et  
-Ctrl+c ma                           math environment: !bt align !et     
-Ctrl+c ce                           code environment: !bc !ec           
-Ctrl+c cf                           code from file: @@@CODE             
-Ctrl+c table2                       table with 2 columns                
-Ctrl+c table3                       table with 3 columns                
-Ctrl+c table4                       table with 4 columns                
-Ctrl+c exer                         exercise outline                    
-Ctrl+c slide                        slide outline                       
-Ctrl+c help                         print this table                    
-==================================  ==================================  
+==========================================  ==========================================  
+                Emacs key                                     Action                    
+==========================================  ==========================================  
+Ctrl+c f                                    figure                                      
+Ctrl+c v                                    movie/video                                 
+Ctrl+c h1                                   heading level 1 (section/h1)                
+Ctrl+c h2                                   heading level 2 (subsection/h2)             
+Ctrl+c h3                                   heading level 2 (subsection/h3)             
+Ctrl+c hp                                   heading for paragraph                       
+Ctrl+c me                                   math environment: ``!bt`` equation ``!et``  
+Ctrl+c ma                                   math environment: ``!bt`` align ``!et``     
+Ctrl+c ce                                   code environment: ``!bc`` code ``!ec``      
+Ctrl+c cf                                   code from file: ``@@@CODE``                 
+Ctrl+c table2                               table with 2 columns                        
+Ctrl+c table3                               table with 3 columns                        
+Ctrl+c table4                               table with 4 columns                        
+Ctrl+c exer                                 exercise outline                            
+Ctrl+c slide                                slide outline                               
+Ctrl+c help                                 print this table                            
+==========================================  ==========================================  
 
 Typing ``Ctrl+c help`` prints the above table in Emacs. Try out
 the different shortcuts and see how handy they are in learning
-Doconce and saving much typing!
-
+DocOnce and saving much typing!
 
 Writing Slides
 ==============
 
-It is a fast procedure to make slides from large amounts of Doconce
+It is a fast procedure to make slides from large amounts of DocOnce
 text, in particular for condensing running material for teaching or
 just providing the slide set as an overview or study guide.
 The slides can either be ordinary, separate slides - or just
 a document with much briefer text and emphasis on bullet lists,
 figures, mathematical formulas, admonitions, and little text.
 
-Points:
+Points to consider (just sketches...):
 
  * Only some pygments style are suited for a particular reveal.js/deck.js
    theme
@@ -3597,10 +5552,21 @@ Points:
  * Use ``--keep_pygments_html_bg`` to avoid big changes in background
    color for code
 
+ * Can use PowerPoint or Google Presenter to design a slide and then
+   save as image (GP directly, PP via Save as Picture or
+   Save As + choosing image type,
+   and then all or present slide only), then import image in doconce.
+   LaTeX formulas in image are easiest created as PNGs using
+   `<http://www.codecogs.com/latex/eqneditor.php>`_.
+
+ * From doconce to PP or GP: use the latexslides script to convert
+   to PDFs and odp format, convert odp to ppt interactively or with
+   ``unoconv``.
+
 Overview
 --------
 
-Basically, Doconce slides are ordinary Doconce text with ``!split``
+Basically, DocOnce slides are ordinary DocOnce text with ``!split``
 inserted before each slide. Nevertheless, contents of slide differ
 considerably from ordinary running text. Some guidelines on
 the elements within each slide are necessary to produce effective
@@ -3623,7 +5589,7 @@ slide sets:
    ``frac`` parameter for LaTeX Beamer) so they become effective
    on the slide.
 
-Doconce can generate two types of slides: HTML5+CSS3 type of
+DocOnce can generate two types of slides: HTML5+CSS3 type of
 slides to be presented through a web browser, and classical
 LaTeX Beamer slides.
 
@@ -3634,17 +5600,14 @@ HTML5 Slides
 
 .. font sizes are compatible
 
-
 Not yet written...
 
 Just a very preliminary sketch of commands::
-
 
         Terminal> doconce format html myslides \
                   --pygments_html_style=native --keep_pygments_html_bg
         Terminal> doconce slides_html myslides reveal \
                   --html_slide_theme=darkgray
-
 
 Potential Problems
 ~~~~~~~~~~~~~~~~~~
@@ -3652,7 +5615,7 @@ Potential Problems
  * Some newer Firefox does not show rounded corners of the
    admonition boxes, e.g., notice and warning (tested on Ubuntu)
 
- * Doconce performs some adjustments of the spacing around
+ * DocOnce performs some adjustments of the spacing around
    equations. More edits (automate with ``doconce subst``) might be needed.
 
 LaTeX Beamer Slides
@@ -3663,7 +5626,7 @@ Not yet written...
 Themes
 ~~~~~~
 
-Four themes come with Doconce: ``X_Y``, where ``X`` is ``blue`` or ``red``
+Four themes come with DocOnce: ``X_Y``, where ``X`` is ``blue`` or ``red``
 (the main color of the slides) and ``Y`` is `plain <http://hplgit.github.io/teamods/doconce/demo/demo_red_plain.pdf>`_
 for simple layout and
 `shadow <http://hplgit.github.io/teamods/doconce/demo/demo_blue_shadow.pdf>`_
@@ -3673,7 +5636,7 @@ Mako Programming
 ================
 
 The `Mako <http://docs.makotemplates.org/>`_ templating engine is used
-as preprocessor for Doconce documents, but the `Preprocess <http://code.google.com/p/preprocess>`_ is run prior to Mako and is recommended for
+as preprocessor for DocOnce documents, but the `Preprocess <http://code.google.com/p/preprocess>`_ is run prior to Mako and is recommended for
 including other files via ``# #include "filename"``. Preprocess is also
 sufficient for if-else tests to steer which parts of the text that
 are to be compiled. For more demanding tasks, use Mako, which resembles
@@ -3689,11 +5652,12 @@ a real programming language.
     messages from Mako, usually that a variable is not defined.
 
 
+
+
 The Basics of Mako
 ------------------
 
 Just a preliminary sketch of some Mako code (next example is better!)::
-
 
         # Define variables
         <%
@@ -3742,20 +5706,318 @@ Just a preliminary sketch of some Mako code (next example is better!)::
         comment in Mako.
         <%doc/>
 
+One can use Mako to extend the DocOnce syntax. Two examples are given next.
+
+.. _manual:tables:wfigs:
+
+Example: Extending Tables to Handle Figures
+-------------------------------------------
+
+DocOnce tables cannot contain figures, since figures must appear on
+a single line with the special syntax ``FIGURE: [file, ...]``.
+What if you want a table of thumbnail figures with hyperlinks?
+
+Solution for LaTeX and HTML
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+We first restrict the attention to LaTeX and HTML. In those cases
+we can create an ordinary table and insert a call to a Mako
+function in cells in the table to return the proper LaTeX or
+HTML code for displaying a figure.
+
+The Mako call syntax in a cell is decided to be
+``${tfig('080')}``, which insert the figure ``mov/wave_frames/frame_0080.png``.
+A 3x3 table of figures then look like::
+
+        |-------------------------------------------------|
+        |               |                |                |
+        |-------c---------------c----------------c--------|
+        |${tfig('080')} | ${tfig('085')} | ${tfig('090')} |
+        |${tfig('095')} | ${tfig('100')} | ${tfig('105')} |
+        |${tfig('110')} | ${tfig('115')} | ${tfig('120')} |
+        |-------------------------------------------------|
+
+We do not want a heading, just a grid of figures, but a heading is
+required in DocOnce figures, so the solution is to provide
+empty column names in the heading. This solution
+gives acceptable results in HTML and LaTeX.
+
+The Mako function can be a plain Python function::
+
+        <%
+        def tfig(fileno):
+            p = 'mov/wave_frames/frame_0' + fileno + '.png'  # path
+            if FORMAT in ("latex", "pdflatex"):
+                text = r'\includegraphics[width=2cm]{%s}' % p
+            elif FORMAT == "html":
+                text = '<a href="%s"><img src="%s" width="300"></a>' % (p, p)
+            else:
+                text = '"`%s`": "%s"' % (fileno, p)  # plain link
+            return text
+        %>
+
+Note that for other formats than LaTeX and HTML we just return a link to
+the figure.
+
+
+.. note::
+   A corresponding solution
+   for Sphinx will not work because inline figures in Sphinx has
+   a syntax with pipe symbols ('|') that interfer with the
+   column separator in tables in DocOnce. Returning the HTML
+   code in case of Sphinx will just display that HTML code
+   in the cells, not the rendered HTML code. A solution that
+   includes Sphinx is provided later.
+
+
+
+
+The resulting table is displayed below.
+
+.. @@@FIGTABLE 3x3 080 085 090 095 100 105 110 115 120
+
+.. Cannot just have the Mako code here and generate the table
+
+.. because this manual cannot be run with Mako (--no_mako
+
+.. is used in make.sh).
+
+.. The code below is generated by having the Mako function
+
+.. and table in a separate file _figtable.do.txt and then
+
+.. manually generating the various formats and inserting
+
+.. them here.
+
+=======================================  =======================================  =======================================  
+                                                                                                                           
+=======================================  =======================================  =======================================  
+`080 <mov/wave_frames/frame_0080.png>`_  `085 <mov/wave_frames/frame_0085.png>`_  `090 <mov/wave_frames/frame_0090.png>`_  
+`095 <mov/wave_frames/frame_0095.png>`_  `100 <mov/wave_frames/frame_0100.png>`_  `105 <mov/wave_frames/frame_0105.png>`_  
+`110 <mov/wave_frames/frame_0110.png>`_  `115 <mov/wave_frames/frame_0115.png>`_  `120 <mov/wave_frames/frame_0120.png>`_  
+=======================================  =======================================  =======================================  
+
+Generating the Entire Table
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The specific structure of this table also suggest using Mako
+to generate the entire table::
+
+        <%
+        def generate_table(start, end, step, no_of_columns):
+            # Heading
+            text = ''
+            horizontal_rule = '|----|\n'
+            text += horizontal_rule
+            text += '|  '*no_of_columns + '|\n'
+            text += horizontal_rule
+            fig_counter = 0
+            for counter in range(start, end+1, step):
+                fig_counter += 1
+                text += '| ' + tfig('%03d' % counter) + ' '
+                if fig_counter % no_of_columns == 0:
+                    text += '|\n'
+            text += horizontal_rule
+            return text
+        %>
+        
+        ${generate_table(80, 120, 5, 3)}
+
+The result is a table like the one above, except that the horizontal rules
+and the heading are very short lines (but this is legal syntax -
+it just does not look appealing in the DocOnce source).
+
+Generating the Entire Table in a Native Format via Mako
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+To allow Sphinx and other formats, it is best to generate the entire
+table. This can be done either by a Mako function or as a post
+process after DocOnce has created the output file. We show the Mako
+solution here.
+
+
+.. admonition:: Tip
+
+   A pure Python function Mako is easiest to develop in a seperate
+   Python program file because Python has better error messages
+   than Mako. Also, Python has debugging facilities that make the
+   development of the code much more efficient than writing in Mako.
+   When the Python function works, it can be inserted in the DocOnce
+   file inside the Mako directives ``<%`` and ``%>``.
+
+
+
+
+The Mako function for generating the entire table in LaTeX, HTML,
+and Sphinx format goes as follows::
+
+        <%
+        def generate_native_table(start, end, step, no_of_columns):
+            text = ''
+            # Heading
+            if FORMAT in ("latex", "pdflatex"):
+                text += r"""\begin{quote}\begin{tabular}{%s}
+        \hline
+         \\
+        \hline
+        """ % ('c'*no_of_columns)
+            elif FORMAT in ("sphinx", "rst", "html"):
+                text += '<p><table border="1">\n<tr>'
+            fig_counter = 0
+            latex_columns = []
+            for counter in range(start, end+1, step):
+                fig_counter += 1
+                if FORMAT in ("latex", "pdflatex"):
+                    latex_columns.append(r'\includegraphics[width=2cm]'\
+                            '{mov/wave_frames/frame_%04d.png}\n' % counter)
+                elif FORMAT in ("sphinx", "rst", "html"):
+                    text += '<td align="center"> '\
+                    '<a href="mov/wave_frames/frame_%04d.png">'\
+                    '<img src="mov/wave_frames/frame_%04d.png" width="300">'\
+                    '</a> </td>\n' % (counter, counter)
+        
+                if fig_counter % no_of_columns == 0:  # new row
+                    if FORMAT in ("latex", "pdflatex"):
+                        text += '   ' + ' & '.join(latex_columns)
+                        if counter != end:
+                            text += r'\\' + '\n'
+                        latex_columns = []
+                    elif FORMAT in ("sphinx", "rst", "html"):
+                        text += '</tr>\n'
+                        if counter != end:
+                            text += '<tr>\n'  # begin new row
+            # Footer
+            if FORMAT in ("latex", "pdflatex"):
+                text += r"""\hline
+        \end{tabular}\end{quote}
+        """
+            elif FORMAT in ("sphinx", "rst", "html"):
+                text += '</table>\n'
+            if FORMAT in ("sphinx", "rst"):
+                # Wrap raw HTML code
+                lines = text.splitlines()
+                text = '\n.. raw:: html\n\n'
+                for line in lines:
+                    text += '    ' + line + '\n'
+                text += '\n'
+            return text
+        %>
+        
+        ## Example on call in DocOnce source
+        ${generate_native_table(80, 120, 5, 3)}
+
+One can easily add support for various other formats, such as ``pandoc``,
+``gwiki``, ``mwiki``, etc.
+The output in the current format is shown below.
+
+.. begin sphinx-figtable-in-html
+
+.. raw:: html
+
+    <p><table border="1">
+    <tr><td align="center"> <a href="mov/wave_frames/frame_0080.png"><img src="mov/wave_frames/frame_0080.png" width="300"></a> </td>
+    <td align="center"> <a href="mov/wave_frames/frame_0085.png"><img src="mov/wave_frames/frame_0085.png" width="300"></a> </td>
+    <td align="center"> <a href="mov/wave_frames/frame_0090.png"><img src="mov/wave_frames/frame_0090.png" width="300"></a> </td>
+    </tr>
+    <tr>
+    <td align="center"> <a href="mov/wave_frames/frame_0095.png"><img src="mov/wave_frames/frame_0095.png" width="300"></a> </td>
+    <td align="center"> <a href="mov/wave_frames/frame_0100.png"><img src="mov/wave_frames/frame_0100.png" width="300"></a> </td>
+    <td align="center"> <a href="mov/wave_frames/frame_0105.png"><img src="mov/wave_frames/frame_0105.png" width="300"></a> </td>
+    </tr>
+    <tr>
+    <td align="center"> <a href="mov/wave_frames/frame_0110.png"><img src="mov/wave_frames/frame_0110.png" width="300"></a> </td>
+    <td align="center"> <a href="mov/wave_frames/frame_0115.png"><img src="mov/wave_frames/frame_0115.png" width="300"></a> </td>
+    <td align="center"> <a href="mov/wave_frames/frame_0120.png"><img src="mov/wave_frames/frame_0120.png" width="300"></a> </td>
+    </tr>
+    </table>
+
+.. end sphinx-figtable-in-html
+
+Generating the Entire Table in a Native Format as a Post Process
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Instead of using Mako as shown above, we can invent our own syntax line
+for the table with figures and apply a script to the DocOnce output file
+to replace the special line with proper native code.
+We use the same ``generate_native_table`` function as above, but this
+time in a Python script. In the DocOnce source we place a line::
+
+        @@@FIGTABLE 80 120 5 3
+
+which is meant to generate a table with figures where the numbers
+correspond to arguments in the ``generative_native_table`` function.
+
+Suppose we have run::
+
+        Terminal> doconce format sphinx mydoc
+
+In the resulting ``mydoc.rst`` file we have the magic line ``@@@FIGTABLE ...``.
+Such lines can now be processed in our Python script::
+
+        # read mydoc.rst into the string filestr
+        pattern = r'@@@FIGTABLE (.+)'
+        def replacement(m):
+            # m is a MatchObject
+            args = m.group(1)
+            # Convert args to a tuple of words with right type
+            args = [eval(arg) for arg in args.split()]
+            text = generate_native_table(*args)
+        
+        filestr = re.sub(pattern, filestr, replacement)
+        # write filestr back to manual.rst
+
+This code makes use of a function for creating the replacement string
+for the ``re.sub`` command and demands a knowledge of regular expression
+syntax and the workings or ``re.sub``. A more plain Python version
+goes like this::
+
+        # read mydoc.rst into the string filestr
+        lines = filestr.splitsplines()
+        for i in range(len(lines)):
+            if lines[i].startswith('@@@FIGTABLE'):
+                args = lines[i][10:].strip()
+                # Convert args to a tuple of words with right type
+                args = [eval(arg) for arg in args.split()]
+                text = generate_native_table(*args)
+                lines[i] = text
+        filestr = '\n'.join(lines)  # make one string from all separate lines
+        # write filestr back to manual.rst
+
+
+.. admonition:: Recommendation
+
+   This latter way of inserting specialized native text after DocOnce
+   has generated the output file is easier than using Mako and usually
+   also safer.
+
+
+
+
+
+.. admonition:: Lesson Learned
+
+   The above examples show different techniques for extending the
+   DocOnce capabilities. The ideas are not restricted to DocOnce: using
+   Mako as a preprocessing step or inserting "magic" lines that you
+   can later substitute by a script is possible in all types of
+   ASCII-based documents, e.g., LaTeX, Sphinx, and Markdown.
+
+
+
 
 .. _manual:theorem:envir:
 
 Example: Defining a Theorem Environment
 ---------------------------------------
 
-Doconce supports only basic formatting elements (headings, paragraphs,
+DocOnce supports only basic formatting elements (headings, paragraphs,
 lists, etc.), while LaTeX users are used to fancy environments for, e.g.,
 theorems. A flexible strategy is to typeset theorems
 using paragraph headings, which will look satisfactorily in all
 formats, but add comment lines that can be replaced by LaTeX environments
 via ``doconce replace``. Theorems can be numbered using a variable in Mako.
-Here is an example on raw Doconce code::
-
+Here is an example on raw DocOnce code::
 
         <%
         theorem_counter = 4
@@ -3783,7 +6045,6 @@ Here is an example on raw Doconce code::
 
 The ``.p.tex`` output file now reads::
 
-
         % begin theorem
         label{theorem:fundamental1}
         
@@ -3810,7 +6071,6 @@ the proper LaTeX expressions in the ``.p.tex`` file. Moreover, we
 need to remove the paragraphs with *Theorem*.
 The following Bash script does the job::
 
-
         file=mydoc.p.tex
         thpack='\\usepackage{theorem}\n\\newtheorem{theorem}{Theorem}[section]'
         doconce subst '% insert custom LaTeX commands\.\.\.' $thpack $file
@@ -3823,7 +6083,6 @@ More heavy editing is better done in a Python script that reads the
 substitutions as needed.
 
 The resulting ``mydoc.tex`` file now becomes::
-
 
         \usepackage{theorem}
         \newtheorem{theorem}{Theorem}[section]
@@ -3849,642 +6108,35 @@ The resulting ``mydoc.tex`` file now becomes::
 
 Even better, HTML output looks nice as well.
 
-Note that Doconce supports fancy environments for verbatim code via
+Note that DocOnce supports fancy environments for verbatim code via
 the ``ptex2tex`` program with all its flexibility for choosing environments.
-Also ``doconce ptex2tex`` has some flexibility for typesetting computer code.
+Also ``doconce ptex2tex`` has quite some flexibility for typesetting
+computer code.
 
+Tools for Writing DocOnce Documents
+-----------------------------------
 
+ * Emacs (with the modest DocOnce syntax highlighting), Vim, Gedit, etc.
 
-Troubleshooting
-===============
-
-Disclaimer
-----------
-
-Doconce has some support for syntax checking.  If you encounter Python
-errors while running ``doconce format``, the reason for the error is
-most likely a syntax problem in your Doconce source file. You have to
-track down this syntax problem yourself. However, Doconce applies
-regular expressions to a large extent for transforming text, and
-regular expressions may sometimes fail. Therefore, there is a chance that legal
-Doconce syntax is not treated properly.
-
-
-General Problems
-----------------
-
-Spellcheck reports a lot of mistakes related to LaTeX math
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-The ``doconce spellcheck`` command should ignore LaTeX math, but if
-the dollar signs for inline math are not correct (one missing, for instance),
-a lot of math enters the text to be spellchecked. Invoke the
-relevant ``tmp_missing_*`` file and find the first math-style expression that
-is reported as misspelling. Open the corresponding stripped file,
-``tmp_stripped_*``, which is supposed to have all the math stripped
-away, and search for the misspelling. When you find it, you will see
-that there are math expressions in the stripped file that should not
-be there. (Because of wrong begin and end signs around math expressions
-ordinary text has instead been stripped away. This way, a missing dollar
-sign can lead to hundreds of misspellings.)
-Find the problem in the corresponding Doconce file and correct it.
-A similar error can be caused by wrong matching
-of equation environments between ``!bt`` and ``!et``.
-
-
-Doconce aborts because of a syntax error that is not an error
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Doconce searches for typical syntax errors and usually aborts the
-execution if errors are found. However, it may happen,
-especially in verbatim blocks, that Doconce reports syntax errors
-that are not errors. To continue execution, simply add the
-``--no_abort`` option on the command line. You may send an email
-to the Doconce author at ``hpl@simula.no`` and report the problem.
-
-The Mako preprocessor is seemingly not run
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-If you have lines starting with ``%`` inside code segments (for example,
-SWIG code or Matlab comment lines), the Mako preprocessor will crash
-because it thinks these lines are Mako statements. Doconce detects
-this problem and avoids running Mako.  Examine the output from
-Doconce: warnings are issued if Mako is not run.
-
-The Mako preprocessor is fooled by Doconce text
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Here are possible problems for Mako:
-
- * Strings with ``'T<%.1f'`` look as openings of Mako blocks (``<%``); change
-   to ``'T < %.1f'`` to avoid this confusion.
-
-The Mako preprocessor claims a variable is undefined
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Very often such errors are related to typos when using Mako
-variables or functions, or correct yet undesired LaTeX syntax.
-For example, {\cal O}(\Delta x^2) is valid LaTeX, but
-the dollar sign and curly braces confuse Mako. Rewrite such
-mathematics. It is wise to not use ``${`` anywhere in LaTeX mathematics.
-Create a newcommand if there are no other possible rewritings.
-A known common problem is ``${}^+$`` type of indication of superscripts.
-A suggested rewrite is ``$\,{}^+$``.
-
-The error message will ask you to rerun ``doconce`` with
-``--mako_strict_undefined``, which will display the variable that
-is confusing Mako. However, do not continue to use
-``--mako_strict_undefined`` while you are debugging because this
-variable or a new variable will then always be undefined in that mode.
-Rerun without ``--mako_strict_undefined`` to see if the problem
-is gone. If not, try the option again, and if no progress,
-use ``# #ifdef`` directives to comment out large portions of
-the text and apply a "bisection" procedure to locate where
-the Mako problem is (without ``--mako_strict_undefined``).
-A "bisection" procedure means that you comment out the last half,
-find in which half the problem is, comment out half of that half,
-find in which half the problem is, and so on.
-
-Something goes wrong in the preprocessing step
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-You can examine ``tmp_preprocess__filename`` and ``tmp_mako__filename``,
-where ``filename`` is the complete name of the Doconce file, to see
-what the preprocessors actually to and if something is wrong in these
-files before Doconce starts translating the text.
-One or both of those files may be missing, but examine the beginning
-of the output from Doconce to see exactly which preprocessors are run
-and on which files.
-
-Figure captions are incomplete
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-If only the first part of a figure caption in the Doconce file is seen
-in the target output format, the reason is usually that the caption
-occupies multiple lines in the Doconce file. The figure caption must
-be written as *one line*, at the same line as the FIGURE keyword.
-
-Preprocessor directives do not work
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Make sure the preprocessor instructions, in Preprocess or Mako, have
-correct syntax. Also make sure that you do not mix Preprocess and Mako
-instructions. Doconce will then only run Preprocess.
-
-Problems with boldface and emphasize
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Two boldface or emphasize expressions after each other are not rendered
-correctly. Merge them into one common expression.
-
-Links to local directories do not work
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Links of the type::
-
-
-        see the "examples directory": "src/examples"
-
-do not work well. You need to link to a specific HTML file::
-
-
-        see the "examples directory": "src/examples/index.html"
-
-We recommend to put all files you link to in a ``_static`` directory
-if you intend to use the ``sphinx`` output. This guarantees that all
-your files are collected in the Sphinx directory tree bundle.
-With plain ``html`` output only, you can link to whatever, but remember
-to move all files you link to if you move the primary ``.html`` file.
-
-Links are not typeset correctly
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Not all formats will allow formatting of the links. Verbatim words
-in links are allowed if the whole link is typeset in verbatim::
-
-
-        see the directory "`examples`": "src/examples/index.html".
-
-However, the following will not be typeset correctly::
-
-
-        see the "`examples`": "src/examples/index.html" directory.
-
-The back-ticks must be removed, or the text can be reformulated as
-in the line above it.
-
-
-Inline verbatim code is not detected
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Make sure there is a space before the first back-tick.
-
-Inline verbatim text is not formatted correctly
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Make sure there is whitespace surrounding the text in back-ticks.
-
-Strange non-English characters
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-The former reason for this problem is that Doconce could only work with latin1
-(ISO-8859) encoding and not UTF-8. After May 2013, Doconce applies
-UTF-8 both for HTML and LaTeX.
-
-Check the encoding of the ``.do.txt`` file with the Unix ``file`` command
-or with::
-
-
-        Terminal> doconce guess_encoding myfile.do.txt
-
-If the encoding is UTF-8, convert to latin1 using either of
-the Unix commands::
-
-
-        Terminal> doconce change_encoding utf-8 latin1 myfile.do.txt
-        Terminal> iconv -f utf-8 -t latin1 myfile.do.txt --output newfile
-
-
-
-Wrong Norwegian charcters
-~~~~~~~~~~~~~~~~~~~~~~~~~
-
-When Doconce documents have characters not in the standard ASCII set,
-the format of the file must be LATIN1 and not UTF-8. See
-the section "Strange non-English characters" above for how to
-run ``doconce change_encoding`` to change the encoding of the Doconce file.
-
-Too short underlining of reST headlines
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-This may happen if there is a paragraph heading without
-proceeding text before some section heading.
-
-
-Found !bt but no tex blocks extracted (BUG)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-This message points to a bug, but has been resolved by removing blank lines
-between the text and the first ``!bt`` (inserting the blanks again did not
-trigger the error message again...).
-
-Examples are typset with environment delimiters visible
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-If you see an Example section containing ``!bsubex``, ``!bsol``, or other
-begin and end tags for environments, it means that you have intended
-to typeset examples as exercises, but forgotten the command-line
-option ``--examples_as_exercises``. The text in the example is typeset
-as is unless this option is included.
-
-Emacs editing does not work properly because of "regexp overflow"
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Sometimes the Doonce editing mode (see the section `Emacs Doconce Formatter`_) in Emacs
-leads to an error message ending with "overflow in regexp matcher".
-This error is due to some regular expression used in the Doconce editing
-mode. The remedy is to split the file into smaller pieces and include
-the pieces using the ``preprocess`` directive ``#include "piece.do.txt"``.
-The error message comes with the Doconce file contains too much text
-for Emacs to handle.
-
-Problems with code or Tex Blocks
---------------------------------
-
-Code or math block errors in reST
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-First note that a code or math block must come after some plain
-sentence (at least for successful output in reST), not directly
-after a section/paragraph heading, table, comment, figure, or
-movie, because the code or math block is indented and then become
-parts of such constructions. Either the block becomes invisible or
-error messages are issued.
-
-Sometimes reST reports an "Unexpected indentation" at the beginning of
-a code block. If you see a ``!bc``, which should have been removed when
-running ``doconce format sphinx``, it is usually an error in the Doconce
-source, or a problem with the rst/sphinx translator.  Check if the
-line before the code block ends in one colon (not two!), a question
-mark, an exclamation mark, a comma, a period, or just a newline/space
-after text. If not, make sure that the ending is among the
-mentioned. Then ``!bc`` will most likely be replaced and a double colon
-at the preceding line will appear (which is the right way in reST to
-indicate a verbatim block of text).
-
-Strange errors around code or TeX blocks in reST
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-If ``idx`` commands for defining indices are placed inside paragraphs,
-and especially right before a code block, the reST translator
-(rst and sphinx formats) may get confused and produce strange
-code blocks that cause errors when the reST text is transformed to
-other formats. The remedy is to define items for the index outside
-paragraphs.
-
-Something is wrong with a verbatim code block
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Check first that there is a "normal" sentence right before
-the block (this is important for reST and similar
-"ASCII-close" formats).
-
-Code/TeX block is not shown in reST format
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-A comment right before a code or tex block will treat the whole
-block also as a comment. It is important that there is normal
-running text right before ``!bt`` and ``!bc`` environments.
-
-Verbatim code blocks inside lists look ugly
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Read the the section `Blocks of Verbatim Computer Code`_ above.  Start the
-``!bc`` and ``!ec`` tags in column 1 of the file, and be careful with
-indenting the surrounding plain text of the list item correctly. If
-you cannot resolve the problem this way, get rid of the list and use
-paragraph headings instead. In fact, that is what is recommended:
-avoid verbatim code blocks inside lists (it makes life easier).
-
-LaTeX code blocks inside lists look ugly
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Same solution as for computer code blocks as described in the
-previous paragraph. Make sure the ``!bt`` and ``!et`` tags are in column 1
-and that the rest of the non-LaTeX surrounding text is correctly indented.
-Using paragraphs instead of list items is a good idea also here.
-
-
-Problems with reST/Sphinx Output
---------------------------------
-
-Title level inconsistent
-~~~~~~~~~~~~~~~~~~~~~~~~
-
-reST does not like jumps in the levels of headings. For example, you cannot
-have a ``===`` (paragraph) heading after a ``=======`` (section) heading without
-a ``=====`` (subsection) heading in between.
-
-Lists do not appear in .rst files
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Check if you have a comment right above the list. That comment
-will include the list if the list is indentend. Remove the comment.
-
-Error message "Undefined substitution..." from reST
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-This may happen if there is much inline math in the text. reST cannot
-understand inline LaTeX commands and interprets them as illegal code.
-Just ignore these error messages.
-
-Warning about duplicate link names
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Link names should be unique, but if (e.g.) "file" is used as link text
-several places in a reST file, the links still work. The warning can
-therefore be ignorned.
-
-Inconsistent headings in reST
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-The ``rst2*.py`` and Sphinx converters abort if the headers of sections
-are not consistent, i.e., a subsection must come under a section,
-and a subsubsection must come under a subsection (you cannot have
-a subsubsection directly under a section). Search for ``===``,
-count the number of equality signs (or underscores if you use that)
-and make sure they decrease by two every time a lower level is encountered.
-
-No code environment appears before "bc ipy" blocks
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-The ``!bc ipy`` directive behaves this way for ``sphinx`` output because
-interactive sessions are automatically handled. If this is not
-appropriate, shift to ``!bc cod`` or another specification of the
-verbatim environment.
-
-Problems with LaTeX Output
---------------------------
-
-LaTeX does not like underscores in URLs
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Suppose you have a URL reference like::
-
-
-        ..which can be found in the file "my_file.txt":
-        "http://some.where.net/web/dir/my_file.txt".
-
-LaTeX will stop with a message about a missing dollar sign. The reason
-is that underscores in link texts need to be preceded by a backslash.
-However, this is incovenient to do in the Doconce source since the
-underscore is misleading in other formats.
-The remedy is to format the link text with inline verbatim tags (backticks)::
-
-
-        ..which can be found in the file "`my_file.txt`":
-        "http://some.where.net/web/dir/my_file.txt".
-
-Verbatim text in links works fine with underscores.
-
-Error when running latex: You must have 'pygmentize' installed
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-This message points to the use of the minted style for typesetting verbatim
-code. You need to include the ``-shell-escape`` command-line argument when
-running ``latex`` or ``pdflatex``::
-
-
-        Terminal> latex -shell-escape file mydoc.tex
-        Terminal> pdflatex -shell-escape file mydoc.tex
-
-Using ``doconce ptex2tex`` will turn on the minted style if specified as
-environment on the command line, while using ``ptex2tex`` requires the
-preprocessor option ``-DMINTED`` to turn on the minted package.
-When this package is included, ``latex`` or ``pdflatex`` runs the
-``pygmentize`` program and the ``shell-escape`` option is required.
-
-Why are the LaTeX section headings smaller than normal?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Doconce inserts a special command to make the headings
-more compact::
-
-
-        \usepackage[compact]{titlesec}
-
-as explained in the `titlesec <http://www.ctex.org/documents/packages/layout/titlesec.pdf>`_ package documentation.
-To retrieve the standard LaTeX headings, comment out this line or remove it::
-
-
-        Terminal> doconce format pdflatex mydoc
-        Terminal> doconce subst '\\usepack.+\{titlesec\} '' mydoc.p.tex
-
-
-You can easily make the headings even smaller than the normal font
-by replacing ``[compact]`` by ``[compact,small]`` as parameter specification
-for ``titlesec``.
-
-Can I have LaTeX figures with shadows?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-This is easy by including the ``fancybox`` and ``graphicx`` packages
-and wrapping all ``\includegraphics`` in a shadow box::
-
-
-        Terminal> doconce format pdflatex mydoc
-        Terminal> doconce replace \
-                  'microtype}', 'microtype,fancybox,graphicx}' mydoc.p.tex
-        Terminal> doconce subst '(\\includegraphics\[.+\}\})' \
-                  '\\shadowbox{\g<1>}' mydoc.p.tex
-
-
-How can I use my fancy LaTeX environments?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-See the section `Example: Defining a Theorem Environment`_ for how to make a custom
-theorem environment also in Doconce, without using implementations
-restricted to LaTeX.
-
-
-The LaTeX file does not compile
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-If the problem is undefined control sequence involving::
-
-
-        \code{...}
-
-the cause is usually a verbatim inline text (in back-ticks in the
-Doconce file) spans more than one line. Make sure, in the Doconce source,
-that all inline verbatim text appears on the same line.
-
-The LaTeX Beamer file does not compile
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Make sure you have a ``!split`` before every slide heading.
-
-
-Inline verbatim gives error
-~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Check if the inline verbatim contains typical LaTeX commands, e.g.::
-
-
-        some text with `\usepackage{mypack}` is difficult because
-        ptex2tex will replace this by \code{\usepackage{mypack}} and
-        then replace this by
-        {\fontsize{10pt}{10pt}\verb!\usepackage{mypack!}}
-        which is wrong because ptex2tex applies regex that don't
-        capture the second }
-
-The remedy is to place verbatim LaTeX commands in verbatim
-blocks - that is safe.
-
-.. Could have doconce configure file where inline verbatim is
-
-.. configured to be \fontsize... directly, not via ptex2tex \code{}.
-
-
-
-Errors in figure captions
-~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Such errors typically arise from unbalanced curly braces, or dollar signs
-around math, and similar LaTeX syntax errors.
-
-(Note that verbatim font is likely to cause trouble inside figure captions,
-but Doconce will automatically replace verbatim text in back-ticks by
-a proper ``texttt`` command (since verbatim font constructions does not work
-inside figure captions) and precede underscores by backslash.)
-
-Chapters are ignored
-~~~~~~~~~~~~~~~~~~~~
-
-The default LaTeX style is "article". If you chapters in the Doconce file,
-you need to run ``ptex2tex`` with the option ``-DBOOK`` to set the LaTeX
-documentstyle to "book".
-
-I want to tune the top of the LaTeX file
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-The top of the LaTeX file, as generated by Doconce, is very simple.
-If this LaTeX code is not sufficient for your needs, there are
-two ways out of it:
-
-1. Make a little Bash script that performs a series of
-   ``doconce subst`` (regular expressions) or ``doconce replace`` (regular text)
-   substitutions to change the text automatically (you probably have to
-   repeat these edits so automating them is a good idea).
-
-2. Place the title, author(s), and date of the Doconce file in a separate
-   file and use the preprocessor to include the rest. The rest is then
-   one or more Doconce files without title, author(s), and date. This
-   means that the ``doconce format latex`` command does not generate
-   the LaTeX intro (preamble) and outro, just the core text, for these
-   files.
-   Make a new file by hand with the appropriate LaTeX intro and outro
-   text and include the various text pieces in this file.
-   To make the LaTeX document, you compile all Doconce files
-   into LaTeX code, except the "top" Doconce file that includes the
-   others. That file is not used for LaTeX output, but
-   replaced by the hand-written LaTeX "top" file.
-
-Problems with gwiki Output
---------------------------
-
-Strange nested lists in gwiki
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Doconce cannot handle nested lists correctly in the gwiki format.
-Use nonnested lists or edit the ``.gwiki`` file directly.
-
-Lists in gwiki look ugly in the gwiki source
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Because the Google Code wiki format requires all text of a list item to
-be on one line, Doconce simply concatenates lines in that format,
-and because of the indentation in the original Doconce text, the gwiki
-output looks somewhat ugly. The good thing is that this gwiki source
-is seldom to be looked at - it is the Doconce source that one edits
-further.
-
-Problems with HTML Output
--------------------------
-
-MathJax formulas are not properly rendered
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Here are some common problems:
-
- * Two equations cannot have identical label (this error often arises
-   from copying and pasting equations)
-
- * ``[`` and ``]`` brackets must sometimes be replaced by ``\lbrack`` and ``\rbrack``
-
-How can I change the layout of the HTML page?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-The easiest way is to edit the HTML style or the HTML code directly.
-However, those edits are overwritten the next time you compile the
-Doconce document to HTML. The edits should therefore be automated
-using ``doconce subst`` (for regular expression editing) or ``doconce replace``
-(for plain text substitution editing) commands in the file where
-you run ``doconce format html mydoc``. For example, say you want narrower
-gray admonition boxes with a much thicker boundary. The ``.alert``
-style must then be changed, more precisely the ``border`` and the ``width``
-specification::
-
-
-        doconce replace 'border:1px' 'border:11px' mydoc.html
-        doconce replace 'width: 75%;' 'width: 35%' mydoc.html
-
-
-Another way to control the layout is to copy the style in the HTML
-file into a ``.css`` file, edit that file as you like, and provide the
-file as part of the compilation using the ``--css=mystyle.css``
-flag.
-
-The standard of way of completely controlling the HTML format is to
-use an HTML template. The Doconce source is then the body of text
-(leave out ``TITLE:`` to get HTML without a header and footer). The
-``--html_template=filename`` command-line option will then embed the
-Doconce text in the specified template file, where you can use style
-sheets and desired constructs in the header and footer.  The template
-can have "slots" for a title (``%(title)s``), a date (``%(date)s``), and
-the main body of text (``%(main)s``).  For typesetting code, ``pygments``
-is used (if installed) and can be turned off by ``--no_pygments_html``
-(leaving code in gray boxes).
-
-
-The easiest way is to get fancy layouts in HTML is to
-use the ``sphinx`` format and one its many themes.
-
-
-Why do figures look ugly when using HTML templates?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-The HTML header that Doconce generates contain special styles for
-figure captions and the horizontal rule above figures. When using
-templates these styles are not defined, resulting in a rule that
-spans the width and a centered caption. Changing the appearance
-of the rule and caption can either be done by inserting styles or
-simply by automatic editing of the HTML code in a little shell script::
-
-
-        doconce replace '<p class="caption">' \
-         '<p style="width: 50%; font-style: italic; color: blue">' mydoc.html
-        doconce replace '<hr class="figure">' \
-         '<hr style="width: 50%">' mydoc.html
-
-
-Tools for Writing Doconce Document
-----------------------------------
-
- * Emacs (with the modest Doconce syntax highlighting), Vim, Gedit, etc.
-
- * `TeXMaker <http://www.xm1math.net/texmaker/>`_ and `Kile <http://kile.sourceforge.net/>`_ can in theory be adapted to handle Doconce compilation and maybe even Doconce constructs.
+ * `TeXMaker <http://www.xm1math.net/texmaker/>`_ and `Kile <http://kile.sourceforge.net/>`_ can in theory be adapted to handle DocOnce compilation and maybe even DocOnce constructs.
 
 Debugging
 ---------
 
 Given a problem, extract a small portion of text surrounding the
-problematic area and debug that small piece of text. Doconce does a
+problematic area and debug that small piece of text. DocOnce does a
 series of transformations of the text. The effect of each of these
 transformation steps are dumped to a logfile, named
 ``_doconce_debugging.log``, if the to ``doconce format`` after the filename
-is ``debug``. The logfile is inteded for the developers of Doconce, but
+is ``debug``. The logfile is inteded for the developers of DocOnce, but
 may still give some idea of what is wrong.  The section "Basic Parsing
-Ideas" explains how the Doconce text is transformed into a specific
+Ideas" explains how the DocOnce text is transformed into a specific
 format, and you need to know these steps to make use of the logfile.
-
-
 
 Basic Parsing Ideas
 ===================
 
 .. avoid list here since we have code in between (never a good idea)
-
 
 The (parts of) files with computer code to be directly included in
 the document are first copied into verbatim blocks.
@@ -4493,13 +6145,11 @@ All verbatim and TeX blocks are removed and stored elsewhere
 to ensure that no formatting rules are not applied to these blocks.
 
 The text is examined line by line for typesetting of lists, as well as
-handling of blank lines and comment lines.
-List parsing needs some awareness of the context.
-Each line is interpreted by a regular expression::
-
+handling of blank lines and comment lines.  List parsing needs some
+awareness of the context.  Each line is interpreted by a regular
+expression::
 
         (?P<indent> *(?P<listtype>[*o-] )? *)(?P<keyword>[^:]+?:)?(?P<text>.*)\s?
-
 
 That is, a possible indent (which we measure), an optional list
 item identifier, optional space, optional words ended by colon,
@@ -4516,85 +6166,140 @@ are used for this purpose.
 The final step is to insert the code and TeX blocks again (these should
 be untouched and are therefore left out of the previous parsing).
 
-It is important to keep the Doconce format and parsing simple.  When a
+It is important to keep the DocOnce format and parsing simple.  When a
 new format is needed and this format is not obtained by a simple edit
 of the definition of existing formats, it might be better to convert
 the document to reST and then to XML, parse the XML and
-write out in the new format.  When the Doconce format is not
+write out in the new format.  When the DocOnce format is not
 sufficient to getting the layout you want, it is suggested to filter
 the document to another, more complex format, say reST or
 LaTeX, and work further on the document in this format.
 
-
 Typesetting of Function Arguments, Return Values, and Variables
 ---------------------------------------------------------------
 
-As part of comments (or doc strings) in computer code one often wishes
-to explain what a function takes of arguments and what the return
-values are. Similarly, it is desired to document class, instance, and
-module variables.  Such arguments/variables can be typeset as
-description lists of the form listed below and *placed at the end of
-the doc string*. Note that ``argument``, ``keyword argument``, ``return``,
-``instance variable``, ``class variable``, and ``module variable`` are the
-only legal keywords (descriptions) for the description list in this
-context.  If the output format is Epytext (Epydoc) or Sphinx, such lists of
-arguments and variables are nicely formatted::
+
+.. admonition:: Note
+
+   This text is somewhat outdated.
+   Now DocOnce supports NumPy-style docstrings. DocOnce can also do
+   automatic references to Python documentation, say the :mod:`math`
+   module, but the link only works in case of Sphinx output.
+   Typical syntax is::
+   
+           With :mod:`numpy` and the :func:`scipy.io.loadmat` function in
+           the :mod:`scipy.io` module, we can ...
+   
+   In case of ambiguous names, say a local ``math`` module, one can
+   use ``python``, ``numpy``, ``scipy``, and ``mpl`` (matplotlib) as prefix
+   (as defined in ``conf.py``, generated by the ``doconce sphinx_dir``)::
+   
+           With :func:`python:math.sin` instead of :func:`math.sin` ...
+   
+   (More info in the Sphinx API doc by the author - under development.)
+   
+   A Mako function can provide greater flexibility such that
+   other formats than Sphinx can take advantage of such references
+   (full URL can be built into the function, depending on the format).
 
 
-            - argument x: x value (float),
-              which must be a positive number.
-            - keyword argument tolerance: tolerance (float) for stopping
-              the iterations.
-            - return: the root of the equation (float), if found, otherwise None.
-            - instance variable eta: surface elevation (array).
-            - class variable items: the total number of MyClass objects (int).
-            - module variable debug: True: debug mode is on; False: no debugging
-              (bool variable).
 
 
-The result depends on the output format: all formats except Epytext
-and Sphinx just typeset the list as a list with keywords.
 
-    module variable x: 
-      x value (float),
-      which must be a positive number.
+..
 
-    module variable tolerance: 
-      tolerance (float) for stopping
-      the iterations.
+    As part of comments (or doc strings) in computer code one often wishes
+    to explain what a function takes of arguments and what the return
+    values are. Similarly, it is desired to document class, instance, and
+    module variables.  Such arguments/variables can be typeset as
+    description lists of the form listed below and *placed at the end of
+    the doc string*. Note that ``argument``, ``keyword argument``, ``return``,
+    ``instance variable``, ``class variable``, and ``module variable`` are the
+    only legal keywords (descriptions) for the description list in this
+    context.  If the output format is Epytext (Epydoc) or Sphinx, such lists of
+    arguments and variables are nicely formatted::
+    
+                - argument x: x value (float),
+                  which must be a positive number.
+                - keyword argument tolerance: tolerance (float) for stopping
+                  the iterations.
+                - return: the root of the equation (float), if found, otherwise None.
+                - instance variable eta: surface elevation (array).
+                - class variable items: the total number of MyClass objects (int).
+                - module variable debug: True: debug mode is on; False: no debugging
+                  (bool variable).
+    
+    The result depends on the output format: all formats except Epytext
+    and Sphinx just typeset the list as a list with keywords.
+    
+        module variable x: 
+          x value (float),
+          which must be a positive number.
+    
+        module variable tolerance: 
+          tolerance (float) for stopping
+          the iterations.
+
+
 
 References
 ==========
 
+
+.. admonition:: Note
+
+   The references below are just for illustrating and testing citation
+   syntax and not references for explaining parts of the text.
+
+
+
+
 .. [Ref1]
+   **D. E. Knuth**. Theory and Practice,
+   *EATCS Bulletin*,
+   27,
+   pp. 14-21,
+   1985.
+
+.. [Ref2]
+   [Ref2]. **T. H. E. Author**,
+   Some Equations,
+   2008.
+
+.. [Ref3]
+   [Ref3]. **H. P. Langtangen**,
+   A Document for Testing Doconce,
+   `http://hplgit.github.io/doconce/test/demo_testdoc.html <http://hplgit.github.io/doconce/test/demo_testdoc.html>`_.
+
+.. [Ref4]
    **H. P. Langtangen and G. Pedersen**. Propagation of Large Destructive Waves,
    *International Journal of Applied Mechanics and Engineering*,
    7(1),
    pp. 187-204,
    2002.
 
-.. [Ref2]
+.. [Ref5]
    **H. P. Langtangen, K.-A. Mardal and R. Winther**. Numerical Methods for Incompressible Viscous Flow,
    *Advances in Water Resources*,
    25,
    pp. 1125-1146,
    2002.
 
-.. [Ref3]
+.. [Ref6]
    **H. P. Langtangen**. Numerical Solution of First Passage Problems in Random Vibrations,
    *SIAM Journal of Scientific and Statistical Computing*,
    15,
    pp. 997-996,
    1994.
 
-.. [Ref4]
+.. [Ref7]
    **K.-A. Mardal, G. W. Zumbusch and H. P. Langtangen**. Software Tools for Multigrid Methods,
    Advanced Topics in Computational Partial Differential Equations -- Numerical Methods and Diffpack Programming,
    edited by **H. P. Langtangen and A. Tveito**,
    Springer,
    2003.
 
-.. [Ref5]
+.. [Ref8]
    **H. P. Langtangen**. The FEMDEQS Program System,
    *Department of Mathematics, University of Oslo*,
    1989.
