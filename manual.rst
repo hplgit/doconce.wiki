@@ -140,11 +140,18 @@ directory::
 file in the DocOnce source code tree. Here you can run a
 ``make.sh`` script to generate a lot of different
 formats: HTML, LaTeX, plain text, etc., stored in the subdirectory ``demo``.
-The most commonly used formats are also accessible through the web:
+To successfully run this script and compile all the different versions,
+you must have quite a lot of software installed, see
+the the section `Installation of DocOnce and its Dependencies`_ for detailed information.
+However,
+the most commonly used formats of this manual are
+fortunately also accessible through the web:
 `HTML <http://hplgit.github.io/doconce/doc/pub/manual/manual.html>`_,
 `Sphinx <http://hplgit.github.io/doconce/doc/pub/manual/html/index.html>`_,
 and
 `PDF <http://hplgit.github.io/doconce/doc/pub/manual/manual.pdf>`_.
+DocOnce supports a lot of different layouts of documents, see
+the `collection of various versions of a scientific report <http://hplgit.github.com/teamods/writing_reports/index.html>`_.
 
 Another demo is found in::
 
@@ -6038,6 +6045,8 @@ format(s). The ``make.sh`` files in ``docs/manual`` and ``docs/tutorial``
 constitute comprehensive examples on how such scripts can be made.
 
 .. !split
+
+.. _install:doconce:
 
 Installation of DocOnce and its Dependencies
 ============================================
