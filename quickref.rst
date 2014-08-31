@@ -1,14 +1,14 @@
-.. Automatically generated reStructuredText file from Doconce source
+.. Automatically generated reStructuredText file from DocOnce source
    (https://github.com/hplgit/doconce/)
 
 .. |nbsp| unicode:: 0xA0
    :trim:
 
 DocOnce Quick Reference
------------------------
+=======================
 
-:Author: Hans Petter Langtangen
-:Date: Jul 19, 2014
+:Authors: Hans Petter Langtangen
+:Date: Aug 31, 2014
 
 .. contents:: Table of Contents
    :depth: 2
@@ -61,7 +61,7 @@ Google and Wordpress.
 Emacs syntax support
 --------------------
 
-The file `.doconce-mode.el <https://github.com/hplgit/doconce/blob/master/misc/.doconce-mode.el>`_
+The file `.doconce-mode.el <https://github.com/hplgit/doconce/blob/master/misc/.doconce-mode.el>`__
 in the DocOnce source distribution gives a "DocOnce Editing Mode" in
 Emacs. Store the raw version of the file in the home directory and add
 ``(load-file "~/.doconce-mode.el")`` to the ``.emacs`` file.
@@ -162,7 +162,9 @@ are also possible: the text::
 
         `color{red}{two red words}`
 
-becomes <font color="red">two red words</font>.
+becomes **two red words**.
+(But colors do not work in format rst).
+
 Quotations appear inside double backticks and double single quotes::
 
         This is a sentence with ``words to be quoted''.
@@ -187,6 +189,8 @@ Non-breaking space is inserted using the tilde character as in LaTeX::
 
 A horizontal rule for separating content vertically, like this:
 
+---------
+
 is typeset as four or more hyphens on a single line::
 
         ---------
@@ -203,6 +207,14 @@ This text is in the rst rendered as
 The em-dash is used - without spaces - as alternative to hyphen with
 space around in sentences---this way, or in quotes:
 *Premature optimization is the root of all evil.*--- Donald Knuth.
+
+An ampersand, as in Guns & Roses or Texas A&M, is written as a
+plain ``&`` *with space(s) on both sides*. Single upper case letters on each
+side of ``&``, as in ``Texas A & M``, remove the spaces and result in
+Texas A&M, while words on both sides of ``&``, as in ``Guns & Roses``,
+preserve the spaces: Guns & Roses. Failing to have spaces before and
+after ``&`` will result in wrong typesetting of the ampersand in the ``html``,
+``latex``, and ``pdflatex`` formats.
 
 Lists
 -----
@@ -328,8 +340,8 @@ which is rendered as
 
 ..
 
-    Some running text. <font color="red">(**hpl 1**: There must be a space after the colon,
-    but the running text can occupy multiple lines.</font>)
+    Some running text. **(**hpl 1**: There must be a space after the colon,
+    but the running text can occupy multiple lines.**)
 
 
 
@@ -384,11 +396,11 @@ which in the rst output format results in
 
 ..
 
-    Firstcolor{red}{(**add 2**: ,}) consider <font color="red">(**edit 3**: a quantity -> the flux</font>)
-    <font color="red">(**del 4**: Q. Without loss of generality,
-    we assume</font>) Q>0. There are threecolor{red}{(**del 5**: ,}) fundamentalcolor{red}{(**del 6**: , basic})
-    <font color="red">(**edit 7**: property -> properties</font>) of Q. <font color="red">(**add 8**: These are not
-    important for the following discussion.</font>)
+    Firstcolor{red}{(**add 2**: ,}) consider **(**edit 3**: a quantity -> the flux**)
+    **(**del 4**: Q. Without loss of generality,
+    we assume**) Q>0. There are threecolor{red}{(**del 5**: ,}) fundamentalcolor{red}{(**del 6**: , basic})
+    **(**edit 7**: property -> properties**) of Q. **(**add 8**: These are not
+    important for the following discussion.**)
 
 
 
@@ -449,24 +461,26 @@ Computer code can also be copied from a file::
          @@@CODE doconce_program.sh  envir=shpro fromto: name=@
 
 The ``@@@CODE`` identifier must appear at the very beginning of the line.
-The first specification copies the complete file ``doconce_program.sh``.
-The second specification copies from the first line matching the *regular
-expression* ``doconce clean`` up to, but not including the line
+The first line copies the complete file ``doconce_program.sh``.
+The second line copies from the first line matching the *regular
+expression* ``doconce clean`` up to, but not including, the line
 matching the *regular expression* ``^doconce split_rst``.
-The third specification behaves as the second, but the line matching
-the first regular expression is not copied (aimed at copying
-text between begin-end comment pair in the file).
+The third line behaves as the second, but the line matching
+the first regular expression is not copied (this construction often
+used for copying text between begin-end comment pair in the file).
 
 The copied lines from file are in this example put inside ``!bc shpro``
 and ``!ec`` directives, if a complete file is copied, while the
 directives become ``!bc shcod`` and ``!ec`` when a code snippet is copied
 from file. In general, for a filename extension ``.X``, the environment
 becomes ``!bc Xpro`` or ``!bc Xcod`` for a complete program or snippet,
-respectively. The enivorments (``Xcod`` and ``Xpro``) are only active
-for ``latex``, ``pdflatex``, html`, and ``sphinx`` outout.
-The fourth specification above specifies the code environment
-explicitly such that the becomes ``shpro`` even if we copy a part
-of the file (here from ``name=`` until the end of the file).
+respectively. The enivorments (``Xcod`` and ``Xpro``) are only active for
+``latex``, ``pdflatex``, html`, and ``sphinx`` outout.  The fourth line
+above specifies the code environment explicitly (``envir=shpro``) such
+that it indicates a complete shell program (``shpro``) even if we copy a
+part of the file (here from ``name=`` until the end of the file).
+Copying a part will by default lead to ``!bc shcod``, which indicates a
+code snippet that normally needs more code to run properly.
 
 Important warnings:
 
@@ -557,7 +571,9 @@ labels in ``align`` environments work well.)
    one plot per figure (combine them into one using ``doconce combine_images``),
    example environments (use subsection or subsubsection instead),
    algorithms environments (see *Typesetting of Algorithms* in the DocOnce
-   manual), code listings in figures (use just inline blocks).
+   manual), newcommands outside mathematics (use Mako variables or functions
+   instead), code listings in figures (use just inline blocks), to mention
+   some.
    
    However, one can use preprocessor if-tests on
    the format (typically ``#if FORMAT in ("latex", "pdflatex")``) to
@@ -580,7 +596,9 @@ those in ``newcommands_replace.tex`` will be replaced by their full
 LaTeX code. This conventions helps make readable documents in formats
 without LaTeX support. For ``html``, ``sphinx``, ``latex``, ``pdflatex``,
 ``mwiki``, ``ipynb``, and ``pandoc``, the mathematics in newcommands is
-rendered nicely anyway.
+rendered nicely anyway. If you desire ``newcommand`` outside LaTeX
+mathematics, simply use a Mako variable or a Mako function (which
+will be much more flexible and powerful).
 
 Hyperlinks
 ----------
@@ -664,6 +682,7 @@ Tables
 The table in the section `Section Types`_ was written with this
 syntax::
 
+        
         |----------------c--------|------------------c--------------------|
         |      Section type       |        Syntax                         |
         |----------------l--------|------------------l--------------------|
@@ -673,6 +692,7 @@ syntax::
         | subsubsection           | `=== Heading ===`            (3 `=`)  |
         | paragraph               | `__Heading.__`               (2 `_`)  |
         |-----------------------------------------------------------------|
+        
 
 Note that
 
@@ -745,7 +765,7 @@ by comma::
 
 The bibliography is specified by a line ``BIBFILE: papers.pub``,
 where ``papers.pub`` is a publication database in the
-`Publish <https://bitbucket.org/logg/publish>`_ format.
+`Publish <https://bitbucket.org/logg/publish>`__ format.
 BibTeX ``.bib`` files can easily be combined to a Publish database
 (which DocOnce needs to create bibliographies in other formats
 than LaTeX).
@@ -858,7 +878,7 @@ list of capabilities::
         
         # split a sphinx/rst file into parts
         doconce format sphinx complete_file
-        doconce split_rst complete_file        # !split delimiters
+        doconce split_rst complete_file        # !split specifies the splitting points
         doconce sphinx_dir complete_file
         python automake_sphinx.py
         
@@ -1143,7 +1163,7 @@ constructions::
         # #endif
 
 With the ``mako`` preprocessor the if-else tests have slightly different syntax.
-An `example document <http://hplgit.github.com/bioinf-py/>`_ contains
+An `example document <http://hplgit.github.com/bioinf-py/>`__ contains
 some illustrations on how to utilize ``mako`` (clone the GitHub project and
 examine the DocOnce source and the ``doc/src/make.sh`` script).
 
