@@ -8,7 +8,7 @@ DocOnce Quick Reference
 =======================
 
 :Authors: Hans Petter Langtangen
-:Date: Aug 31, 2014
+:Date: Oct 1, 2014
 
 .. contents:: Table of Contents
    :depth: 2
@@ -69,26 +69,26 @@ Emacs. Store the raw version of the file in the home directory and add
 Besides syntax highlighting of DocOnce documents, this Emacs mode
 provides a lot of shortcuts for setting up many elements in a document:
 
-==========================================  ==========================================  
-                Emacs key                                     Action                    
-==========================================  ==========================================  
-Ctrl+c f                                    figure                                      
-Ctrl+c v                                    movie/video                                 
-Ctrl+c h1                                   heading level 1 (section/h1)                
-Ctrl+c h2                                   heading level 2 (subsection/h2)             
-Ctrl+c h3                                   heading level 2 (subsection/h3)             
-Ctrl+c hp                                   heading for paragraph                       
-Ctrl+c me                                   math environment: ``!bt`` equation ``!et``  
-Ctrl+c ma                                   math environment: ``!bt`` align ``!et``     
-Ctrl+c ce                                   code environment: ``!bc`` code ``!ec``      
-Ctrl+c cf                                   code from file: ``@@@CODE``                 
-Ctrl+c table2                               table with 2 columns                        
-Ctrl+c table3                               table with 3 columns                        
-Ctrl+c table4                               table with 4 columns                        
-Ctrl+c exer                                 exercise outline                            
-Ctrl+c slide                                slide outline                               
-Ctrl+c help                                 print this table                            
-==========================================  ==========================================  
+=============  ==========================================  
+  Emacs key                      Action                    
+=============  ==========================================  
+Ctrl+c f       figure                                      
+Ctrl+c v       movie/video                                 
+Ctrl+c h1      heading level 1 (section/h1)                
+Ctrl+c h2      heading level 2 (subsection/h2)             
+Ctrl+c h3      heading level 2 (subsection/h3)             
+Ctrl+c hp      heading for paragraph                       
+Ctrl+c me      math environment: ``!bt`` equation ``!et``  
+Ctrl+c ma      math environment: ``!bt`` align ``!et``     
+Ctrl+c ce      code environment: ``!bc`` code ``!ec``      
+Ctrl+c cf      code from file: ``@@@CODE``                 
+Ctrl+c table2  table with 2 columns                        
+Ctrl+c table3  table with 3 columns                        
+Ctrl+c table4  table with 4 columns                        
+Ctrl+c exer    exercise outline                            
+Ctrl+c slide   slide outline                               
+Ctrl+c help    print this table                            
+=============  ==========================================  
 
 Title, Authors, and Date
 ------------------------
@@ -128,20 +128,20 @@ The table of contents is removed by writing ``TOC: off``.
 Section Types
 -------------
 
-===============================================  ===============================================  
-                  Section type                                        Syntax                      
-===============================================  ===============================================  
-chapter                                          ``========= Heading ========`` (9 ``=``)         
-section                                          ``======= Heading =======``    (7 ``=``)         
-subsection                                       ``===== Heading =====``        (5 ``=``)         
-subsubsection                                    ``=== Heading ===``            (3 ``=``)         
-paragraph                                        ``__Heading.__``               (2 ``_``)         
-abstract                                         ``__Abstract.__`` Running text...                
-appendix                                         ``======= Appendix: heading =======`` (7 ``=``)  
-appendix                                         ``===== Appendix: heading =====`` (5 ``=``)      
-exercise                                         ``======= Exercise: heading =======`` (7 ``=``)  
-exercise                                         ``===== Exercise: heading =====`` (5 ``=``)      
-===============================================  ===============================================  
+=============  ===============================================  
+ Section type                       Syntax                      
+=============  ===============================================  
+chapter        ``========= Heading ========`` (9 ``=``)         
+section        ``======= Heading =======``    (7 ``=``)         
+subsection     ``===== Heading =====``        (5 ``=``)         
+subsubsection  ``=== Heading ===``            (3 ``=``)         
+paragraph      ``__Heading.__``               (2 ``_``)         
+abstract       ``__Abstract.__`` Running text...                
+appendix       ``======= Appendix: heading =======`` (7 ``=``)  
+appendix       ``===== Appendix: heading =====`` (5 ``=``)      
+exercise       ``======= Exercise: heading =======`` (7 ``=``)  
+exercise       ``===== Exercise: heading =====`` (5 ``=``)      
+=============  ===============================================  
 
 Note that abstracts are recognized by starting with ``__Abstract.__`` or
 ``__Summary.__`` at the beginning of a line and ending with three or
@@ -216,6 +216,13 @@ preserve the spaces: Guns & Roses. Failing to have spaces before and
 after ``&`` will result in wrong typesetting of the ampersand in the ``html``,
 ``latex``, and ``pdflatex`` formats.
 
+Emojis, as defined in `<http://www.emoji-cheat-sheet.com>`_, can be
+inserted in the text, as (e.g.) ``:dizzy_face:`` with blank or newline
+before or after. Only the ``pdflatex`` and ``html`` output formats translates
+emoji specifications to images, while all other formats leaves the
+textual specification in the document. The command-line option
+``--no_emoji`` removes all emojis from the output document.
+
 Lists
 -----
 
@@ -230,10 +237,14 @@ by a keyword and a colon::
          * item1
          * item2
           * subitem1 of item2
-          * subitem2 of item2
+          * subitem2 of item2,
+            second line of subitem2
          * item3
         
-        Note that sublists are consistently indented by one or more blanks..
+        Note that sublists are consistently indented by one or more blanks as
+        shown: bullets must exactly match and continuation lines must start
+        right below the line above.
+        
         Here is an enumeration list:
         
          o item1
@@ -268,7 +279,10 @@ Here is a bullet list:
 
  * item3
 
-Note that sublists are indented.
+Note that sublists are consistently indented by one or more blanks as
+shown: bullets must exactly match and continuation lines must start
+right below the line above.
+
 Here is an enumeration list:
 
 1. item1
