@@ -1,6 +1,6 @@
 % DocOnce Description
 % **Hans Petter Langtangen** at Center for Biomedical Computing, Simula Research Laboratory and Department of Informatics, University of Oslo
-% Oct 2, 2014
+% Oct 26, 2014
 
 <!-- lines beginning with # are doconce comment lines -->
 <!-- (documents can also have mako comment lines) -->
@@ -147,6 +147,13 @@ The three most common formats can be found on the web:
 [Sphinx](http://hplgit.github.io/doconce/doc/pub/tutorial/html/index.html),
 and
 [PDF](http://hplgit.github.io/doconce/doc/pub/tutorial/tutorial.pdf).
+
+*This guide is for the experience DocOnce writer.* 
+Do not read the detailed descriptions of DocOnce syntax that follows
+(this is a manual!) before you have read the tutorial and played
+a little around with a simple document.
+
+
 
 <!-- The DocOnce format introduces four constructs to markup text: -->
 <!-- lists, special lines, inline tags, and environments. -->
@@ -2028,6 +2035,8 @@ preprocessor and an if-else block with a variable that is undefined
 <!-- !split -->
 ### Tables
 
+#### Basic Syntax
+
 A table like
 
 
@@ -2043,50 +2052,85 @@ is built up of pipe symbols and dashes:
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-  |--------------------------------|
-  |time  | velocity | acceleration |
-  |--------------------------------|
-  | 0.0  | 1.4186   | -5.01        |
-  | 2.0  | 1.376512 | 11.919       |
-  | 4.0  | 1.1E+1   | 14.717624    |
-  |--------------------------------|
+|--------------------------------|
+|time  | velocity | acceleration |
+|--------------------------------|
+| 0.0  | 1.4186   | -5.01        |
+| 2.0  | 1.376512 | 11.919       |
+| 4.0  | 1.1E+1   | 14.717624    |
+|--------------------------------|
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The pipes and column values do not need to be aligned (but why write
-the DocOnce source in an ugly way?). In the line below the heading,
-one can insert the characters `c`, `r`, or `l` to specify the
-alignment of the columns (centered, right, or left, respectively).
-Similar character can be inserted in the line above the header to
-algn the headings. Pipes `|` can also be inserted to indicate
-vertical rules in LaTeX tables (they are ignored for other formats).
-An example of centered headings (which is default anyway), first
-column left-adjusted and the others right-adjusted looks like
+ * The pipes and column values do not need to be aligned (but why write
+   the DocOnce source in an ugly way?).
+ * In the line below the heading,
+   one can insert the characters `c`, `r`, or `l` to specify the
+   alignment of the columns (centered, right, or left, respectively).
+ * Similar character can be inserted in the line above the header to
+   align the headings.
+ * There must be a blank line before and after the table
+
+Here is an example with centered headings (which is default anyway),
+and the numbers are
+left-adjusted in the first column and right-adjusted in the two others.
 
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-  |--c--------c-----------c--------|
-  |time  | velocity | acceleration |
-  |--l--------r-----------r--------|
-  | 0.0  | 1.4186   | -5.01        |
-  | 2.0  | 1.376512 | 11.919       |
-  | 4.0  | 1.1E+1   | 14.717624    |
-  |--------------------------------|
+|--c--------c-----------c--------|
+|time  | velocity | acceleration |
+|--l--------r-----------r--------|
+| 0.0  | 1.4186   | -5.01        |
+| 2.0  | 1.376512 | 11.919       |
+| 4.0  | 1.1E+1   | 14.717624    |
+|--------------------------------|
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Note that not all formats offer alignment of heading or entries
-in tables (`rst` and `sphinx` are examples). Also note that
-DocOnce tables are very simple: neither entries nor
-headings can span several columns or rows. When that functionality
-is needed, one can make use of the preprocessor and if-tests on
-the format and insert format-specific code for tables.
+Typeset result:
 
-The command-line option `--tables2csv` (to `doconce format`)
-makes DocOnce dump each table to CSV format in a file `table_X.csv`,
-where `X` is the table number. This feature makes it easy to
-load tables into spreadsheet programs for further analysis.
+
+time  velocity  acceleration  
+----  --------  ------------  
+0.0     1.4186         -5.01  
+2.0   1.376512        11.919  
+4.0     1.1E+1     14.717624  
+
+
+Pipes `|` can also be inserted to indicate
+vertical rules in LaTeX tables (they are ignored for other formats):
+
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+|--------------------------------|
+|time  | velocity | acceleration |
+|--l---|----r-----|-----r--------|
+| 0.0  | 1.4186   | -5.01        |
+| 2.0  | 1.376512 | 11.919       |
+| 4.0  | 1.1E+1   | 14.717624    |
+|--------------------------------|
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+*Notice.* 
+ * Not all formats offer alignment of heading or entries
+   in tables (`rst` and `sphinx` are examples).
+ * DocOnce tables are very simple: neither entries nor
+   headings can span several columns or rows. When that functionality
+   is needed, one can make use of the preprocessor and if-tests on
+   the format and insert format-specific code for tables.
+
+
+
+#### Tables to/from CSV Data Files
+
+The command-line option `--tables2csv` (to `doconce format`) makes
+DocOnce dump each table to CSV format in a file `table_X.csv`, where
+`X` is a generated table number. This feature makes it easy to load
+tables from DocOnce documents into spreadsheet programs for further
+analysis.
 
 Data in CSV format can be transformed to DocOnce table format
 by the `doconce csv2table` utility:
@@ -2122,15 +2166,22 @@ Running `doconce csv2table tmp.csv` creates the table
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-If this output is redirected to a file, say `mytable.do.txt`, one can
-easily include this file by `# #include "mytable.do.txt"` in the
-DocOnce source file.
+If the output from `doconce csv2table` is redirected to a file:
+
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Terminal> doconce csv2table data.csv > mytable.do.txt
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+one can easily include this file by `# #include "mytable.do.txt"` in the
+DocOnce source file. This is an efficient method for generating
+DocOnce tables directly from data.
 
 
 ### Lists
 
 An unordered bullet list makes use of the `*` as bullet sign
-and is consistently *indented* by some chosen spaces as follows
+and is *consistently indented* by some chosen spaces as follows
 
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -2206,6 +2257,17 @@ The result becomes
      of keyword2 (remember to indent properly
      if there are multiple
      lines)
+
+*No indentation - except in lists!* 
+DocOnce syntax is sensitive to whitespace!
+No lines should be indented, only lines belonging to lists.
+Indented lines may give strange output in some formats.
+Also note that extra whitespace after "item" indicators (`*`, `o`, or `-`)
+in lists may give strange behavior.
+
+
+
+
 
 <!-- !split -->
 ## Inline Tagging
@@ -3381,6 +3443,8 @@ which gets rendered as
 3.001 1.198
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+#### Typesetting Styles
+
 There may be an argument after the `!bc` tag to specify a certain
 environment (for `ptex2tex`, `doconce ptex2tex`, or Sphinx) for
 typesetting the verbatim code. For instance, `!bc dat` corresponds to
@@ -3497,9 +3561,12 @@ void myfunc(double* x, const double& myarr) {
 }
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-<!-- When showing copy from file in !bc envir, intent a character - otherwise -->
-<!-- ptex2tex is confused and starts copying. However, here (in make.sh) we use -->
+<!-- When showing @@@COPY from file in !bc envir, indent a character - otherwise -->
+<!-- ptex2tex is confused and starts copying. However, here we use -->
 <!-- doconce ptex2tex which does not have this problem. -->
+
+#### Copying Code from Source Files
+
 Computer code can be copied directly from a file, if desired. The syntax
 is then
 
@@ -3581,7 +3648,9 @@ directive above:
       return
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Note that the "to" line is not copied into the DocOnce file, but the
+#### The `fromto` and `from-to` directives
+
+Note that the "to" line is never copied into the DocOnce file, but the
 "from" line is. Sometimes it is convenient to also neglect the
 "from" line, a feature that is allowed by replacing `fromto:` by
 `from-to` ("from with minus"). This allows for copying very similar
@@ -3617,10 +3686,9 @@ With only `fromto:` this would be impossible.
 Remark for those familiar with `ptex2tex`: The from-to
 syntax is slightly different from that used in `ptex2tex`. When
 transforming DocOnce to LaTeX, one first transforms the document to a
-`.p.tex` file to be treated by `ptex2tex`. However, the `@@@CODE` line
-is interpreted by DocOnce and replaced by the mentioned
-pro or cod environment which are defined in the `ptex2tex` configuration
-file.
+`.p.tex` file to be treated by `ptex2tex` or `doconce ptex2tex`.
+However, note that the `@@@CODE` line
+is always interpreted by DocOnce first.
 
 Remark for those familiar with the `listings` package in LaTeX: the
 `listing` package can copy code from files, but snippets must be
@@ -3944,12 +4012,18 @@ marking different parts of the text
 
 
 
-The layout of admonitions depend on the format.
-In `rst` and `sphinx` one applies the native admonitions, but
-in `sphinx` the `automake_sphinx.py` script manipulates the HTML
-file to set a gray background for all admonitions.
-In `html` one has a command-line argument `--html_admon` that
-can be set to different styles:
+
+The layout of admonitions depend on the format.  In the `rst` and
+`sphinx` formats one applies the native admonitions, but in `sphinx`
+the `automake_sphinx.py` script manipulates the HTML file to set a
+gray background for all admonitions.  In `html`, `latex` and
+`pdflatex` there is quite some functionality to control the layout of
+admonitions.
+
+#### Layout of admonitions in HTML
+
+The command-line argument `--html_admon` sets the admonition style
+for the `html` format:
 
  * `--html_admon=gray` for
    icons with gray background and small font,
@@ -3960,6 +4034,13 @@ can be set to different styles:
    as backgrounds for the different admonitions,
  * `--html_admon=lyx`
    gives a white background and small icons,
+ * `--html_admon=bootstrap_alert` gives the common colored admonition
+   boxes associated with the Bootstrap HTML styles (only effective
+   if `--html_style=boots*`),
+ * `--html_admon=bootstrap_panel` applies the panel construction
+   in Bootstrap to make admonition boxes with (normally) white background
+   but a colored background for the title (only effective
+   if `--html_style=boots*`),
  * `--html_admon=paragraph` results in a simple paragraph with the
    admon title as heading.
 
@@ -3970,13 +4051,12 @@ for the `apricot`, `yellow`, and `gray` styles.
 
 Some recommended combinations for admonitions in HTML are
 
- * `--html_style=blueish2`, `--html_admon=yellow`, `--pygments_html_style=none` or `--pygments_html_style=default`
  * `--html_style=bloodish`, `--html_admon=gray`, `--pygments_html_style=none` or
    `--pygments_html_style=default`
+ * `--html_style=blueish2`, `--html_admon=yellow`, `--pygments_html_style=none` or `--pygments_html_style=default`
  * `--html_style=boots*`, `--html_admon=bootstrap_alert` or `--html_admon=bootstrap_panel`
 
-The `--html_admon` style has no effect for the vagrant style template
-in `bundled/html_styles/style_vagrant`.
+#### Layout of admonitions in LaTeX
 
 In `latex` and `pdflatex`, the type of admonition style is set by
 the command-line option `--latex_admon=`.
@@ -3984,11 +4064,12 @@ Several values are available:
 
  * `paragraph` is the simplest type of admonition and typeset
    as plain text with an optional paragraph heading.
- * `colors1` (inspired by the NumPy User Guide) applies different colors for
+ * `colors1` (inspired by the original NumPy User Guide in LaTeX/PDF)
+   applies different colors for
    the different admons with an embedded icon.
  * `colors2` is like `colors1` but the text is wrapped around the icon.
- * `mdfbox` is the default and gives rounded (gray) boxes with a potential
-   title and no icon (using the very flexible `mdframed` packaged in LaTeX)
+ * `mdfbox` is the default and gives rounded white boxes with a potential
+   title and no icon (using the very flexible `mdframed` packaged in LaTeX).
  * `graybox2` has square corners, gray background, and is narrower
    than `mdfbox`. One special feature of `graybox2` is the summary
    admon, which has a different look with horizontal rules only,
@@ -4004,8 +4085,54 @@ There is also an option `--latex_admon_color=...` that can be used
 to override the default color. Values are either saturated colors
 like `gray!10` or an RGB tuple `0.95,0.91,0.97`. The chosen color
 replaces all default colors for all admon styles except `paragraph`.
-For example, an oval white box is produced by `--latex_admon=mdfbox`
-and `--latex_admon_color=white`.
+For example, an oval gray box is produced by `--latex_admon=mdfbox`
+and `'--latex_admon_color=gray!10'` (note the quotes: they are necessary
+to avoid a Bash error due to the exclamation mark in the color
+specification).
+
+The `mdfbox` admonition styles has boxes with many possibilities for
+customization by editing the `.tex` file. For example, `linecolor`
+sets the color of the frame border and `frametitlebackgroundcolor`
+sets the background color of the title area. A dark blue frame and
+a light blue background for the title is produced by this automatic
+edit:
+
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+doconce replace 'linecolor=black,' 'linecolor=darkblue,' mydoc.tex
+doconce subst 'frametitlebackgroundcolor=.*?,' 'frametitlebackgroundcolor=blue!5 mydoc.tex
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Admonition titles without a period, exclamation mark, or colon at the end
+will by default get a period at the end. For some LaTeX admonitions
+(e.g., `mdfbox`), it may be natural to view the title with a heading
+*without* any period. The command-line option `--latex_admon_title_no_period`
+avoids appending a period.
+
+#### LaTeX code environments inside admonitions
+
+Sometimes one sets a special background color in the admonitions, and
+colored code blocks, which look fine in the running text, may then
+have inappropriate colors inside admonitions. The option
+`--latex_admon_envir_map=...` is used to map an environment (usually
+for code) to a new style inside admonitions. Specifying a number,
+say 2, as in `--latex_admon_envir_map=2`, appends the number
+to all environments inside admonitions, so `!bc pycod` becomes
+effectively `!bc pycod2`.
+One can then in `doconce ptex2tex` (or in the `ptex2tex` configuration
+file) specify the typesetting
+of the `pycod2` environment.
+Otherwise the specification must be a mapping for each envir
+that should be changed inside the admons:
+
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+--latex_admon_envir_map=pycod-pycod_yellow,fpro-fpro2
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+i.e., a from-to, from-to type of syntax. In this particular example,
+the `!bc pycod` environment becomes `!bc pycod_yellow` and
+`!bc fpro` becomes `!bc fpro2` inside admonitions.
 
 #### The Box Environment
 
@@ -4466,12 +4593,12 @@ in individual files like `split_rst` and `split_html` do.
 <!-- !split -->
 ## Writing Slides
 
-It is a fast procedure to make slides from large amounts of DocOnce
-text, in particular for condensing running material for teaching or
-just providing the slide set as an overview or study guide.
-The slides can either be ordinary, separate slides - or just
-a document with much briefer text and emphasis on bullet lists,
-figures, mathematical formulas, admonitions, and little text.
+It is a potentially fast procedure to make slides from large amounts
+of DocOnce text, in particular for condensing running material for
+teaching or just providing the slide set as an overview or study
+guide.  The slides can either be ordinary, separate slides - or just a
+document with much briefer text and emphasis on bullet lists, figures,
+mathematical formulas, admonitions, and little text.
 
 Points to consider (just sketches...):
 
@@ -4505,12 +4632,17 @@ considerably from ordinary running text. Some guidelines on
 the elements within each slide are necessary to produce effective
 slide sets:
 
+ * Use a section heading (7 `=`) for dividing a presentation into parts.
+   There can be text of figure(s) after the heading to illustrate
+   the part.
  * Use a subsection heading as slide heading (5 `=`).
  * Limit the amount of running text (as always).
  * Limit the amount of material so it fits within a slide
    (inspect slides visually to move or delete content - just
    an extra `!split` and a new heading is enough to make a new
    slide).
+ * Use the `pop` environment to pop up list items or blocks
+   one by one.
  * Use the `slidecell` environment (see below) to create
    a grid of slide cells (makes it easy to move figures and
    bullet lists or text around).
@@ -4520,7 +4652,165 @@ slide sets:
 
 DocOnce can generate two types of slides: HTML5+CSS3 type of
 slides to be presented through a web browser, and classical
-LaTeX Beamer slides.
+LaTeX Beamer slides. A [comprehensive demo](http://hplgit.github.io/doconce/doc/pub/slides/demo/index.html) shows the range of possibile
+layouts.
+
+### Slide Elements
+
+#### Title page
+
+Here is a typical title page:
+
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+TITLE: On Something Interesting
+AUTHOR: O. Nordmann at Seg. Fault Ltd. & D. Bug Inc.
+AUTHOR: John Doe Email: john.doe@mail.com at Progress Ltd.
+AUTHOR: Chan Siu Ming at Progress Ltd & Moon University
+DATE: today
+
+FIGURE: [fig/logo, width=300 frac=0.3]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+#### Parts Page
+
+Parts of the presentation are divided by section headings. Here
+we also add some keywords in a bullet list on the left and a
+figure on the right. The `!bslidecell XY f` command starts the
+definition of a cell in a grid of cells in the slide. The `XY`
+part defines the coordinates of the cell, `00` is upper left,
+`01` is upper right. The `f` parameter specifies the fraction
+of the width occupied by this column of cells (can be left out,
+which results in columns of equal widths).
+
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+!split
+======= Problem setting and methods =======
+# Short title: Problem
+
+!bslidecell 00 0.4
+
+ * Scope
+ * Focus
+ * Approach
+
+!eslidecell
+
+!bslidecell 01 0.6
+FIGURE: [fig/method, width=600 frac=0.7]
+!eslidecell
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The `# Short title: ...` line can be used to define a short
+title for slide formats with navigation (where long titles are
+inappropriate), e.g., Beamer PDF slides.
+
+
+#### Standard bullet list page
+
+Bullet lists are typeset as usual in DocOnce:
+
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+!split
+===== Methods =====
+
+ * Slow:
+   * Pick-and-choose
+   * Foxtrot
+ * Fast:
+   * Quickstep
+   * MMST
+   * PQR
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Some prefer the bullet list or other contents of the slide to
+appear in a frame or Beamer block (potentially with shadows in
+some Beamer styles). This design is enabled by putting the
+contents inside the `block` environment:
+
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+!split
+===== Methods =====
+
+!bblock Methods are slow or fast:
+ * Slow:
+   * Pick-and-choose
+   * Foxtrot
+ * Fast:
+   * Quickstep
+   * MMST
+   * PQR
+!eblock
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The block title is optional.
+
+One can easily pop up one item at a time using `!bpop` and `!epop`:
+
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+!split
+===== Methods =====
+
+!bblock Methods are slow or fast:
+!bpop
+ * Slow:
+   * Pick-and-choose
+   * Foxtrot
+ * Fast:
+   * Quickstep
+   * MMST
+   * PQR
+!epop
+!eblock
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+#### Equations, movies, figures
+
+Standard DocOnce elements and formatting work in slides too:
+
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+!split
+===== Key formulas =====
+
+!bt
+\[ a = b \]
+!et
+
+FIGURE: [fig/a_eq_b, width=500 frac=0.4]
+
+MOVIE: [mov/animate_a_eq_b]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Here is another example on math and code:
+
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+!split
+===== Example =====
+
+!bblock Problem:
+Solve $ax+b=0$.
+!eblock
+
+!bblock Solution:
+$x=-b/a$
+!eblock
+
+!bblock Implementation:
+!bc pypro
+import sys
+a = float(sys.argv[1])
+b = float(sys.argv[2])
+x = -b/a
+print x
+!ec
+!eblock
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ### HTML5 Slides
 
@@ -4548,8 +4838,6 @@ Terminal> doconce slides_html myslides reveal \
 
 ### LaTeX Beamer Slides
 
-Not yet written...
-
 #### Themes
 
 Four themes come with DocOnce: `X_Y`, where `X` is `blue` or `red`
@@ -4558,9 +4846,29 @@ for simple layout and
 [`shadow`](http://hplgit.github.io/teamods/doconce/demo/demo_blue_shadow.pdf)
 for shadowed boxes and more visual structure in the slides.
 
-## Misc
+#### Pop of items and blocks
+
+The `!bpop` and `!epop` directives has the following effect in
+Beamer slides:
+
+ * If there is only one pop-up pair on the slide, individual list
+   items are popped one by one.
+ * There there are multiple pop-up pairs on the slide, each pair
+   is popped up as a block (making further use of `!bblock` look
+   like a "double" background block).
+
+#### Compilation
+
+The cycle is
+
+ * `doconce format pdflatex mydoc` for producing `mydoc.p.tex`
+ * `doconce ptex2tex` or `ptex2tex` for translating `mydoc.p.tex` to `mydoc.tex`
+ * `doconce slides_beamer mydoc.tex` to produce a Beamer version `mydoc.tex`
+ * standard pdfLaTeX compilation of `mydoc.tex`
 
 <!-- !split -->
+## Misc
+
 ### Missing Features
 
 DocOnce does not aim to support sophisticated typesetting, simply because
@@ -6648,7 +6956,7 @@ bootswatch_X, X=cerulean, cosmo, flatly, journal, lumen, readable,
 
 --html_code_style=...
 
-off, inherit, transparent: enable normal inline verbatim font
+on, off, inherit, transparent: enable normal inline verbatim font
 where foreground and background color is inherited from the
 surroundnings (e.g., to avoid the red Boostrap color).
 Default: on.
@@ -6656,7 +6964,7 @@ Default: on.
 
 --html_pre_style=...
 
-off, inherit, transparent: let code blocks inside <pre> tags have
+on, off, inherit, transparent: let code blocks inside <pre> tags have
 foreground and background color inherited from the surroundnings.
 Default: on.
 
@@ -6928,7 +7236,7 @@ colors2:
 like `colors1` but the text is wrapped around the icon,
 
 mdfbox:
-rounded gray boxes with a optional title and no icon (default),
+rounded boxes with a optional title and no icon (default),
 
 graybox2:
 box with square corners, gray background, and narrower
@@ -6945,6 +7253,8 @@ box yellow icons and a default light yellow background,
 
 paragraph:  plain paragraph with boldface heading.
 
+Note: the colors in mdfbox and other boxes can customized.
+
 
 
 --latex_admon_color=...
@@ -6953,23 +7263,37 @@ The color to be used as background in admonitions.
 Either rgb tuple or saturated color a la yellow!5:
   --latex_admon_color=0.1,0.1,0.4
  '--latex_admon_color=yellow!5'
-(note the quotes, needed for bash, in the latter example)
+Note the quotes, needed for bash, in the latter example.
+
+If --latex_admon=mdfbox, the background of the title and
+the color of the border of box can also be customized by
+direct editing. For example, a dark blue border and light
+blue title background is obtained by editing the .tex file as
+
+doconce replace 'linecolor=black,' 'linecolor=darkblue,' mydoc.tex
+doconce subst 'frametitlebackgroundcolor=.*?,' 'frametitlebackgroundcolor=blue!5,' mydoc.tex
 
 
 
 --latex_admon_title_no_period
 
-Do not add a period at the end of admon titles in LaTeX if
-it is missing.
+By default, a period is added to title admons that do not have a period, question mark, or similar. This option prevents adding a period such that the title acts like a heading.
 
 
 --latex_admon_envir_map=...
 
-Mapping of code envirs to new envir names inside admons
-(e.g., to get a different code typesetting inside admons).
-If a number, say 2, as in --latex_admon_envir_map=2,
-an envir like pycod gets the number appended:
-pycod2. Otherwise it must be a mapping for each envir:
+Mapping of code envirs to new envir names inside admons, e.g.,
+to get a different code typesetting inside admons. This is useful
+if admons have a special color and the color background of code
+blocks does not fit will with the color background inside admons.
+Then it is natural to use a different verbatim code style inside
+admons.
+If specifying a number, say 2, as in --latex_admon_envir_map=2,
+an envir like pycod gets the number appended: pycod2. One can
+then in doconce ptex2tex (or ptex2tex) specify the typesetting
+of pycod2 environments.
+Otherwise the specification must be a mapping for each envir
+that should be changed inside the admons:
 --latex_admon_envir_map=pycod-pycod_yellow,fpro-fpro2
 (from-to,from-to,... syntax).
 
@@ -7195,6 +7519,14 @@ Univ. of Oslo version of rst files for their Vortex system.
 --rst_mathjax
 
 Use raw HTML with MathJax for LaTeX mathematics in rst files.
+
+
+--sphinx_keep_splits
+
+Respect user's !split commands. Default: Override user's !split
+and insert new !split before all topmost sections. This is what
+makes sense in a Sphinx Table of Contents if one wants to split
+the document into multiple parts.
 
 
 --oneline_paragraphs

@@ -8,7 +8,7 @@ DocOnce Quick Reference
 =======================
 
 :Authors: Hans Petter Langtangen
-:Date: Oct 1, 2014
+:Date: Oct 18, 2014
 
 .. contents:: Table of Contents
    :depth: 2
@@ -310,6 +310,16 @@ And finally a description list:
 
  keyword3: 
    and its description may fit on one line
+
+
+.. admonition:: No indentation - except in lists
+
+   DocOnce syntax is sensitive to whitespace.
+   No lines should be indented, only lines belonging to lists.
+   Indented lines may give strange output in some formats.
+
+
+
 
 Comment lines
 -------------
@@ -714,6 +724,8 @@ Note that
 
  * Column data are separated by a vertical bar (pipe symbol).
 
+ * There must be a blank line before and after the table.
+
  * There may be horizontal rules, i.e., lines with dashes for
    indicating the heading and the end of the table, and these may
    contain characters 'c', 'l', or 'r' for how to align headings or
@@ -733,6 +745,14 @@ The command-line option ``--tables2csv`` (to ``doconce format``)
 makes DocOnce dump each table to CSV format in a file ``table_X.csv``,
 where ``X`` is the table number. This feature makes it easy to
 load tables into spreadsheet programs for further analysis.
+
+DocOnce tables can be efficiently made directly from data in CSV files::
+
+        Terminal> doconce csv2table mydata.csv > mydata_table.do.txt
+
+Now we can do ``# #include "mydata_table.do.txt"`` in the DocOnce
+source file or simply copy the table in ``mydata_table.do.txt``
+into the DocOnce file.
 
 Labels and References
 ---------------------
