@@ -8,7 +8,7 @@ DocOnce Description
 %%%%%%%%%%%%%%%%%%%
 
 :Authors: Hans Petter Langtangen
-:Date: Oct 26, 2014
+:Date: Nov 29, 2014
 
 .. lines beginning with # are doconce comment lines
 
@@ -3355,19 +3355,19 @@ environment, which is defined in the config file ``.ptex2tex.cfg``,
 while for Sphinx it defaults to the ``python`` environment).
 
 By default, ``pro`` is used for complete programs in Python, ``cod`` is
-for a code snippet in Python, while ``xcod`` and ``xpro`` implies computer
-language specific typesetting where ``x`` can be ``f`` for Fortran, ``c``
+for a code snippet in Python, while ``Xcod`` and ``Xpro`` imply computer
+language specific typesetting where ``X`` can be ``f`` for Fortran, ``c``
 for C, ``cpp`` for C++, ``sh`` for Unix shells, ``pl`` for Perl, ``m`` for
-Matlab, ``cy`` for Cython, ``r`` for Ruby, and ``py`` for Python.  The
+Matlab, ``cy`` for Cython, ``r`` for Ruby, ``js`` for JavaScript,
+``latex`` for LaTeX, ``html`` for HTML, and ``py`` for Python.  The
 argument ``sys`` means by default ``console`` for Sphinx and
 ``CodeTerminal`` (ptex2tex environent) for LaTeX. Other specifications
-are ``dat`` for a data file or print out, ``latex`` for LaTeX`, ``js`` for
-JavaScript, ``html`` for HTML, ``pyshell`` for plain interactive Python
+are ``dat`` for a data file or print out, ``pyshell`` for plain interactive Python
 shell sessions, and ``ipy`` for interactive IPython sessions (the latter
 does not introduce any environment in ``sphinx`` output, as interactive
 sessions are automatically recognized and handled in that format).
 (All these definitions of the arguments after ``!bc`` can be redefined
-in the ``.ptex2tex.cfg`` configuration file for ptex2tex/LaTeX and in
+in the ``.ptex2tex.cfg`` configuration file for ``ptex2tex`` and in
 the ``sphinx code-blocks`` comments for Sphinx, see below.)
 
 Since the config file for ``ptex2tex`` and command-line arguments for
@@ -3621,10 +3621,24 @@ The support of LaTeX mathematics varies among the formats:
 
 
 
-Going from DocOnce to MS Word is most easily done by outputting in
-the ``latex`` format and then using the Pandoc program to translate
-from LaTeX to MS Word (note that only a subset of LaTeX will be
-translated correctly).
+Going from DocOnce to MS Word is most easily done by outputting in the
+``latex`` format and then using the `Pandoc <http://johnmacfarlane.net/pandoc/>`__ or `latex2rtf <http://latex2rtf.sourceforge.net/>`__ programs to translate from LaTeX
+to MS Word. Note that only a subset of LaTeX will be translated
+correctly, and mathematics is notoriously difficult and unpredicatble.
+
+Conversion to ePub format can go via HTML and the `Calibre <http://calibre-ebook.com/>`__ tools. Also Pandoc can generate ePub.  The
+ePub3 format supports mathematics via MathML.  Some dicussions of this
+topic appear in `<http://tex.stackexchange.com/questions/1551/use-latex-to-produce-epub>`_. The
+`LaTeXML <http://dlmf.nist.gov/LaTeXML/>`__ program can convert LaTeX
+to XML and XHTML and can be a good starting point for further
+conversion to ePub, but the plain ``latexml`` fails miserably on LaTeX
+documents generated from DocOnce (the present manual to be precise).
+
+A converter to iBooks would be nice, but it is not feasible before
+iBooks documents get better support for LaTeX mathematics.
+The ``.iba`` files of iBooks documents can be renamed to ``.zip``,
+the file can be unzipped, and the XML code of iBooks documents
+are then available (see some `ideas <http://christian-fries.de/blog/files/2012-10-iBooks-Author-LaTeX.html>`__).
 
 Dealing with Mathematics in Formats without LaTeX Math Support
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -4485,7 +4499,7 @@ Writing Slides
 
 It is a potentially fast procedure to make slides from large amounts
 of DocOnce text, in particular for condensing running material for
-teaching or just providing the slide set as an overview or study
+lectures or just providing the slide set as an overview or study
 guide.  The slides can either be ordinary, separate slides - or just a
 document with much briefer text and emphasis on bullet lists, figures,
 mathematical formulas, admonitions, and little text.
@@ -4524,6 +4538,37 @@ Points to consider (just sketches...):
 Overview
 --------
 
+Slide Types
+~~~~~~~~~~~
+
+DocOnce can generate two types of slides: HTML5+CSS3 type of
+slides to be presented through a web browser, and classical
+LaTeX Beamer slides. A `comprehensive demo <http://hplgit.github.io/doconce/doc/pub/slides/demo/index.html>`__ shows the range of possibile
+layouts.
+
+The following specific types of output is supported:
+
+ * LaTeX:
+
+  * `Beamer slides <http://en.wikibooks.org/wiki/LaTeX/Presentations>`__
+
+ * HTML5:
+
+  * `reveal.js <http://lab.hakim.se/reveal-js/#/>`__
+
+  * `deck.js <http://imakewebthings.com/deck.js/>`__
+
+  * `CSSS <http://leaverou.github.io/CSSS/#intro>`__
+
+  * `dzslides <http://paulrouget.com/dzslides/>`__
+
+ * Markdown:
+
+  * `Remark <http://remarkjs.com/#1>`__
+
+Syntax
+~~~~~~
+
 Basically, DocOnce slides are ordinary DocOnce text with ``!split``
 inserted before each slide. Nevertheless, contents of slide differ
 considerably from ordinary running text. Some guidelines on
@@ -4553,11 +4598,6 @@ slide sets:
  * Adjust the size of figures (``width`` parameter for HTML,
    ``frac`` parameter for LaTeX Beamer) so they become effective
    on the slide.
-
-DocOnce can generate two types of slides: HTML5+CSS3 type of
-slides to be presented through a web browser, and classical
-LaTeX Beamer slides. A `comprehensive demo <http://hplgit.github.io/doconce/doc/pub/slides/demo/index.html>`__ shows the range of possibile
-layouts.
 
 Slide Elements
 --------------
@@ -4736,18 +4776,17 @@ for simple layout and
 `shadow <http://hplgit.github.io/teamods/doconce/demo/demo_blue_shadow.pdf>`__
 for shadowed boxes and more visual structure in the slides.
 
-Pop of items and blocks
-~~~~~~~~~~~~~~~~~~~~~~~
+Pop of list items and blocks
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The ``!bpop`` and ``!epop`` directives has the following effect in
+The ``!bpop`` and ``!epop`` directives have the following effect in
 Beamer slides:
 
- * If there is only one pop-up pair on the slide, individual list
-   items are popped one by one.
+ * If ``!bpop`` comes right before the beginning of a list, each list
+   item is popped up, one at a time.
 
- * There there are multiple pop-up pairs on the slide, each pair
-   is popped up as a block (making further use of ``!bblock`` look
-   like a "double" background block).
+ * Otherwise, the rest of the slide, or the text until the next ``!bpop``
+   pops up all at once.
 
 Compilation
 ~~~~~~~~~~~
@@ -5844,6 +5883,10 @@ Output in Pandoc's extended Markdown format results from::
 
         Terminal> doconce format pandoc mydoc
 
+or (equivalent)::
+
+        Terminal> doconce format markdown mydoc
+
 The name of the output file is ``mydoc.md``.
 From this format one can go to numerous other formats::
 
@@ -5867,32 +5910,6 @@ mathematics, and for this purpose one should use ``doconce md2html``::
         Terminal> doconce m2html mydoc
 
 The result ``mydoc.html`` can be viewed in a browser.
-
-Using Pandoc to go from LaTeX to MS Word or HTML
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Pandoc is useful to go from LaTeX mathematics to, e.g., HTML or MS
-Word.  There are two ways (experiment to find the best one for your
-document): ``doconce format pandoc`` and then translating using ``doconce
-md2latex`` (which runs ``pandoc``), or ``doconce format latex``, and then
-going from LaTeX to the desired format using ``pandoc``.
-Here is an example on the latter strategy::
-
-        Terminal> doconce format latex mydoc
-        Terminal> doconce ptex2tex mydoc
-        Terminal> doconce replace '\Verb!' '\verb!' mydoc.tex
-        Terminal> pandoc -f latex -t docx -o mydoc.docx mydoc.tex
-
-When we go through ``pandoc``, only single equations, ``align``, or ``align*``
-environments are well understood for output to HTML.
-
-Note that DocOnce applies the ``Verb`` macro from the ``fancyvrb`` package
-while ``pandoc`` only supports the standard ``verb`` construction for
-inline verbatim text.  Moreover, quite some additional ``doconce
-replace`` and ``doconce subst`` edits might be needed on the ``.mkd`` or
-``.tex`` files to successfully have mathematics that is well translated
-to MS Word.  Also when going to reStructuredText using Pandoc, it can
-be advantageous to go via LaTeX.
 
 Strict Markdown
 ~~~~~~~~~~~~~~~
@@ -5981,6 +5998,32 @@ The output file must be renamed such that it gets the extension ``.html``::
 The ``--bootstrap_bootwatch_theme=theme`` option is used to choose
 a `Bootswatch <http://bootswatch.com/>`__ theme whose names are
 found on the `Strapdown page <http://strapdownjs.com>`__.
+
+Using Pandoc to go from LaTeX to MS Word or HTML
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Pandoc is useful to go from LaTeX mathematics to, e.g., HTML or MS
+Word.  There are two ways (experiment to find the best one for your
+document): ``doconce format pandoc`` and then translating using ``doconce
+md2latex`` (which runs ``pandoc``), or ``doconce format latex``, and then
+going from LaTeX to the desired format using ``pandoc``.
+Here is an example on the latter strategy::
+
+        Terminal> doconce format latex mydoc
+        Terminal> doconce ptex2tex mydoc
+        Terminal> doconce replace '\Verb!' '\verb!' mydoc.tex
+        Terminal> pandoc -f latex -t docx -o mydoc.docx mydoc.tex
+
+When we go through ``pandoc``, only single equations, ``align``, or ``align*``
+environments are well understood for output to HTML.
+
+Note that DocOnce applies the ``Verb`` macro from the ``fancyvrb`` package
+while ``pandoc`` only supports the standard ``verb`` construction for
+inline verbatim text.  Moreover, quite some additional ``doconce
+replace`` and ``doconce subst`` edits might be needed on the ``.mkd`` or
+``.tex`` files to successfully have mathematics that is well translated
+to MS Word.  Also when going to reStructuredText using Pandoc, it can
+be advantageous to go via LaTeX.
 
 LaTeX
 -----
@@ -6721,6 +6764,20 @@ here for convenience::
         Do not abort the execution if syntax errors are found.
         
         
+        --verbose=...
+        
+        Write progress of intermediate steps if they take longer than X seconds.
+        0: X=15
+        1: X=5
+        2: 0.5
+        
+        
+        --syntax_check=...
+        
+        Values: on/off. Turns on/off fix of illegal constructions and the syntax check
+        (may be time consuming for large books).
+        
+        
         --skip_inline_comments
         
         Remove all inline comments of the form [ID: comment].
@@ -6812,7 +6869,7 @@ here for convenience::
         bootswatch_X, X=cerulean, cosmo, flatly, journal, lumen, readable,
                         simplex, spacelab, united, yeti
                         (dark:) amelia, cyborg, darkly, slate, spruce,
-                        superhero (demo: bootswatch.com
+                        superhero (demos at bootswatch.com)
         
         
         --html_code_style=...
@@ -7325,8 +7382,13 @@ here for convenience::
         Wrap Markdown output in HTML header/footer such that the
         output file (renamed as .html) can automatically be rendered as
         an HTML via strapdownjs.com technology. Combine with --github_md
-        for richer output. Styles are set with --bootwatch_theme=cyborg
+        for richer output. Styles are set with --bootswatch_theme=cyborg
         (for instance).
+        
+        
+        --bootswatch_theme=...
+        
+        Bootswatch theme for use with --strapdown option.
         
         
         --strict_markdown_output

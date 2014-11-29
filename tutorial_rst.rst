@@ -1,11 +1,11 @@
-.. Automatically generated reStructuredText file from Doconce source
+.. Automatically generated reStructuredText file from DocOnce source
    (https://github.com/hplgit/doconce/)
 
 DocOnce: Document Once, Include Anywhere
-========================================
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-:Author: Hans Petter Langtangen
-:Date: Jul 20, 2014
+:Authors: Hans Petter Langtangen
+:Date: Nov 29, 2014
 
  * When writing a note, report, manual, etc., do you find it difficult
    to choose the typesetting format? That is, to choose between plain
@@ -17,7 +17,7 @@ DocOnce: Document Once, Include Anywhere
 
  * Do you need to write documents in varying formats but find it
    difficult to remember all the typesetting details of various
-   formats like `LaTeX <http://refcards.com/docs/silvermanj/amslatex/LaTeXRefCard.v2.0.pdf>`_, `HTML <http://www.htmlcodetutorial.com/>`_, `reStructuredText <http://docutils.sourceforge.net/docs/ref/rst/restructuredtext.html>`_, `Sphinx <http://sphinx.pocoo.org/contents.html>`_, and `wiki <http://code.google.com/p/support/wiki/WikiSyntax>`_? Would it be convenient
+   formats like `LaTeX <http://refcards.com/docs/silvermanj/amslatex/LaTeXRefCard.v2.0.pdf>`__, `HTML <http://www.htmlcodetutorial.com/>`__, `reStructuredText <http://docutils.sourceforge.net/docs/ref/rst/restructuredtext.html>`__, `Sphinx <http://sphinx.pocoo.org/contents.html>`__, and `wiki <http://code.google.com/p/support/wiki/WikiSyntax>`__? Would it be convenient
    to generate the typesetting details of a particular format from a
    very simple text-like format with minimal tagging?
 
@@ -36,23 +36,23 @@ Some DocOnce Features
  * Same source can produce a variety of output formats.
    The following support LaTeX math and (pygmentized) code:
 
-  1. `traditional LaTeX B/W documents for printing <http://hplgit.github.com/teamods/writing_reports/_static/report_4printing.pdf>`_
+   * `traditional LaTeX B/W documents for printing <http://hplgit.github.com/teamods/writing_reports/_static/report_4printing.pdf>`__
 
-  2. `color LaTeX PDF documents <http://hplgit.github.com/teamods/writing_reports/_static/report.pdf>`_
+   * `color LaTeX PDF documents <http://hplgit.github.com/teamods/writing_reports/_static/report.pdf>`__
 
-  3. `color LaTeX PDF documents for viewing on small phones <http://hplgit.github.com/teamods/writing_reports/_static/report_4phone.pdf>`_
+   * `color LaTeX PDF documents for viewing on small phones <http://hplgit.github.com/teamods/writing_reports/_static/report_4phone.pdf>`__
 
-  4. `Sphinx HTML documents with 20+ different designs <http://hplgit.github.com/teamods/writing_reports/_static/sphinx-fenics_minimal/report.html>`_
+   * `Sphinx HTML documents with 20+ different designs <http://hplgit.github.com/teamods/writing_reports/_static/sphinx-fenics_minimal/report.html>`__
 
-  5. `Plain HTML <http://hplgit.github.com/teamods/writing_reports/_static/report.html>`_ or with a `template <http://hplgit.github.com/teamods/writing_reports/_static/report_vagrant.html>`_ or `another template <http://hplgit.github.com/teamods/writing_reports/_static/report_github_minimal.html>`_ or `solarized <http://hplgit.github.com/teamods/writing_reports/_static/report_solarized.html>`_
+   * `Plain HTML <http://hplgit.github.com/teamods/writing_reports/_static/report.html>`__ or with a `template <http://hplgit.github.com/teamods/writing_reports/_static/report_vagrant.html>`__ or `another template <http://hplgit.github.com/teamods/writing_reports/_static/report_github_minimal.html>`__ or `solarized <http://hplgit.github.com/teamods/writing_reports/_static/report_solarized.html>`__
 
-  6. HTML for `Google <http://doconce-report-demo.blogspot.no/>`_ or `Wordpress <http://doconcereportdemo.wordpress.com/>`_ blog posts
+   * HTML for `Google <http://doconce-report-demo.blogspot.no/>`__ or `Wordpress <http://doconcereportdemo.wordpress.com/>`__ blog posts
 
-  7. `MediaWiki <http://doconcedemo.shoutwiki.com/wiki/DocOnce_demo_page>`_ (Wikipedia, Wikibooks, etc)
+   * `MediaWiki <http://doconcedemo.shoutwiki.com/wiki/DocOnce_demo_page>`__ (Wikipedia, Wikibooks, etc)
 
-  8. Markdown
+   * Markdown
 
-  9. IPython notebook
+   * IPython notebook
 
    Other formats include plain untagged text (for email),
    Creole wiki (for Bitbucket wikis), Google wiki (for Googlecode),
@@ -78,7 +78,8 @@ Some DocOnce Features
 What Does DocOnce Look Like?
 ============================
 
-DocOnce text looks like ordinary text (much like Markdown), but there
+DocOnce text looks like ordinary text (much like Markdown [#markdown-input]_),
+but there
 are some almost invisible text constructions that allow you to control
 the formating. Here are some examples.
 
@@ -128,6 +129,11 @@ the formating. Here are some examples.
     included. With Mako a single text can output its program examples
     in two or more languages.
 
+.. [#markdown-input] In fact, DocOnce allows basic
+   `GitHub/extended Markdown syntax <https://guides.github.com/features/mastering-markdown/>`__ as input. This is attractive for newcomers from Markdown or
+   writers who also write Markdown documents (or uses Markdown frequently at
+   GitHub).
+
 What Can DocOnce Be Used For?
 -----------------------------
 
@@ -161,17 +167,25 @@ Here is an example of some simple text written in the DocOnce format::
         ===== A Subsection with Sample Text =====
         label{my:first:sec}
         
-        Ordinary text looks like ordinary text, and the tags used for
-        _boldface_ words, *emphasized* words, and `computer` words look
-        natural in plain text.  Quotations appear inside double backticks
-        and double single quotes, as in ``this example''.
+        Ordinary text looks like ordinary text, but must always start at the
+        beginning of lines. Tags used for _boldface_ words, *emphasized*
+        words, and `computer` words look natural in plain text.  Quotations
+        appear inside double backticks and double single quotes, as in ``this
+        example''.
+        
+        Below the section title we have a *label*, which can be used to
+        refer to Section ref{my:first:sec}.
+        References to equations, such as (ref{myeq1}), work in the same
+        LaTeX-inspired way.
         
         Lists are typeset as you would do in email,
         
           * item 1
-          * item 2
+          * item 2,
+            perhaps with a 2nd line
           * item 3
         
+        Note the consistent use of indentation (as in Python programming!).
         Lists can also have automatically numbered items instead of bullets,
         
           o item 1
@@ -186,11 +200,6 @@ Here is an example of some simple text written in the DocOnce format::
         generated from DocOnce, the URLs of links appear as footnotes.
         With screen output, all links are clickable hyperlinks, except in
         the plain text format which does not support hyperlinks.
-        
-        References to sections may use logical names as labels (e.g., a
-        "label" command right after the section title), as in the reference to
-        Section ref{my:first:sec}. References to equations such as
-        (ref{myeq1}) work in the same way.
         
         __Inline comments.__
         DocOnce also allows inline comments of the form [name: comment] (with
@@ -230,18 +239,27 @@ heading, and 3 a subsubsection heading.
 A Subsection with Sample Text
 -----------------------------
 
-Ordinary text looks like ordinary text, and the tags used for
-**boldface** words, *emphasized* words, and ``computer`` words look
-natural in plain text.  Quotations appear inside double backticks
-and double single quotes, as in "this example".
+Ordinary text looks like ordinary text, but must always start at the
+beginning of lines. Tags used for **boldface** words, *emphasized*
+words, and ``computer`` words look natural in plain text.  Quotations
+appear inside double backticks and double single quotes, as in "this
+example".
+
+Below the section title we have a *label*, which can be used to
+refer to the section `A Subsection with Sample Text`_.
+References to equations, such as Equation (myeq1), work in the same
+LaTeX-inspired way.
 
 Lists are typeset as you would do in an email,
 
   * item 1
 
-  * item 2
+  * item 2,
+    perhaps with a 2nd line
 
   * item 3
+
+Note the consistent use of indentation (as in Python programming!).
 
 Lists can also have numbered items instead of bullets, just use an ``o``
 (for ordered) instead of the asterisk:
@@ -254,7 +272,7 @@ Lists can also have numbered items instead of bullets, just use an ``o``
 
 **Hyperlinks.**
 Paragraph headings are surrounded by double underscores.
-URLs with a link word are possible, as in `hpl <http://folk.uio.no/hpl>`_.
+URLs with a link word are possible, as in `hpl <http://folk.uio.no/hpl>`__.
 If the word is URL, the URL itself becomes the link name,
 as in `<tutorial.do.txt>`_. DocOnce distinguishes between paper
 and screen output. In traditional paper output, in PDF generated from LaTeX
@@ -262,15 +280,9 @@ generated from DocOnce, the URLs of links appear as footnotes.
 With screen output, all links are clickable hyperlinks, except in
 the plain text format which does not support hyperlinks.
 
-**Cross-references.**
-References to sections may use logical names as labels (e.g., a
-"label" command right after the section title), as in the reference to
-the section `A Subsection with Sample Text`_. References to equations such as
-Equation (myeq1) work in the same way.
-
 **Inline comments.**
-DocOnce also allows inline comments such as <font color="red">(**hpl 1**: here I will make
-some remarks to the text</font>) for allowing authors to make notes. Inline
+DocOnce also allows inline comments such as **(**hpl 1**: here I will make
+some remarks to the text**) for allowing authors to make notes. Inline
 comments can be removed from the output by a command-line argument
 (see the section `From DocOnce to Other Formats`_ for an example). Ordinary comment
 lines start with ``#`` and are copied to comment lines in the
@@ -284,13 +296,13 @@ Adding a footnote [#footnote]_ is also possible.
 **Tables.**
 Tables are also written in the plain text way, e.g.,
 
-============  ============  ============  
-    time        velocity    acceleration  
-============  ============  ============  
-         0.0        1.4186         -5.01  
-         2.0      1.376512        11.919  
-         4.0        1.1E+1     14.717624  
-============  ============  ============  
+====  ========  ============  
+time  velocity  acceleration  
+====  ========  ============  
+ 0.0    1.4186         -5.01  
+ 2.0  1.376512        11.919  
+ 4.0    1.1E+1     14.717624  
+====  ========  ============  
 
 Mathematics and Computer Code
 -----------------------------
@@ -462,7 +474,7 @@ Here is an example::
 
 For further details on functionality and
 syntax we refer to the ``doc/manual/manual.do.txt`` file
-in the DocOnce source and a `Sphinx version <http://hplgit.github.io/doconce/doc/pub/manual/html/>`_ of this document.
+in the DocOnce source and a `Sphinx version <http://hplgit.github.io/doconce/doc/pub/manual/html/>`__ of this document.
 
 .. _doconce2formats:
 
@@ -584,7 +596,7 @@ future revisions.
 Demo of different formats
 -------------------------
 
-A simple scientific report is available in `a lot of different formats <http://hplgit.github.com/teamods/writing_reports/doconce_commands.html>`_.
+A simple scientific report is available in `a lot of different formats <http://hplgit.github.com/teamods/writing_reports/doconce_commands.html>`__.
 How to create the different formats is explained in more depth
 in the coming sections.
 
@@ -636,14 +648,19 @@ An external CSS file ``filename`` used by setting the command-line
 argument ``--css=filename``. There available built-in styles are
 specified as ``--html_style=name``, where ``name`` can be
 
- * ``solarized``: the famous `solarized <http://ethanschoonover.com/solarized>`_
+ * ``solarized``: the famous `solarized <http://ethanschoonover.com/solarized>`__
    style (yellowish),
 
  * ``blueish``: a simple style with blue headings (default),
 
  * ``blueish2``: a variant of *bluish*,
 
- * ``bloodish``: as ``bluish``, but dark read as color.
+ * ``bloodish``: as ``bluish``, but dark read as color,
+
+ * ``bootstrap*`` or ``bootswatch*`` in a lot of variants, see
+   ``doconce format --help`` for a list of all styles.
+
+There is a `comprehensive demonstration <http://hplgit.github.io/teamods/writing_reports/index.html>`__ of almost all available styles!
 
 Using ``--css=filename`` where ``filename`` is a non-existing file makes
 DocOnce write the built-in style to that file. Otherwise the HTML
@@ -660,7 +677,7 @@ described in a "separate document": "". That document describes how you your Doc
 HTML file can have any specified layout.
 
 The HTML file can be embedded in a template with your own tailored
-design, see a `tutorial <http://hplgit.github.io/doconce/doc/pub/tech_wrapper.htl>`_ on this topic. The template file must contain
+design, see a `tutorial <http://hplgit.github.io/doconce/doc/pub/tech_wrapper.htl>`__ on this topic. The template file must contain
 valid HTML code and can have three "slots": ``%(title)s`` for a title,
 ``%(date)s`` for a date, and ``%(main)s`` for the main body of text. The
 latter is the
@@ -678,9 +695,7 @@ to how you store the template files), and run::
         Terminal> doconce format html mydoc --html_template=mytemplate.html
 
 The template in ``style_vagrant`` also needs an extra option
-``--html_style=vagrant``. With this style, one has nice navigation buttons
-that are used if the document contains ``!split`` commands for splitting
-it into many pages.
+``--html_style=vagrant``.
 
 The HTML File Collection
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -730,8 +745,8 @@ allows extensive LaTeX mathematics via MathJax.
    text area in the blog post (just delete the HTML code that initially
    pops up in the text area). Make sure the input format is HTML.
 
-See a `simple blog example <http://doconce.blogspot.no>`_ and
-a `scientific report <http://doconce-report-demo.blogspot.no/>`_
+See a `simple blog example <http://doconce.blogspot.no>`__ and
+a `scientific report <http://doconce-report-demo.blogspot.no/>`__
 for demonstrations of blog posts at ``blogspot.no``.
 
 
@@ -773,7 +788,7 @@ for demonstrations of blog posts at ``blogspot.no``.
 
 .. `<http://weiqigao.blogspot.no/2013/03/enabling-mathjax-in-blogger.html>`_
 
-Blog posts at Google can also be published `automatically through email <http://support.google.com/blogger/bin/answer.py?hl=en&answer=41452>`_.
+Blog posts at Google can also be published `automatically through email <http://support.google.com/blogger/bin/answer.py?hl=en&answer=41452>`__.
 A Python program can send the contents of the HTML file
 to the blog site's email address using the packages  ``smtplib`` and ``email``.
 
@@ -782,8 +797,8 @@ but has very limited
 LaTeX support, basically only formulas. The ``--wordpress`` option to
 ``doconce`` modifies the HTML code such that all equations are typeset
 in a way that is acceptable to WordPress.
-Look at a `simple doconce example <http://doconce.wordpress.com>`_
-and a `scientific report <http://doconcereportdemo.wordpress.com/>`_
+Look at a `simple doconce example <http://doconce.wordpress.com>`__
+and a `scientific report <http://doconcereportdemo.wordpress.com/>`__
 to see blog posts with mathematics and code on WordPress.
 
 Speaking of WordPress, the related project `<http://pressbooks.com>`_ can take raw HTML code (from DocOnce, for
@@ -797,6 +812,10 @@ Output in Pandoc's extended Markdown format results from::
 
         Terminal> doconce format pandoc mydoc
 
+or (equivalent)::
+
+        Terminal> doconce format markdown mydoc
+
 The name of the output file is ``mydoc.md``.
 From this format one can go to numerous other formats::
 
@@ -806,7 +825,7 @@ Pandoc supports ``latex``, ``html``, ``odt`` (OpenOffice), ``docx`` (Microsoft
 Word), ``rtf``, ``texinfo``, to mention some. The ``-R`` option makes
 Pandoc pass raw HTML or LaTeX to the output format instead of ignoring it,
 while the ``--toc`` option generates a table of contents.
-See the `Pandoc documentation <http://johnmacfarlane.net/pandoc/README.html>`_
+See the `Pandoc documentation <http://johnmacfarlane.net/pandoc/README.html>`__
 for the many features of the ``pandoc`` program.
 
 Markdown to HTML conversion
@@ -821,32 +840,6 @@ mathematics, and for this purpose one should use ``doconce md2html``::
 
 The result ``mydoc.html`` can be viewed in a browser.
 
-Using Pandoc to go from LaTeX to MS Word or HTML
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Pandoc is useful to go from LaTeX mathematics to, e.g., HTML or MS
-Word.  There are two ways (experiment to find the best one for your
-document): ``doconce format pandoc`` and then translating using ``doconce
-md2latex`` (which runs ``pandoc``), or ``doconce format latex``, and then
-going from LaTeX to the desired format using ``pandoc``.
-Here is an example on the latter strategy::
-
-        Terminal> doconce format latex mydoc
-        Terminal> doconce ptex2tex mydoc
-        Terminal> doconce replace '\Verb!' '\verb!' mydoc.tex
-        Terminal> pandoc -f latex -t docx -o mydoc.docx mydoc.tex
-
-When we go through ``pandoc``, only single equations, ``align``, or ``align*``
-environments are well understood for output to HTML.
-
-Note that DocOnce applies the ``Verb`` macro from the ``fancyvrb`` package
-while ``pandoc`` only supports the standard ``verb`` construction for
-inline verbatim text.  Moreover, quite some additional ``doconce
-replace`` and ``doconce subst`` edits might be needed on the ``.mkd`` or
-``.tex`` files to successfully have mathematics that is well translated
-to MS Word.  Also when going to reStructuredText using Pandoc, it can
-be advantageous to go via LaTeX.
-
 Strict Markdown
 ~~~~~~~~~~~~~~~
 
@@ -857,8 +850,8 @@ syntax.
 GitHub-flavored Markdown
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
-Adding the command-line option ``github-md`` turns on the GutHub-flavored
-Markdown dialect, which is used for the issue tracker on `GitHub <http://github.com>`_. A special feature is the support of task lists:
+Adding the command-line option ``github-md`` turns on the
+`GutHub-flavored Markdown dialect <https://guides.github.com/features/mastering-markdown/>`__, which is used for the issue tracker on `GitHub <http://github.com>`__. A special feature is the support of task lists:
 unnumbered lists with ``[x]`` (task done) or ``[ ]`` (task not done).
 (Tables get typeset directly as HTML and the syntax for code highlighting
 is different from Pandoc extended Markdown.) Below is a typical
@@ -899,6 +892,7 @@ where one first quotes the issue and then provides an answer::
         |  `h(x)`  | Heaviside function.            | Formula ready. |
         |  `I(x)`  | Indicator function.            | Nothing done yet. |
         |---------------------------------------------------------------|
+        
 
 Say this text is stored in a file ``mycomments.do.txt``. Running::
 
@@ -920,7 +914,7 @@ strict Markdown, or GitHub-flavored Markdown).
 Strapdown rendering of Markdown text
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-`Strapdown <http://strapdownjs.com>`_ is a tool that can render Markdown
+`Strapdown <http://strapdownjs.com>`__ is a tool that can render Markdown
 text nicely in a web browser by just inserting an HTML header and
 footer in the Markdown file and load the file into a browser.
 The option ``--strapdown`` outputs the relevant header and footer.
@@ -931,8 +925,34 @@ The output file must be renamed such that it gets the extension ``.html``::
         Terminal> mv mydoc.md mydoc.html
 
 The ``--bootstrap_bootwatch_theme=theme`` option is used to choose
-a `Bootswatch <http://bootswatch.com/>`_ theme whose names are
-found on the `Strapdown page <http://strapdownjs.com>`_.
+a `Bootswatch <http://bootswatch.com/>`__ theme whose names are
+found on the `Strapdown page <http://strapdownjs.com>`__.
+
+Using Pandoc to go from LaTeX to MS Word or HTML
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Pandoc is useful to go from LaTeX mathematics to, e.g., HTML or MS
+Word.  There are two ways (experiment to find the best one for your
+document): ``doconce format pandoc`` and then translating using ``doconce
+md2latex`` (which runs ``pandoc``), or ``doconce format latex``, and then
+going from LaTeX to the desired format using ``pandoc``.
+Here is an example on the latter strategy::
+
+        Terminal> doconce format latex mydoc
+        Terminal> doconce ptex2tex mydoc
+        Terminal> doconce replace '\Verb!' '\verb!' mydoc.tex
+        Terminal> pandoc -f latex -t docx -o mydoc.docx mydoc.tex
+
+When we go through ``pandoc``, only single equations, ``align``, or ``align*``
+environments are well understood for output to HTML.
+
+Note that DocOnce applies the ``Verb`` macro from the ``fancyvrb`` package
+while ``pandoc`` only supports the standard ``verb`` construction for
+inline verbatim text.  Moreover, quite some additional ``doconce
+replace`` and ``doconce subst`` edits might be needed on the ``.mkd`` or
+``.tex`` files to successfully have mathematics that is well translated
+to MS Word.  Also when going to reStructuredText using Pandoc, it can
+be advantageous to go via LaTeX.
 
 LaTeX
 -----
@@ -949,7 +969,7 @@ LaTeX
 Making a LaTeX file ``mydoc.tex`` from ``mydoc.do.txt`` is done in two steps:
 1) compile the DocOnce source to the ``ptex2tex`` format, and 2) compile
 the ``ptex2tex`` format to standard LaTeX.
-The `ptex2tex <http://code.google.com/p/ptex2tex>`_ format can be
+The `ptex2tex <http://code.google.com/p/ptex2tex>`__ format can be
 viewed as an extended LaTeX. For DocOnce users, the ``ptex2tex`` format
 essentially means that the file consists of
 
@@ -1217,9 +1237,23 @@ From PDF to e-book formats
 
 PDF (as generated from LaTeX above) can be read on most devices today.
 However, for Kindle and other devices specialized for e-books you
-need to convert to their format. The `Calibre <http://calibre-ebook.com/>`_
+need to convert to their format. The `Calibre <http://calibre-ebook.com/>`__
 program can produce epub, mobi, and other e-book formats from PDF,
-see a `description <http://www.dedoimedo.com/computers/latex-lyx-e-books.html>`_.
+see a `description <http://www.dedoimedo.com/computers/latex-lyx-e-books.html>`__.
+
+Microsoft Word or LibreOffice
+-----------------------------
+
+Transforming DocOnce files to Word format is best done with the aid
+of ``pandoc``. A standard way is to first generate the Markdown format
+(``doconce format pandoc``) and then use ``pandoc`` to generate a ``.docx``
+file::
+
+        Terminal> doconce format pandoc mydoc
+        Terminal> pandoc -t docx -o mydoc.docx mydoc.md
+
+The transformation works well for simple text files, but LaTeX mathematics
+does not work.
 
 Plain ASCII Text
 ----------------
@@ -1538,9 +1572,9 @@ Wiki Formats
 ------------
 
 There are many different wiki formats, but DocOnce only supports three:
-`Googlecode wiki <http://code.google.com/p/support/wiki/WikiSyntax>`_,
-`MediaWiki <http://www.mediawiki.org/wiki/Help:Formatting>`_, and
-`Creole Wiki <http://www.wikicreole.org/wiki/Creole1.0>`_.
+`Googlecode wiki <http://code.google.com/p/support/wiki/WikiSyntax>`__,
+`MediaWiki <http://www.mediawiki.org/wiki/Help:Formatting>`__, and
+`Creole Wiki <http://www.wikicreole.org/wiki/Creole1.0>`__.
 These formats are called
 ``gwiki``, ``mwiki``, and ``cwiki``, respectively.
 Transformation from DocOnce to these formats is done by::
@@ -1550,17 +1584,17 @@ Transformation from DocOnce to these formats is done by::
         Terminal> doconce format cwiki mydoc.do.txt
 
 The produced MediaWiki can be tested in the `sandbox of
-wikibooks.org <http://en.wikibooks.org/wiki/Sandbox>`_. The format
+wikibooks.org <http://en.wikibooks.org/wiki/Sandbox>`__. The format
 works well with Wikipedia, Wikibooks, and
-`ShoutWiki <http://doconcedemo.shoutwiki.com/wiki/DocOnce_demo_page>`_,
+`ShoutWiki <http://doconcedemo.shoutwiki.com/wiki/DocOnce_demo_page>`__,
 but not always well elsewhere
-(see `this example <http://doconcedemo.jumpwiki.com/wiki/First_demo>`_).
+(see `this example <http://doconcedemo.jumpwiki.com/wiki/First_demo>`__).
 
 Large MediaWiki documents can be made with the
-`Book creator <http://en.wikipedia.org/w/index.php?title=Special:Book&bookcmd=book_creator>`_.
+`Book creator <http://en.wikipedia.org/w/index.php?title=Special:Book&bookcmd=book_creator>`__.
 From the MediaWiki format one can go to other formats with aid
-of `mwlib <http://pediapress.com/code/>`_. This means that one can
-easily use DocOnce to write `Wikibooks <http://en.wikibooks.org>`_
+of `mwlib <http://pediapress.com/code/>`__. This means that one can
+easily use DocOnce to write `Wikibooks <http://en.wikibooks.org>`__
 and publish these in PDF and MediaWiki format, while
 at the same time, the book can also be published as a
 standard LaTeX book, a Sphinx web document, or a collection of HTML files.
@@ -1593,7 +1627,7 @@ the DocOnce document to one of the accepted formats for Google Docs:
  * RTF: ``doconce format pandoc`` and then run ``pandoc`` to produce
    a ``.rtf`` file that can be uploaded to Google Drive and opened.
    Another possibility is to run ``doconce format latex`` and
-   then `latex2rtf <http://sourceforge.net/projects/latex2rtf>`_
+   then `latex2rtf <http://sourceforge.net/projects/latex2rtf>`__
    (the support of mathematics has gotten worse).
 
  * Plain text: ``doconce format plain``. Upload the ``.txt`` file
@@ -1606,7 +1640,7 @@ the DocOnce document to one of the accepted formats for Google Docs:
 This is not yet much tested. It remains to see how code becomes in
 Google Docs. Support for mathematics is probably impossible until
 Google Docs can import LaTeX files, but LaTeX mathematics can be embedded
-in Google Docs and the `googledoc2latex <http://code.google.com/p/googledoc2latex>`_ script can convert a Google document to LaTeX.
+in Google Docs and the `googledoc2latex <http://code.google.com/p/googledoc2latex>`__ script can convert a Google document to LaTeX.
 
 Tweaking the DocOnce Output
 ---------------------------
@@ -1622,6 +1656,735 @@ from DocOnce. It is then wise to run DocOnce and the editing commands
 from a script to automate all steps in going from DocOnce to the final
 format(s). The ``make.sh`` files in ``docs/manual`` and ``docs/tutorial``
 constitute comprehensive examples on how such scripts can be made.
+
+Options for the ``doconce`` commands
+====================================
+
+``doconce format`` command-line options
+---------------------------------------
+
+The transformation of a DocOnce source to various format is done with
+the ``doconce format`` command, which has *a lot* of command-line options.
+These are printed out by ``doconce format --help``. The output is listed
+here for convenience::
+
+        Terminal> doconce format --help
+        
+        doconce format X doconcefile
+        
+        where X can be any of the formats
+        html, latex, pdflatex, rst, sphinx, plain, gwiki, mwiki, cwiki,
+        pandoc, epytext.
+        
+        
+        --help
+        
+        Print all options to the doconce program.
+        
+        
+        --debug
+        
+        Write a debugging file _doconce_debugging.log with lots
+        of intermediate results
+        
+        
+        --no_abort
+        
+        Do not abort the execution if syntax errors are found.
+        
+        
+        --verbose=...
+        
+        Write progress of intermediate steps if they take longer than X seconds.
+        0: X=15
+        1: X=5
+        2: 0.5
+        
+        
+        --syntax_check=...
+        
+        Values: on/off. Turns on/off fix of illegal constructions and the syntax check
+        (may be time consuming for large books).
+        
+        
+        --skip_inline_comments
+        
+        Remove all inline comments of the form [ID: comment].
+        
+        
+        --encoding=...
+        
+        Specify encoding (e.g., latin1 or utf-8).
+        
+        
+        --no_mako
+        
+        Do not run the Mako preprocessor program.
+        
+        
+        --no_preprocess
+        
+        Do not run the Preprocess preprocessor program.
+        
+        
+        --mako_strict_undefined
+        
+        Make Mako report on undefined variables.
+        
+        
+        --no_header_footer
+        
+        Do not include header and footer in (LaTeX and HTML) documents.
+        
+        
+        --no_emoji
+        
+        Remove all emojis.
+        
+        
+        --runestone
+        
+        Make a RunestoneInteractive version of a Sphinx document.
+        
+        
+        --max_bc_linelength=...
+        
+        Strip lines in !bc environments that are longer than specified
+        (to prevent too long lines). Default: None (no length restriction).
+        
+        
+        --keep_pygments_html_bg
+        
+        Do not allow change of background in code blocks in HTML.
+        
+        
+        --minted_latex_style=...
+        
+        Specify the minted style to be used for typesetting code in LaTeX.
+        
+        
+        --pygments_html_style=...
+        
+        Specify the minted/pygments style to be used for typesetting code
+        in HTML.
+        Default: default (other values: monokai, manni, rrt, perldoc,
+        borland, colorful, murphy, trac, tango, fruity, autumn, emacs,
+        vim, pastie, friendly, native).
+        none, no, off: turn off pygments to typeset computer code in HTML,
+        use plain <pre> tags.
+        highlight.js: use highlight.js syntax highlighting, not pygments.
+        
+        
+        --pygments_html_linenos
+        
+        Turn on line numbers in pygmentized computer code in HTML.
+        (In LaTeX line numbers can be added via doconce subst or
+        doconce replace such that the verbatim environments get
+        the linenos=true parameter.)
+        
+        
+        --html_output=...
+        
+        Alternative basename of files associated with the HTML format.
+        
+        
+        --html_style=...
+        
+        Name of theme for HTML style:
+        plain, blueish, blueish2, bloodish,
+        solarized, solarized2_light, solarized2_dark,
+        bootstrap, bootswatch,
+        bootstrap_X,  X=bloodish, blue, bluegray, brown, cbc, FlatUI, red,
+        bootswatch_X, X=cerulean, cosmo, flatly, journal, lumen, readable,
+                        simplex, spacelab, united, yeti
+                        (dark:) amelia, cyborg, darkly, slate, spruce,
+                        superhero (demos at bootswatch.com)
+        
+        
+        --html_code_style=...
+        
+        on, off, inherit, transparent: enable normal inline verbatim font
+        where foreground and background color is inherited from the
+        surroundnings (e.g., to avoid the red Boostrap color).
+        Default: on.
+        
+        
+        --html_pre_style=...
+        
+        on, off, inherit, transparent: let code blocks inside <pre> tags have
+        foreground and background color inherited from the surroundnings.
+        Default: on.
+        
+        
+        --html_template=...
+        
+        Specify an HTML template with header/footer in which the doconce
+        document is embedded. (Often preferred to run with --no_title)
+        
+        
+        --no_title
+        
+        Comment out TITLE, AUTHOR, DATE.
+        Often used with HTML templates.
+        
+        
+        --html_toc_depth=...
+        
+        No of levels in the table of contents in HTML output for
+        Bootstrap-based styles. Default: 2.
+        
+        
+        --html_toc_indent=...
+        
+        No of spaces for indentation of subsections in the table of
+        contents in HTML output. Default: 3 (0 gives toc as nested list
+        in Bootstrap-based styles).
+        
+        
+        --html_body_font=...
+        
+        Specify HTML font for text body. =? lists available fonts.
+        
+        
+        --html_heading_font=...
+        
+        Specify HTML font for headings. =? lists available fonts.
+        
+        
+        --html_video_autoplay=...
+        
+        True for autoplay when HTML is loaded, otherwise False (default).
+        
+        
+        --html_admon=...
+        
+        Type of admonition and color:
+        colors, gray, yellow, apricot, lyx, paragraph.
+        For html_style=bootstrap*,bootswatch*,
+        the two legal values are boostrap_panel, bootstrap_alert.
+        
+        
+        --html_admon_shadow
+        
+        Add a shadow effect to HTML admon boxes (gray, yellow, apricot).
+        
+        
+        --html_admon_bg_color=...
+        
+        Background color of admon in HTML.
+        
+        
+        --html_admon_bd_color=...
+        
+        Boundary color of admon in HTML.
+        
+        
+        --css=...
+        
+        Specify a .css style file for HTML output.
+        If the file does not exist, the default or specified style
+        (--html_style=) is written to it.
+        
+        
+        --html_box_shadow
+        
+        Add a shadow effect in HTML box environments.
+        
+        
+        --html_exercise_icon=...
+        
+        Specify a question icon in bundled/html_images for being
+        inserted to the right in exercises - "default" and "none" are allowed
+        ("none" if no option).
+        
+        
+        --html_exercise_icon_width=...
+        
+        Width of the icon image specified as --html_exercise_icon.
+        
+        
+        --html_links_in_new_window
+        
+        Open HTML links in a new window.
+        
+        
+        --html_quiz_button_text=...
+        
+        Text on buttons for collapsing/expanding answers and
+        explanations
+        in quizzes (with bootstrap styles).
+        Default: Empty (just pencil glyphion).
+        
+        
+        --html_bootstrap_navbar=...
+        
+        Turns the Bootstrap navigation bar on/off. Default: on.
+        
+        
+        --html_bootstrap_jumbotron=...
+        
+        Turns the Bootstrap jumbotron intro on/off and governs the
+        size of the heading. Default: on. Other values: h2, off
+        (h2 gives h2 heading instead of h1, off gives no jumbotron).
+        
+        
+        --device=...
+        
+        Set device to paper, screen, or other (paper impacts LaTeX output).
+        
+        
+        --latex_style=...
+        
+        LaTeX style package used for the document.
+        std: standard LaTeX article or book style,
+        Springer_lncse: Springer's Lecture Notes in Computational Science and
+           Engineering (LNCSE) style,
+        Springer_llncs: Springer's Lecture Notes in Computer Science style,
+        Springer_T2: Springer's T2 book style,
+        Springer_collection: Springer's style for chapters in LNCSE proceedings,
+        Korma_Script: Korma Script style,
+        siamltex: SIAM's standard LaTeX style for papers,
+        siamltexmm: SIAM's extended (blue) multimedia style for papers.
+        
+        
+        --latex_font=...
+        
+        LaTeX font choice: helvetica, palatino, std (Computer Modern, default).
+        
+        
+        --latex_bibstyle=...
+        
+        LaTeX bibliography style. Default: plain.
+        
+        
+        --section_numbering=...
+        
+        Turn section numbering on/off. Default: off for all formats except latex and pdflatex (on for those).
+        
+        
+        --latex_table_format=...
+        
+        Default: quote. Other values: left, center, footnotesize, tiny.
+        
+        
+        --latex_title_layout=...
+        
+        Layout of the title, authors, and date:
+        std: traditional LaTeX layout,
+        titlepage: separate page,
+        doconce_heading (default): authors with "footnotes" for institutions,
+        beamer: layout for beamer slides.
+        
+        
+        --latex_papersize=...
+        
+        Geometry of page size: a6, a4, std (default).
+        
+        
+        --latex_list_of_exercises=...
+        
+        LaTeX typesetting of list of exercises:
+        loe: special, separate list of exercises,
+        toc: exercises included as part of the table of contents,
+        none (default): no list of exercises.
+        
+        
+        --latex_movie=...
+        
+        Specify package for handling movie/video content.
+        Default: href (hyperlink to movie file).
+        Other options: media9, movie15, multimedia (Beamer's \movie command).
+        
+        
+        --latex_movie_controls=...
+        
+        Specify control panel for movies. Default: on. Other options: off.
+        
+        
+        --latex_external_movie_viewer
+        
+        Allow external movie viewer for movie15 package.
+        
+        
+        --latex_fancy_header
+        
+        Typesetting of headers on each page:
+        If article: section name to the left and page number to the right
+        on even page numbers, the other way around on odd page numners.
+        If book: section name to the left and page numner to the right
+        on even page numbers, chapter name to the right and page number to
+        the left on odd page numbers.
+        
+        
+        --latex_section_headings=...
+        
+        Typesetting of title/section/subsection headings:
+        std (default): standard LaTeX,
+        blue: gray blue color,
+        strongblue: stronger blue color,
+        gray: white text on gray background, fit to heading width,
+        gray-wide: white text on gray background, wide as the textwidth.
+        
+        
+        --latex_colored_table_rows=...
+        
+        Colors on every two line in tables: no (default), gray, blue.
+        
+        
+        --latex_line_numbers
+        
+        Include line numbers for the running text (only active if there
+        are inline comments.
+        
+        
+        --latex_todonotes
+        
+        Use the todonotes package to typeset inline comments.
+        Gives colored bubbles in the margin for small inline comments and
+        in the text for larger comments.
+        
+        
+        --latex_double_spacing
+        
+        Sets the LaTeX linespacing to 1.5 (only active if there are
+        inline comments).
+        
+        
+        --latex_labels_in_margin
+        
+        Print equation, section and other LaTeX labels in the margin.
+        
+        
+        --latex_index_in_margin
+        
+        Place entries in the index also in the margin.
+        
+        
+        --latex_preamble=...
+        
+        User-provided LaTeX preamble file, either complete or additions
+        to the doconce-generated preamble.
+        
+        
+        --latex_no_program_footnotelink
+        
+        If --device=paper, this option removes footnotes with links to
+        computer programs.
+        
+        
+        --latex_admon=...
+        
+        Type of admonition in LaTeX:
+        colors1:
+        (inspired by the NumPy User Guide) applies different colors
+        for the different admons with an embedded icon,
+        
+        colors2:
+        like `colors1` but the text is wrapped around the icon,
+        
+        mdfbox:
+        rounded boxes with a optional title and no icon (default),
+        
+        graybox2:
+        box with square corners, gray background, and narrower
+        than mdfbox, if code it reduces to something like mdfbox
+        (mdframed based); the summary admon is in case of A4 format
+        only half of the text width with text wrapped around
+        (effective for proposals and articles),
+        
+        grayicon:
+        box with gray icons and a default light gray background,
+        
+        yellowicon:
+        box yellow icons and a default light yellow background,
+        
+        paragraph:  plain paragraph with boldface heading.
+        
+        Note: the colors in mdfbox and other boxes can customized.
+        
+        
+        
+        --latex_admon_color=...
+        
+        The color to be used as background in admonitions.
+        Either rgb tuple or saturated color a la yellow!5:
+          --latex_admon_color=0.1,0.1,0.4
+         '--latex_admon_color=yellow!5'
+        Note the quotes, needed for bash, in the latter example.
+        
+        If --latex_admon=mdfbox, the background of the title and
+        the color of the border of box can also be customized by
+        direct editing. For example, a dark blue border and light
+        blue title background is obtained by editing the .tex file as
+        
+        doconce replace 'linecolor=black,' 'linecolor=darkblue,' mydoc.tex
+        doconce subst 'frametitlebackgroundcolor=.*?,' 'frametitlebackgroundcolor=blue!5,' mydoc.tex
+        
+        
+        
+        --latex_admon_title_no_period
+        
+        By default, a period is added to title admons that do not have a period, question mark, or similar. This option prevents adding a period such that the title acts like a heading.
+        
+        
+        --latex_admon_envir_map=...
+        
+        Mapping of code envirs to new envir names inside admons, e.g.,
+        to get a different code typesetting inside admons. This is useful
+        if admons have a special color and the color background of code
+        blocks does not fit will with the color background inside admons.
+        Then it is natural to use a different verbatim code style inside
+        admons.
+        If specifying a number, say 2, as in --latex_admon_envir_map=2,
+        an envir like pycod gets the number appended: pycod2. One can
+        then in doconce ptex2tex (or ptex2tex) specify the typesetting
+        of pycod2 environments.
+        Otherwise the specification must be a mapping for each envir
+        that should be changed inside the admons:
+        --latex_admon_envir_map=pycod-pycod_yellow,fpro-fpro2
+        (from-to,from-to,... syntax).
+        
+        
+        --latex_exercise_numbering=...
+        
+        absolute: exercises numbered as 1, 2, ...
+        chapter: exercises numbered as 1.1, 1.2, ... , 3.1, 3.2, etc.
+                 with a chapter prefix.
+        
+        
+        --latex_subex_header_postfix=...
+        
+        Default: ).
+        Gives headers a), b), etc. Can be set to period, colon, etc.
+        
+        
+        --xelatex
+        
+        Use xelatex instead of latex/pdflatex.
+        
+        
+        --latex_double_hyphen
+        
+        Replace single dash - by double dash -- in LaTeX output.
+        Somewhat intelligent, but may give unwanted edits. Use with great care!
+        
+        
+        --ipynb_admon=...
+        
+        Typesetting of admonitions and quotes.
+        quote: as Markdown quote (default) with gray line on the left.
+        paragraph: just the content with the title as paragraph heading.
+        
+        
+        --ipynb_figure=...
+        
+        How to typeset figures in ipynb:
+        md (plain Markdown syntax),
+        imgtag (<img src="..." width=...> tag, default)
+        Image (python cell with Image object).
+        
+        
+        --ipynb_movie=...
+        
+        How to typeset movies in ipynb:
+        md (plain Markdown syntax, default)
+        HTML (python cell with HTML object containing the code that is used
+        in the HTML format)
+        HTML-YouTubeVideo: If YouTube video, use YouTubeVideo object, otherwise
+        use the HTML object with appropriat HTML code.
+        local: local video files with encoding.
+        
+        
+        --verbose
+        
+        Write out all OS commands run by doconce.
+        
+        
+        --examples_as_exercises
+        
+        Treat examples of the form "==== Example: ..."
+        as in exercise environments.
+        
+        
+        --without_solutions
+        
+        Leave out solution environments from exercises.
+        
+        
+        --without_answers
+        
+        Leave out answer environments from exercises.
+        
+        
+        --without_hints
+        
+        Leave out hints from exercises.
+        
+        
+        --wordpress
+        
+        Make HTML output for wordpress.com pages.
+        
+        
+        --tables2csv
+        
+        Write each table to a CSV file table_X.csv,
+        where X is the table number (autonumbered in according to
+        appearance in the DocOnce source file).
+        
+        
+        --sections_up
+        
+        Upgrade all sections: sections to chapters, subsections
+        to sections, etc.
+        
+        
+        --sections_down
+        
+        Downgrade all sections: chapters to sections, sections
+        to subsections, etc.
+        
+        
+        --os_prompt=...
+        
+        Terminal prompt in output from running OS commands (the
+        @@@OSCMD instruction). None or empty: no prompt, just the command;
+        nocmd: no command, just the output. Default is "Terminal>".
+        
+        
+        --code_prefix=...
+        
+        Prefix all @@@CODE imports with some path.
+        
+        
+        --figure_prefix=...
+        
+        Prefix all figure filenames with, e.g., an URL.
+        
+        
+        --movie_prefix=...
+        
+        Prefix all movie filenames with, e.g., an URL.
+        
+        
+        --no_mp4_webm_ogg_alternatives
+        
+        Use just the specified (.mp4, .webm, .ogg) movie file;
+        do not allow alternatives in HTML5 video tag.
+        Used if the just the specified movie format should be played.
+        
+        
+        --handout
+        
+        Makes slides output suited for printing.
+        
+        
+        --urlcheck
+        
+        Check that all URLs referred to in the document are valid.
+        
+        
+        --short_title=...
+        
+        Short version of the document's title.
+        
+        
+        --markdown
+        
+        Allow Markdown (and some Extended Markdown) syntax as input.
+        
+        
+        --md2do_output=...
+        
+        Dump to file the DocOnce code arising from converting from
+        Markdown. Default value is None (no dump).
+        Any filename can be specified: --md2do_output=myfile.do.txt
+        
+        
+        --github_md
+        
+        Turn on github-flavored-markdown dialect of the pandoc translator
+        
+        
+        --strapdown
+        
+        Wrap Markdown output in HTML header/footer such that the
+        output file (renamed as .html) can automatically be rendered as
+        an HTML via strapdownjs.com technology. Combine with --github_md
+        for richer output. Styles are set with --bootswatch_theme=cyborg
+        (for instance).
+        
+        
+        --bootswatch_theme=...
+        
+        Bootswatch theme for use with --strapdown option.
+        
+        
+        --strict_markdown_output
+        
+        Ensure strict/basic Markdown as output.
+        
+        
+        --multimarkdown_output
+        
+        Allow MultiMarkdown as output.
+        
+        
+        --quiz_question_prefix=...
+        
+        Prefix/title before question in quizzes. Default: "Question:".
+        Can also be set in square brackets for each individual question.
+        ("Q: [] What is 1+1?"
+        results in no prefix/title before the "What is 1+1?".
+        
+        
+        --quiz_choice_prefix=...
+        
+        Prefix/title before choices in quizzes.
+        Default for HTML: "Choice", resulting in numbered choices
+        "Choice 1:", "Choice 2:", etc.
+        A value with colon, period, or question mark (e.g., "Answer:")
+        leaves out the numbering.
+        Default for latex/pdflatex: letter or letter+checkbox.
+        Other values: number, number+checkbox, number+circle, letter+circle,
+        letter.
+        The checkbox or circle is always omitted if answers or solutions are
+        included (i.e., if none of the --without_answers and
+        --without_solutions is set).
+        The choice prefix can also be set in square brackets for each
+        individual choice.
+        ("Cr: [] Two"
+        results in no prefix/title before the the answer "Two".
+        
+        
+        
+        --quiz_horizontal_rule=...
+        
+        on (default): <hr> before and after quiz in HTML. off: no <hr>.
+        
+        
+        --rst_uio
+        
+        Univ. of Oslo version of rst files for their Vortex system.
+        
+        
+        --rst_mathjax
+        
+        Use raw HTML with MathJax for LaTeX mathematics in rst files.
+        
+        
+        --sphinx_keep_splits
+        
+        Respect user's !split commands. Default: Override user's !split
+        and insert new !split before all topmost sections. This is what
+        makes sense in a Sphinx Table of Contents if one wants to split
+        the document into multiple parts.
+        
+        
+        --oneline_paragraphs
+        
+        Combine paragraphs to one line (does not work well).
+        
 
 Demos
 -----
@@ -1648,9 +2411,10 @@ Installation of DocOnce and its Dependencies
 
 Below, we explain the manual installation of all software that may be
 needed when working with DocOnce documents.
-The impatient way to install what is needed is to run the
-`install_doconce.sh <install_doconce.sh>`_ (or
-`install_doconce.py <install_doconce.py>`_) script.
+The impatient way to install what is needed on a Debian-based Linux
+computer (running, e.g., Ubuntu) is to run the
+`install_doconce.sh <https://raw.githubusercontent.com/hplgit/doconce/master/doc/src/manual/install_doconce.sh>`__ (or
+`install_doconce.py <https://raw.githubusercontent.com/hplgit/doconce/master/doc/src/manual/install_doconce.py>`__) script.
 
 DocOnce
 -------
@@ -1695,7 +2459,7 @@ Ubuntu, you can jump to the script in the section `Quick Debian/Ubuntu Install`_
 Preprocessors
 ~~~~~~~~~~~~~
 
-If you make use of the `Preprocess <http://code.google.com/p/preprocess>`_
+If you make use of the `Preprocess <http://code.google.com/p/preprocess>`__
 preprocessor, this program must be installed::
 
         svn checkout http://preprocess.googlecode.com/svn/trunk/ preprocess
@@ -1705,7 +2469,7 @@ preprocessor, this program must be installed::
         cd ..
 
 A much more advanced alternative to Preprocess is
-`Mako <http://www.makotemplates.org>`_. Its installation is most
+`Mako <http://www.makotemplates.org>`__. Its installation is most
 conveniently done by ``pip``::
 
         pip install Mako
@@ -1715,10 +2479,10 @@ such as Ubuntu, the installation is simply done by::
 
         sudo apt-get install python-pip
 
-Alternatively, one can install from the ``pip`` `source code <http://pypi.python.org/pypi/pip>`_.
+Alternatively, one can install from the ``pip`` `source code <http://pypi.python.org/pypi/pip>`__.
 
 Mako can also be installed directly from
-`source <http://www.makotemplates.org/download.html>`_: download the
+`source <http://www.makotemplates.org/download.html>`__: download the
 tarball, pack it out, go to the directory and run
 the usual ``sudo python setup.py install``.
 
@@ -1729,7 +2493,7 @@ Different output formats require different formats of image files.
 For example, PostScript or Encapuslated PostScript is required for
 ``latex`` output, while HTML needs JPEG, GIF, or PNG formats.  DocOnce
 calls up programs from the ImageMagick suite for converting image
-files to a proper format if needed. The `ImageMagick suite <http://www.imagemagick.org/script/index.php>`_ can be installed on all
+files to a proper format if needed. The `ImageMagick suite <http://www.imagemagick.org/script/index.php>`__ can be installed on all
 major platforms.  On Debian Linux (including Ubuntu) systems one can
 simply write::
 
@@ -1758,7 +2522,7 @@ spellcheck. On Debian (including Ubuntu) it is installed by::
 Bibliography
 ~~~~~~~~~~~~
 
-The Python package `Publish <https://bitbucket.org/logg/publish>`_ is needed if you use a bibliography
+The Python package `Publish <https://bitbucket.org/logg/publish>`__ is needed if you use a bibliography
 in your document. On the website, click on *Clone*, copy the
 command and run it::
 
@@ -1774,7 +2538,7 @@ Ptex2tex for LaTeX Output
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
 To make LaTeX documents with very flexible choice of typesetting of
-verbatim code blocks you need `ptex2tex <http://code.google.com/p/ptex2tex>`_,
+verbatim code blocks you need `ptex2tex <http://code.google.com/p/ptex2tex>`__,
 which is installed by::
 
         svn checkout http://ptex2tex.googlecode.com/svn/trunk/ ptex2tex
@@ -1804,7 +2568,7 @@ program.
 
 The *minted* LaTeX style is offered by ``ptex2tex`` and ``doconce ptext2tex``
 and popular among many
-users. This style requires the package `Pygments <http://pygments.org>`_
+users. This style requires the package `Pygments <http://pygments.org>`__
 to be installed. On Debian Linux::
 
         sudo apt-get install python-pygments
@@ -1843,7 +2607,7 @@ preprocessor variables given to ``ptex2tex`` or ``doconce ptex2tex``.  The
 standard packages always included are ``relsize``, ``epsfig``, ``makeidx``,
 ``setspace``, ``color``, ``amsmath``, ``amsfonts``, ``xcolor``, ``bm``,
 ``microtype``, ``titlesec``, and ``hyperref``.  The ``ptex2tex`` package (from
-`ptex2tex <http://code.google.com/p/ptex2tex>`_) is also included, but
+`ptex2tex <http://code.google.com/p/ptex2tex>`__) is also included, but
 removed again if ``doconce ptex2tex`` is run instead of the ``ptex2tex``
 program, meaning that if you do not use ``ptex2tex``, you do not need
 ``ptex2tex.sty``. Optional packages that might be included are ``minted``,
@@ -1874,14 +2638,14 @@ If you want to use the *anslistings* code environment with ``ptex2tex``
 (``.ptex2tex.cfg`` styles ``Python_ANS``, ``Python_ANSt``, ``Cpp_ANS``, etc.) or
 ``doconce ptex2tex`` (``envir=ans`` or ``envir=ans:nt``), you need the
 ``anslistings.sty`` file. It can be obtained from
-the `ptex2tex source <https://code.google.com/p/ptex2tex/source/browse/trunk/latex/styles/with_license/anslistings.sty>`_. It should get installed
+the `ptex2tex source <https://code.google.com/p/ptex2tex/source/browse/trunk/latex/styles/with_license/anslistings.sty>`__. It should get installed
 by the ``cp2texmf.sh`` script executed above.
 
 reStructuredText (reST) Output
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The ``rst`` output from DocOnce allows further transformation to LaTeX,
-HTML, XML, OpenOffice, and so on, through the `docutils <http://docutils.sourceforge.net>`_ package.  The installation of the
+HTML, XML, OpenOffice, and so on, through the `docutils <http://docutils.sourceforge.net>`__ package.  The installation of the
 most recent version can be done by::
 
         svn checkout \ 
@@ -1902,7 +2666,7 @@ To use the OpenOffice suite you will typically on Debian systems install::
 
 There is a possibility to create PDF files from reST documents
 using ReportLab instead of LaTeX. The enabling software is
-`rst2pdf <http://code.google.com/p/rst2pdf>`_. Either download the tarball
+`rst2pdf <http://code.google.com/p/rst2pdf>`__. Either download the tarball
 or clone the svn repository, go to the ``rst2pdf`` directory and
 run the usual ``sudo python setup.py install``.
 
@@ -1910,7 +2674,7 @@ Sphinx Output
 ~~~~~~~~~~~~~
 
 Output to ``sphinx`` requires of course the
-`Sphinx software <http://sphinx.pocoo.org>`_,
+`Sphinx software <http://sphinx.pocoo.org>`__,
 installed by::
 
         hg clone https://bitbucket.org/birkenfeld/sphinx
@@ -1944,7 +2708,7 @@ Markdown and Pandoc Output
 
 The DocOnce format ``pandoc`` outputs the document in the Pandoc
 extended Markdown format, which via the ``pandoc`` program can be
-translated to a range of other formats. Installation of `Pandoc <http://johnmacfarlane.net/pandoc/>`_, written in Haskell, is most
+translated to a range of other formats. Installation of `Pandoc <http://johnmacfarlane.net/pandoc/>`__, written in Haskell, is most
 easily done by::
 
         sudo apt-get install pandoc
@@ -1983,17 +2747,17 @@ should be available on all Unix/Linux systems. Other choices, their
 URL, and their ``sudo apt-get install`` command on Debian (Ubuntu) systems
 appear in the table below.
 
-=========================================================================================  =========================================================================================  =========================================================================================  
-                                         Program                                                                                      URL                                                                               Debian/Ubuntu install                                    
-=========================================================================================  =========================================================================================  =========================================================================================  
-``pdiff``                                                                                  `a2ps <http://www.gnu.org/software/a2ps/>`_ `wdiff <http://www.gnu.org/software/wdiff/>`_  ``sudo apt-get install a2ps wdiff texlive-latex-extra texlive-latex-recommended``          
-``latexdiff``                                                                              `latexdiff <http://www.ctan.org/pkg/latexdiff>`_                                           ``sudo apt-get install latexdiff``                                                         
-``kdiff3``                                                                                 `kdiff3 <http://kdiff3.sourceforge.net/>`_                                                 ``sudo apt-get install kdiff3``                                                            
-``diffuse``                                                                                `diffuse <http://diffuse.sourceforge.net/>`_                                               ``sudo apt-get install diffuse``                                                           
-``xxdiff``                                                                                 `xxdiff <http://xxdiff.sourceforge.net/local/>`_                                           ``sudo apt-get install xxdiff``                                                            
-``meld``                                                                                   `meld <http://meldmerge.org/>`_                                                            ``sudo apt-get install meld``                                                              
-``tkdiff.tcl``                                                                             `tkdiff <https://sourceforge.net/projects/tkdiff/>`_                                       not in Debian                                                                              
-=========================================================================================  =========================================================================================  =========================================================================================  
+==============  ===========================================================================================  =================================================================================  
+   Program                                                  URL                                                                            Debian/Ubuntu install                                
+==============  ===========================================================================================  =================================================================================  
+``pdiff``       `a2ps <http://www.gnu.org/software/a2ps/>`__ `wdiff <http://www.gnu.org/software/wdiff/>`__  ``sudo apt-get install a2ps wdiff texlive-latex-extra texlive-latex-recommended``  
+``latexdiff``   `latexdiff <http://www.ctan.org/pkg/latexdiff>`__                                            ``sudo apt-get install latexdiff``                                                 
+``kdiff3``      `kdiff3 <http://kdiff3.sourceforge.net/>`__                                                  ``sudo apt-get install kdiff3``                                                    
+``diffuse``     `diffuse <http://diffuse.sourceforge.net/>`__                                                ``sudo apt-get install diffuse``                                                   
+``xxdiff``      `xxdiff <http://xxdiff.sourceforge.net/local/>`__                                            ``sudo apt-get install xxdiff``                                                    
+``meld``        `meld <http://meldmerge.org/>`__                                                             ``sudo apt-get install meld``                                                      
+``tkdiff.tcl``  `tkdiff <https://sourceforge.net/projects/tkdiff/>`__                                        not in Debian                                                                      
+==============  ===========================================================================================  =================================================================================  
 
 .. _install:debian:script:
 
