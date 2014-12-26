@@ -1,13 +1,13 @@
 % DocOnce Description
 % **Hans Petter Langtangen** at Center for Biomedical Computing, Simula Research Laboratory and Department of Informatics, University of Oslo
-% Nov 29, 2014
+% Dec 26, 2014
 
 <!-- lines beginning with # are doconce comment lines -->
 <!-- (documents can also have mako comment lines) -->
 
 
 ## What Is DocOnce?
-<a name="what:is:doconce"/>
+<a name="what:is:doconce"></a>
 
 DocOnce is a very simple and minimally tagged markup language that
 looks like ordinary ASCII text, much like what you would use in an
@@ -333,8 +333,8 @@ included in the formatted caption).
 
 
 
-<!-- <img src="fig/wave1D.png" width=400><p><em>A wave. <a name="fig:viz"/></em></p> -->
-![<p><em>A wave. <a name="fig:viz"/></em></p>](fig/wave1D.png)
+<!-- <img src="fig/wave1D.png" width=400><p><em>A wave. <a name="fig:viz"></a></em></p> -->
+![<p><em>A wave. <a name="fig:viz"></a></em></p>](fig/wave1D.png)
 
 Combining several image files into one, in a table fashion, can be done by the
 `montage` program from the ImageMagick suite:
@@ -369,7 +369,9 @@ Terminal> pdfcrop tmp-nup.pdf result.png  # output in FE1.png
 Movies/videos are inserted using the `MOVIE:` keyword. This
 feature works well for the `latex`, `html`, `rst`, and `sphinx` formats.
 Other formats try to generate some HTML file and link to that file
-for showing the movie.
+for showing the movie. If such a link is not appropriate and one wants
+a figure instead of the movie, use the preprocessor as explained
+in the box *Recommendations* below.
 
 #### The Basic Command
 
@@ -1910,9 +1912,10 @@ To have really robust code, use filename generators and not movie files.
 MOVIE: [../experiments/frame_*.png]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-One can, of course, write flexible DocOnce code and decide at run time
+One can write flexible DocOnce code and decide at run time
 if HTML output should have movie files or filename generators.
-A relevant snippet using Mako is
+A relevant snippet using Mako and a user-defined variable
+`HTMLMOVIE` is
 
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1950,6 +1953,48 @@ in a script:
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 doconce subst ',loop]{2}( .+: f000)' ',loop{12}\g<1>' mydoc.do.txt
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Sometimes it is desired to use true movies in web formats and a figure
+in LaTeX, e.g., a figure with four snapshots from the movie combined
+into a single figure file with `doconce combine_images`. A preprocessor
+test is appropriate for this:
+
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+% if FORMAT in ("latex", "pdflatex"):
+
+FIGURE: [myfig, frac=1] caption
+
+% else:
+
+MOVIE: [mymov] caption
+
+% endif
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+If you encounter a large number of such if-else statements, it is
+advantageous to write a Mako function in Python:
+
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<%
+def figmov(figfile, movfile, caption):
+    if FORMAT in ("latex", "pdflatex"):
+        return "FIGURE: [%s, frac=1] %s" % (figfile, caption)
+% else:
+        return "MOVIE: [%s] %s" % (movfile, caption)
+% endif
+%>
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The one can avoid if-else tests in the running code and instead write just
+
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+${figmov('myfig', 'mymov', 'caption')}
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+to insert a movie or figure file, depending on the output format.
 
 
 
@@ -2280,7 +2325,7 @@ in lists may give strange behavior.
 
 <!-- !split -->
 ## Inline Tagging
-<a name="inline:tagging"/>
+<a name="inline:tagging"></a>
 
 DocOnce supports tags for *emphasized phrases*, **boldface phrases**,
 and `verbatim text` (also called type writer text, for inline code),
@@ -2772,7 +2817,7 @@ is rendered as
 > writing. Why is it so? I think the main reason is that a larger
 > attention span is needed when working on a large computer program
 > than when doing other intellectual tasks.* \n
-> Donald Knuth @Knuth85 (p. 18), computer scientist, 1938-.
+> Donald Knuth [@Knuth85] (p. 18), computer scientist, 1938-.
 
 
 
@@ -2870,7 +2915,7 @@ Hyperlinks to files or web addresses are handled as explained
 in the section [Inline Tagging](#inline:tagging).
 
 ### Generalized Cross-Referencing
-<a name="manual:genrefs"/>
+<a name="manual:genrefs"></a>
 
 
 Sometimes a series of individual documents may be assembled to one
@@ -2886,7 +2931,7 @@ have text like
 ...as shown in Section ref{sec:eqs}.
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-with `<a name="sec:eqs"/>` defined in another file `file2.do.txt`.
+with `<a name="sec:eqs"></a>` defined in another file `file2.do.txt`.
 If `file1.do.txt` and `file2.do.txt` are combined to a single
 document, the reference is treated correctly, but if `file1.do.txt`
 is compiled as a single document, the label `sec:eqs` becomes
@@ -2940,7 +2985,7 @@ the document "Mathematical Equations":
 "http://some.net/doc/matheqs.html" cite{math_eqs_2020}].
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-When `<a name="sec:eqs"/>` is found in the current DocOnce document,
+When `<a name="sec:eqs"></a>` is found in the current DocOnce document,
 the generalized reference becomes
 
 
@@ -2988,7 +3033,7 @@ Very often a reference to a chapter in a book becomes just
 a reference to a complete document, not a specific section,
 if chapters are compiled individually. For `latex` and `pdflatex`
 output one would then do a reference `the chapter ref{ch:eqs}`
-as just `@eqs_doc_2008`. That is, one would just use
+as just `[@eqs_doc_2008]`. That is, one would just use
 the `cite` text and not `internal` plus `cite`. This is enabled
 by writing the generalized reference with `refch` instead of
 `ref`:
@@ -3028,11 +3073,11 @@ a book that exist as stand-alone documents.
 
 <!-- Need to artificially declare the labels referred to in the -->
 <!-- box below, otherwise split_html will complain that we have -->
-<!-- `ref{X}`, but not corresponding `<a name="X"/>`... Also, we -->
+<!-- `ref{X}`, but not corresponding `<a name="X"></a>`... Also, we -->
 <!-- need to typeset labels in verbatim to avoid them being -->
 <!-- translated into something different. -->
 
-<!-- `\<a name="eqs:g1"/>` and `\<a name="eqs:g4"/>` -->
+<!-- `\<a name="eqs:g1"></a>` and `\<a name="eqs:g4"></a>` -->
 
 *Warning.* 
 Generalized references to equations work well in LaTeX, but
@@ -3138,7 +3183,7 @@ The rendered text in the current format becomes
 > As explained in
 > a [section](http://hplgit.github.io/doconce/test/demo_testdoc.html#subsec:ex) in
 > the document [A Document for Testing DocOnce](http://hplgit.github.io/doconce/test/demo_testdoc.html)
-> @DocOnce:test, DocOnce documents may include tables.
+> [@DocOnce:test], DocOnce documents may include tables.
 
 
 
@@ -3172,7 +3217,7 @@ The resulting rendered text in the current format becomes
 > As explained in
 > the document
 > [A Document for Testing DocOnce](http://hplgit.github.io/doconce/test/demo_testdoc.html)
-> @DocOnce:test, DocOnce documents may include tables.
+> [@DocOnce:test], DocOnce documents may include tables.
 
 
 
@@ -3433,7 +3478,7 @@ command).
 
 <!-- !split -->
 ### Blocks of Verbatim Computer Code
-<a name="sec:verbatim:blocks"/>
+<a name="sec:verbatim:blocks"></a>
 
 
 Blocks of computer code, to be typeset verbatim, must appear inside a
@@ -3725,7 +3770,7 @@ Moreover, copy of code from file works in Dococe across formats
 
 <!-- !split -->
 ### LaTeX Blocks of Mathematical Text
-<a name="mathtext"/>
+<a name="mathtext"></a>
 
 
 Blocks of mathematical text are like computer code blocks, but
@@ -3837,7 +3882,7 @@ use with PowerPoint or OpenOffice presentations.
 
 <!-- !split -->
 ### Macros (Newcommands)
-<a name="newcommands"/>
+<a name="newcommands"></a>
 
 
 DocOnce supports a type of macros via a LaTeX-style *newcommand*
@@ -4321,16 +4366,16 @@ cite{key}
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 to refer to a publication with bibliographic key `key`.
-Here is an example: @Langtangen_Pedersen_2002 discussed propagation of
-large destructive water waves, @Langtangen_et_al_2002 gave
+Here is an example: [@Langtangen_Pedersen_2002] discussed propagation of
+large destructive water waves, [@Langtangen_et_al_2002] gave
 an overview of numerical methods for solving the Navier-Stokes equations,
 while the use of Backward Kolmogorov equations for analyzing
-random vibrations was investigated in @Langtangen_1994a.
-The book chapter @Mardal_et_al_2003a contains information on
+random vibrations was investigated in [@Langtangen_1994a].
+The book chapter [@Mardal_et_al_2003a] contains information on
 C++ software tools for programming multigrid methods. A real retro
-reference is @Langtangen_1988d about a big FORTRAN package.
+reference is [@Langtangen_1988d] about a big FORTRAN package.
 Multiple references are also possible, e.g., see
-@Langtangen_Pedersen_2002;@Mardal_et_al_2003a.
+[@Langtangen_Pedersen_2002;@Mardal_et_al_2003a].
 
 A LaTeX-style cite command with additional detailed reference is also possible,
 
@@ -4339,8 +4384,8 @@ A LaTeX-style cite command with additional detailed reference is also possible,
 cite[details]{key}
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-for example as in @Langtangen_et_al_2002 (Section 2)
-or @Langtangen_et_al_2002 (Equation (4.2)).
+for example as in [@Langtangen_et_al_2002] (Section 2)
+or [@Langtangen_et_al_2002] (Equation (4.2)).
 
 In LaTeX, the `cite` command is directly translated to the
 corresponding LaTeX version of the command with a backslash; in reST
@@ -4975,7 +5020,7 @@ script, we may edit and fine-tune the output from DocOnce.
 
 
 ### Emacs DocOnce Formatter
-<a name="emacs:doconce"/>
+<a name="emacs:doconce"></a>
 
 
 
@@ -5023,7 +5068,7 @@ DocOnce and saving much typing!
 
 <!-- !split -->
 ## Mako Programming
-<a name="manual:mako"/>
+<a name="manual:mako"></a>
 
 
 The [Mako](http://docs.makotemplates.org/) templating engine is used
@@ -5101,7 +5146,7 @@ comment in Mako.
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ### Debugging Python code in Mako
-<a name="mako:py:debugging"/>
+<a name="mako:py:debugging"></a>
 
 Although it is easy to put in Python code inside `<%` and `%>` directives,
 it may quickly become a nightmare to debug the Python code. If Mako
@@ -5263,7 +5308,7 @@ and also IPython notebooks.
 
 <!-- !split -->
 ### Example: Extending Tables to Handle Figures
-<a name="manual:tables:wfigs"/>
+<a name="manual:tables:wfigs"></a>
 
 DocOnce tables cannot contain figures, since figures must appear on
 a single line with the special syntax `FIGURE: [file, ...]`.
@@ -5542,7 +5587,7 @@ ASCII-based documents, e.g., LaTeX, Sphinx, and Markdown.
 
 <!-- !split -->
 ### Example: Defining a Theorem Environment
-<a name="manual:theorem:envir"/>
+<a name="manual:theorem:envir"></a>
 
 DocOnce supports only basic formatting elements (headings, paragraphs,
 lists, etc.), while LaTeX users are used to fancy environments for, e.g.,
@@ -5684,7 +5729,7 @@ format, and you need to know these steps to make use of the logfile.
 <!-- !split -->
 
 ## From DocOnce to Other Formats
-<a name="doconce2formats"/>
+<a name="doconce2formats"></a>
 
 
 Transformation of a DocOnce document `mydoc.do.txt` to various other
@@ -5916,8 +5961,24 @@ Terminal> doconce format html mydoc --html_template=mytemplate.html
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The template in `style_vagrant` also needs an extra option
-`--html_style=vagrant`.
+`--html_style=bootstrap`.
 
+
+#### Splitting HTML documents
+
+The `!split` instruction (on separate lines) signifies a pagebreak.
+A command `doconce split_html` is needed after `doconce format` to
+actually perform the split. The `doconce split_html` command has
+several options for setting the type of splitting, type of navigation
+buttons, etc. Just type `doconce split_html` to see the options.
+Here is an example with separate links for each page (pagination)
+at the top and bottom of each page:
+
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Terminal> doconce format html mydoc --html_style=bootswatch_journal
+Terminal> doconce split_html mydoc --nav_buttontop+bottom --pagination
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 #### The HTML File Collection
 
@@ -5950,6 +6011,86 @@ Terminal> doconce format html mydoc --html_style=vagrant \
           --html_template=templates/my_adapted_vagrant_template.html
 Terminal> doconce split_html mydoc_vagrant.html
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+#### URL to files hosted on GitHub
+
+The generated HTML code will have URLs to files in the DocOnce repo at GitHub.
+The type of URL is set with the `--html_raw_github_url=...` option:
+
+ * `--html_raw_github_url=safe` or `--html_raw_github_url=cdn.rawgit`:
+   safe URL for high traffic production sites (default)
+ * `--html_raw_github_url=test` or `--html_raw_github_url=rawgit`:
+   recommended URL for low traffic development sites - use this when
+   developing HTML pages and the DocOnce GitHub links in the HTML files
+   are also developed and subject to changes
+ * `--html_raw_github_url=github` or `--html_raw_github_url=raw.github`:
+   URL directly to the raw GitHub file (`https://raw.github.com/hplgit/doconce/...`) that may fail to load properly in (e.g.) Internet explorer
+ * `--html_raw_github_url=githubusercontent` or `--html_raw_github_url=raw.githubusercontent`: as the one above, but using `https://raw.githubusercontent.com` instead
+
+#### Other HTML options
+
+Options for Bootstrap styles:
+
+ * `--html_code_style=on,off,inherit,transparent`: control the style of
+   inline verbatim code `code` tags. With `off`, `inherit`, or `transparent`
+   the verbatim text inherits foreground and background color from its
+   surroundings, while `on` (default) means that the typesetting is
+   css-specified. This option is most relevant for Bootstrap styles to
+   avoid the redish typesetting of inline verbatim text.
+ * `--html_pre_style=on,off,inherit,transparent`: control the style of
+   code blocks in `pre` tags. With `off`, `inherit`, or `transparent`
+   the code blocks inherit foreground and background color from their
+   surroundings, while `on` (default) means that code block colors are
+   css-specified. This option is most relevant for Bootstrap styles to
+   avoid white background in code blocks inside colorful admons.
+ * `--html_bootstrap_navbar=on,off`: turn the Bootstrap navigation
+   bar on or off.
+ * `--html_bootstrap_jumbotron=on,off,h2`: turn the jumbotron intro on or off,
+   and govern the size of the document title. Default is `on`, while
+   `h2` means a jumbotron with `h2` (section) size of the title
+   (normally the jumbotron has huge heading fonts so some jumbotrons
+    look better with `h2` typesetting of the document title).
+ * `--html_quiz_button_text=X`: set a text on the answer button for
+   Bootstrap-style quizzes. Without this option a small icon is used.
+
+Other options:
+
+ * `--html_toc_depth=X`: controls the depth of the table of contents
+   in documents. Default value of `X` is 3, meaning chapters,
+   sections, and subsections. `X` as 0 gives the table of contents as a
+   nested list in Bootstrap styles.
+ * `--html_toc_indent=X`: indent sections/subsections `X` spaces in the table
+   of contents.
+ * `--html_body_font=`: specify font for text body. The value `?` lists
+   available fonts.
+ * `--html_heading_font=`: specify font for headings. The value `?` lists
+   available fonts.
+ * `--html_video_autoplay=True,False`: let videos play automatically
+   (`True`, default) or not (`False`) when the HTML page is loaded.
+ * `--html_admon=X`: specify typesetting of admonitions. Values of `X`
+   are `colors`, `gray`, `yellow`, `apricot`, `lyx`, `paragraph`.
+   For Bootstrap styles only to other values are legal:
+   `botstrap_panel` or `bootstrap_alert`. See demos for how these look
+   like.
+ * `--html_admon_bg_color=X`: set the background color in admonitions.
+ * `--html_admon_bd_color=X`: set the boundary color in admonitions.
+ * `--html_admon_shadow`: add a shadow effect in admonitions.
+ * `--html_box_shadow`: add a shadow effect in box environments (`!bbox`).
+ * `--html_exercise_icon=X`: specify an icon to more easily notify exercises.
+   `X` can be any filename `question_*.png` in the `bundled/html_images`
+   directory in the DocOnce repo. With `X` as `default`, a default icon
+   choice is made, based on the current style.
+ * `--html_exercise_icon_width=X`: set the width of the exercise icon
+   image to `X` pixels.
+ * `--html_DOCTYPE`: insert `<!DOCTYPE HTML>` at the top of the HTML
+   output file. This is normally recommended, but malformed CSS files
+   will then not be loaded (so by default, the doctype is not specified).
+   This option is necessary for correct rendering of Bootstrap styles
+   in Internet Explorer.
+ * `--html_links_in_new_window`: open all links as new tabs.
+ * `--html_figure_hrule=X`: control the use of horizontal rules in
+   figures. `X` is `top` by default; other values are `none` (no rules),
+   `bottom` and `top+bottom`.
 
 ### Blog Posts
 
@@ -6283,16 +6424,18 @@ look for options starting with `--latex` to get a more verbose description):
 
  * `--latex_font=helvetica,palatino`
  * `--latex_papersize=a4,a6`
- * `--latex_bibstyle=plain`
- * `--latex_title_layout=titlepage,std,beamer,doconce_heading`
- * `--latex_style=std,Springer_lncse,Springer_llncs,Springer_T2,...`
- * `--latex_list_of_exercises=loe,toc,none`
- * `--latex_fancy_header`
- * `--latex_section_headings=std,blue,strongblue,gray,gray-wide`
- * `--latex_colored_table_rows=blue,gray,no`
- * `--latex_todonotes`
+ * `--latex_bibstyle=plain` (name of BibTeX style)
+ * `--latex_title_layout=titlepage, std, beamer, doconce_heading, Springer_collection`
+ * `--latex_style=std, Springer_lncse, Springer_llncs, Springer_T2, siamltex, siamltexmm, elsevier`
+ * `--latex_list_of_exercises=loe,toc,none` (LaTeX list of exercises, integrated into the table of contents, or no list)
+ * `--latex_fancy_header` (chapter/section headings at top of pages, style depends on value of `--latex_section_headings`)
+ * `--latex_section_headings=std,blue,strongblue,gray,gray-wide` (standard LaTeX, blue headings, strong blue headings, white in gray box, white in gray box that fills the page width)
+ * `--latex_colored_table_rows=blue,gray,no` (color of every two lines in tables)
+ * `--latex_todonotes` (inline comments typeset as "bubbles")
  * `--latex_double_spacing`
- * `--latex_preamble=filename`
+ * `--latex_line_numbers`
+ * `--latex_labels_in_margin` (name of section, equation, citation labels in the margin)
+ * `--latex_preamble=filename` (user-specific preamble)
  * `--latex_admon=mdfbox,graybox2,grayicon,yellowicon,paragraph,colors1,colors2`
  * `--latex_admon_color=0.34,0.02,0.8`
  * `--latex_admon_envir_map=2`
@@ -6300,7 +6443,18 @@ look for options starting with `--latex` to get a more verbose description):
  * `--latex_movie=media9,href,multimedia,movie15`
  * `--latex_movie_controls=on`
  * `--latex_external_movie_viewer` (for `movie15` package)
- * `--xelatex`
+ * `--xelatex` (prepare for XeLaTeX)
+
+The LaTeX style is much governed by `--latex_title_layout` and `--latex_style`.
+For the former, `titlepage` gives a separate title page; `std` is just standard
+LaTeX handling of title, author, and date; `doconce_heading` is a more modern heading, `Springer_collection` is used with `--latex_style=Springer_lncse` for an edited book; `beamer` is needed if the DocOnce document is to be translated to LaTeX Beamer slides. For `--latex_style`,
+`std` gives standard LaTeX behavior; `Springer_lncse` is for Springer's LNCSE book series style (to be used with `--latex_title_layout=Springer_collection` if the book is an edited book); `Springer_llncs` is for Springer's Lecture Notes in Computer Science series (normally an edited book that also requres `--latex_title_layout=Springer_collection`); `Springer_T2` for Springer's T2 book layout, `siamltex`, for the LaTeX style of papers in standard SIAM journals (also used far beyond SIAM journals and requires the stylefiles `siamltex.cls` and `siam10.clo`), `siamltexmm` for the new multimedia SIAM journal style (requires `siamltex.cls` and `siam10.clo`), `elsevier` for the style of papers to be submitted to Elsevier journals (`--latex_elsevier_journal=` can be used to set the journal name, and the style requires `elsarticle.cls` and `elsarticle-num.bst`).
+
+During development of a manuscript, may prefer line numbers, double line spacing, frequent use of inline comments, and label names printed in the margin.
+This is enabled by the options `--latex_line_numbers --latex_double_spacing --latex_todonotes --latex_labels_in_margin`. One may also (automatically) edit the
+`final` argument in the `documentclass` heading to `draft` as this will
+mark overful lines (hboxes).
+
 
 *Step 2.* Run `ptex2tex` (if you have installed the
 Python ptex2tex package) to make a standard LaTeX file,
@@ -7071,7 +7225,7 @@ Alternative basename of files associated with the HTML format.
 --html_style=...
 
 Name of theme for HTML style:
-plain, blueish, blueish2, bloodish,
+plain, blueish, blueish2, bloodish, tactile-black, tactile-red, rossant
 solarized, solarized2_light, solarized2_dark,
 bootstrap, bootswatch,
 bootstrap_X,  X=bloodish, blue, bluegray, brown, cbc, FlatUI, red,
@@ -7079,21 +7233,6 @@ bootswatch_X, X=cerulean, cosmo, flatly, journal, lumen, readable,
                 simplex, spacelab, united, yeti
                 (dark:) amelia, cyborg, darkly, slate, spruce,
                 superhero (demos at bootswatch.com)
-
-
---html_code_style=...
-
-on, off, inherit, transparent: enable normal inline verbatim font
-where foreground and background color is inherited from the
-surroundnings (e.g., to avoid the red Boostrap color).
-Default: on.
-
-
---html_pre_style=...
-
-on, off, inherit, transparent: let code blocks inside <pre> tags have
-foreground and background color inherited from the surroundnings.
-Default: on.
 
 
 --html_template=...
@@ -7106,6 +7245,23 @@ document is embedded. (Often preferred to run with --no_title)
 
 Comment out TITLE, AUTHOR, DATE.
 Often used with HTML templates.
+
+
+--html_code_style=...
+
+off, inherit, or transparent: enable normal inline verbatim font
+where foreground and background color is inherited from the
+surroundnings (e.g., to avoid the red Boostrap color).
+Default: on (use the css-specified typesetting of <pre> tags).
+
+
+--html_pre_style=...
+
+off, inherit, or transparent: let code blocks inside <pre> tags have
+foreground and background color inherited from the surroundnings.
+Default: on (use the css-specified typesetting of <pre> tags).
+This option is most relevant for Bootstrap styles to
+avoid white background in code blocks inside colorful admons.
 
 
 --html_toc_depth=...
@@ -7173,25 +7329,56 @@ Add a shadow effect in HTML box environments.
 
 --html_exercise_icon=...
 
-Specify a question icon in bundled/html_images for being
-inserted to the right in exercises - "default" and "none" are allowed
-("none" if no option).
+Specify a question icon (as a filename in the bundled/html_images
+directory in the doconce repo) for being inserted to the right in exercises.
+default: turn on predefined question icons according to the chosen style.
+none: no icons (this is the default value).
 
 
 --html_exercise_icon_width=...
 
-Width of the icon image specified as --html_exercise_icon.
+Width of the icon image in pixels (must be used with --html_exercise_icon).
+
+
+--html_raw_github_url=...
+
+URLs to files hosted on the doconce github account.
+Internet Explorer (and perhaps other browsers) will not show raw.github.com
+files. Instead on should use rawgit.com. For development of HTML sites
+in Safari and Chrome and can use rawgit.com.
+
+Values of --html_raw_github_url=:
+safe or cdn.rawgit: use this for ready-made sites with potentially some traffic.
+The URL becomes https:://cdn.rawgit.com/hplgit/doconce/...
+
+test or rawgit: use this for test purposes and development with low traffic.
+The URL becomes https:://rawgit.com/hplgit/doconce/...
+
+github or raw.github: the URL becomes https://raw.github.com and may fail to
+load properly.
+
+githubusercontent or raw.githubusercontent: The URL becomes
+https://raw.githubusercontent.com and may fail to load properly.
+
+
+
+--html_DOCTYPE
+
+Insert <!DOCTYPE HTML> in the top of the HTML file.
+This is required for Internet Explorer and Mozilla.
+However, some of the CSS files used by DocOnce may not load properly if
+they are not well formed. That is why no doctype is default in the
+generated HTML files.
 
 
 --html_links_in_new_window
 
-Open HTML links in a new window.
+Open HTML links in a new window/tab.
 
 
 --html_quiz_button_text=...
 
-Text on buttons for collapsing/expanding answers and
-explanations
+Text on buttons for collapsing/expanding answers and explanations
 in quizzes (with bootstrap styles).
 Default: Empty (just pencil glyphion).
 
@@ -7204,8 +7391,17 @@ Turns the Bootstrap navigation bar on/off. Default: on.
 --html_bootstrap_jumbotron=...
 
 Turns the Bootstrap jumbotron intro on/off and governs the
-size of the heading. Default: on. Other values: h2, off
+size of the document title. Default: on. Other values: h2, off
 (h2 gives h2 heading instead of h1, off gives no jumbotron).
+
+
+--html_figure_hrule=...
+
+Set horizontal rule(s) above and/or below a figure.
+none, off: no rules
+top: rule at top (default)
+bottom: rule at bottom
+top+bottom: rule at top and bottom
 
 
 --device=...
@@ -7449,6 +7645,12 @@ Replace single dash - by double dash -- in LaTeX output.
 Somewhat intelligent, but may give unwanted edits. Use with great care!
 
 
+--latex_elsevier_journal=...
+
+Sets the journal name for the --latex_style=elsevier style.
+Default: none (no journal name).
+
+
 --ipynb_admon=...
 
 Typesetting of admonitions and quotes.
@@ -7671,7 +7873,7 @@ Combine paragraphs to one line (does not work well).
 
 
 ## Installation of DocOnce and its Dependencies
-<a name="install:doconce"/>
+<a name="install:doconce"></a>
 
 
 Below, we explain the manual installation of all software that may be
@@ -8085,7 +8287,7 @@ appear in the table below.
 
 
 ### Quick Debian/Ubuntu Install
-<a name="install:debian:script"/>
+<a name="install:debian:script"></a>
 
 On Debian (including Ubuntu) systems, it is straightforward to install the
 long series of DocOnce dependencies:
@@ -8265,43 +8467,43 @@ syntax and not references for explaining parts of the text.
 
 
 
- 1. \label{Knuth85} **D. E. Knuth**. 
+ 1. <a name="Knuth85"></a> **D. E. Knuth**. 
     Theory and Practice,
     *EATCS Bulletin*,
     27,
     pp. 14-21,
     1985.
- 2. \label{eqs_doc_2008} **T. H. E. Author**. 
+ 2. <a name="eqs_doc_2008"></a> **T. H. E. Author**. 
     Some Equations,
     2008.
- 3. \label{DocOnce:test} **H. P. Langtangen**. 
+ 3. <a name="DocOnce:test"></a> **H. P. Langtangen**. 
     A Document for Testing DocOnce,
     <http://hplgit.github.io/doconce/test/demo_testdoc.html>.
- 4. \label{Langtangen_Pedersen_2002} **H. P. Langtangen and G. Pedersen**. 
+ 4. <a name="Langtangen_Pedersen_2002"></a> **H. P. Langtangen and G. Pedersen**. 
     Propagation of Large Destructive Waves,
     *International Journal of Applied Mechanics and Engineering*,
     7(1),
     pp. 187-204,
     2002.
- 5. \label{Langtangen_et_al_2002} **H. P. Langtangen, K.-A. Mardal and R. Winther**. 
+ 5. <a name="Langtangen_et_al_2002"></a> **H. P. Langtangen, K.-A. Mardal and R. Winther**. 
     Numerical Methods for Incompressible Viscous Flow,
     *Advances in Water Resources*,
     25,
     pp. 1125-1146,
     2002.
- 6. \label{Langtangen_1994a} **H. P. Langtangen**. 
+ 6. <a name="Langtangen_1994a"></a> **H. P. Langtangen**. 
     Numerical Solution of First Passage Problems in Random Vibrations,
     *SIAM Journal of Scientific and Statistical Computing*,
     15,
     pp. 997-996,
     1994.
- 7. \label{Mardal_et_al_2003a} **K.-A. Mardal, G. W. Zumbusch and H. P. Langtangen**. 
+ 7. <a name="Mardal_et_al_2003a"></a> **K.-A. Mardal, G. W. Zumbusch and H. P. Langtangen**. 
     Software Tools for Multigrid Methods,
     *Advanced Topics in Computational Partial Differential Equations -- Numerical Methods and Diffpack Programming*,
     edited by **H. P. Langtangen and A. Tveito**,
     Springer,
     2003.
- 8. \label{Langtangen_1988d} **H. P. Langtangen**. 
+ 8. <a name="Langtangen_1988d"></a> **H. P. Langtangen**. 
     The FEMDEQS Program System,
     *Department of Mathematics, University of Oslo*,
     1989.
