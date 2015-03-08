@@ -2,8 +2,7 @@
 ### Author
 
 **Hans Petter Langtangen** at Center for Biomedical Computing, Simula Research Laboratory and Department of Informatics, University of Oslo
-% Feb 10, 2015
-
+#### Date: Mar 8, 2015
 <!-- lines beginning with # are doconce comment lines -->
 <!-- (documents can also have mako comment lines) -->
 
@@ -2527,7 +2526,10 @@ side of `&`, as in `Texas A & M`, remove the spaces and result in
 Texas A&M, while words on both sides of `&`, as in `Guns & Roses`,
 preserve the spaces: Guns & Roses. Failing to have spaces before and
 after `&` will result in wrong typesetting of the ampersand in the `html`,
-`latex`, and `pdflatex` formats.
+`latex`, and `pdflatex` formats. If special quoting of the ampersand
+is undesired, e.g., when one has inserted native LaTeX code for tables,
+the command-line option `--no_ampersand_quote` for `doconce format` turns
+off the ampersand treatment for all formats.
 
 ### Footnotes
 
@@ -6103,7 +6105,7 @@ look for options starting with `--latex` to get a more verbose description):
  * `--latex_papersize=a4,a6`
  * `--latex_bibstyle=plain` (name of BibTeX style)
  * `--latex_title_layout=titlepage, std, beamer, doconce_heading, Springer_collection`
- * `--latex_style=std, Springer_lncse, Springer_llncs, Springer_T2, siamltex, siamltexmm, elsevier`
+ * `--latex_style=std, Springer_lncse, Springer_llncs, Springer_lnup, Springer_T2, siamltex, siamltexmm, elsevier`
  * `--latex_list_of_exercises=loe,toc,none` (LaTeX list of exercises, integrated into the table of contents, or no list)
  * `--latex_fancy_header` (chapter/section headings at top of pages, style depends on value of `--latex_section_headings`)
  * `--latex_section_headings=std,blue,strongblue,gray,gray-wide` (standard LaTeX, blue headings, strong blue headings, white in gray box, white in gray box that fills the page width)
@@ -6125,12 +6127,18 @@ look for options starting with `--latex` to get a more verbose description):
 The LaTeX style is much governed by `--latex_title_layout` and `--latex_style`.
 For the former, `titlepage` gives a separate title page; `std` is just standard
 LaTeX handling of title, author, and date; `doconce_heading` is a more modern heading, `Springer_collection` is used with `--latex_style=Springer_lncse` for an edited book; `beamer` is needed if the DocOnce document is to be translated to LaTeX Beamer slides. For `--latex_style`,
-`std` gives standard LaTeX behavior; `Springer_lncse` is for Springer's LNCSE book series style (to be used with `--latex_title_layout=Springer_collection` if the book is an edited book); `Springer_llncs` is for Springer's Lecture Notes in Computer Science series (normally an edited book that also requres `--latex_title_layout=Springer_collection`); `Springer_T2` for Springer's T2 book layout, `siamltex`, for the LaTeX style of papers in standard SIAM journals (also used far beyond SIAM journals and requires the stylefiles `siamltex.cls` and `siam10.clo`), `siamltexmm` for the new multimedia SIAM journal style (requires `siamltex.cls` and `siam10.clo`), `elsevier` for the style of papers to be submitted to Elsevier journals (`--latex_elsevier_journal=` can be used to set the journal name, and the style requires `elsarticle.cls` and `elsarticle-num.bst`).
+`std` gives standard LaTeX behavior; `Springer_lncse` is for Springer's LNCSE book series style (to be used with `--latex_title_layout=Springer_collection` if the book is an edited book); `Springer_llncs` is for Springer's Lecture Notes in Computer Science series (normally an edited book that also requres `--latex_title_layout=Springer_collection`); `Springer_lnup` for Springer's Lecture Notes for Undergraduate Physics books, `Springer_T2` for Springer's T2 book layout, `siamltex`, for the LaTeX style of papers in standard SIAM journals (also used far beyond SIAM journals and requires the stylefiles `siamltex.cls` and `siam10.clo`), `siamltexmm` for the new multimedia SIAM journal style (requires `siamltex.cls` and `siam10.clo`), `elsevier` for the style of papers to be submitted to Elsevier journals (`--latex_elsevier_journal=` can be used to set the journal name, and the style requires `elsarticle.cls` and `elsarticle-num.bst`).
 
 During development of a manuscript, may prefer line numbers, double line spacing, frequent use of inline comments, and label names printed in the margin.
 This is enabled by the options `--latex_line_numbers --latex_double_spacing --latex_todonotes --latex_labels_in_margin`. One may also (automatically) edit the
 `final` argument in the `documentclass` heading to `draft` as this will
 mark overful lines (hboxes).
+
+Another useful option for LaTeX documents is `--no_ampersand_quote`, which
+prevents ampersands from getting a backskash. This is necessary if one
+inserts native latex code for tables
+inside `% if FORMAT in ('latex', 'pdflatex'):` (or similar `preprocess` syntax)
+tests.
 
 
 *Step 2.* In case you did not specify the `--latex_code_style=` option,
@@ -6836,6 +6844,11 @@ here for convenience.
         Specify encoding (e.g., latin1 or utf-8).
         
         
+        --no_ampersand_quote
+        
+        Turn off special treatment of ampersand (&). Needed, e.g., when native latex code for tables are inserted in the document.
+        
+        
         --no_mako
         
         Do not run the Mako preprocessor program.
@@ -7184,6 +7197,12 @@ here for convenience.
         beamer: layout for beamer slides.
         
         
+        --latex_encoding=...
+        
+        Encoding for \usepackage[encoding]{inputenc}.
+        Values: utf8 (default) or latin1.
+        
+        
         --latex_papersize=...
         
         Geometry of page size: a6, a4, std (default).
@@ -7420,6 +7439,11 @@ here for convenience.
         as in exercise environments.
         
         
+        --solutions_at_end
+        
+        Place solutions to exercises at the end of the document.
+        
+        
         --without_solutions
         
         Leave out solution environments from exercises.
@@ -7609,10 +7633,27 @@ here for convenience.
 
 Below, we explain the manual installation of all software that may be
 needed when working with DocOnce documents.
-The impatient way to install what is needed on a Debian-based Linux
-computer (running, e.g., Ubuntu) is to run the
-[`install_doconce.sh`](https://raw.githubusercontent.com/hplgit/doconce/master/doc/src/manual/install_doconce.sh) (or
-[`install_doconce.py`](https://raw.githubusercontent.com/hplgit/doconce/master/doc/src/manual/install_doconce.py)) script.
+The impatient way to install everything what is needed on a Debian-based Linux
+computer (running, e.g., Ubuntu) is to run the Bash script
+[`install_doconce.sh`](https://raw.githubusercontent.com/hplgit/doconce/master/doc/src/manual/install_doconce.sh) or the equivalent Python script
+[`install_doconce.py`](https://raw.githubusercontent.com/hplgit/doconce/master/doc/src/manual/install_doconce.py).
+These scripts gives a comprehensive installation. Some users will prefer to
+install what is needed, and this is explained below.
+
+*Version control systems are needed!* 
+The coming installation instructions require that the version control systems
+Subversion, Mercurial, and Git are installed on your computer.
+
+
+
+*What about Mac and Windows?* 
+DocOnce is primarily tested on GNU/Debian Linux systems, but also to
+a minor extent on Mac OS X. Experience with Windows is limited.
+Since most packages are Python-based and can be installed via `pip install`
+no problems should arise on Mac and Windows. However, some of the
+image processing tools and spell checking apply Unix-specific software.
+
+
 
 ### DocOnce
 
@@ -7624,7 +7665,8 @@ Installation can be done via
         # or if doconce is already installed
         sudo pip install -e git+https://github.com/hplgit/doconce#egg=doconce --upgrade
 
-Alternatively, one can run the standard procedure
+However, the recommended approach is to have a copy of the source on
+the local computer and run `setup.py`:
 
 
         git clone git@github.com:hplgit/doconce.git
@@ -7632,9 +7674,8 @@ Alternatively, one can run the standard procedure
         sudo python setup.py install
         cd ..
 
-Since DocOnce is frequently updated, it is recommended to use the
-above procedure and whenever a problem occurs, make sure to
-update to the most recent version:
+Since DocOnce is frequently updated, it becomes necessary to ensure
+that you work with the most recent version:
 
 
         cd doconce
@@ -7648,12 +7689,17 @@ and wikis can be done without installing any other
 software. However, if you want other formats as output
 (LaTeX, Sphinx, reStructuredText) and assisting utilities such
 as preprocesors, spellcheck, file differences, bibliographies,
-and so on, the software below must be installed.
+and so on, a lot of extra software must be installed.
 
-To install all needed packages on a GNU/Linux Debian system, such as
-Ubuntu, you can jump to the script in the section [Quick Debian/Ubuntu Install](#install:debian:script).
+#### Python v2.7
 
-<!-- Make a debpkg_doconce.txt file with everything that is needed on Debian -->
+First you need Python version 2.7 and the `pip` installation program.
+Unless you already have these, we recommend to install a comprehensive
+Python bundle like [Anaconda](https://store.continuum.io/cshop/anaconda/).
+
+You do not need more software if you avoid using preprocessors, there
+is no bibliography, and you stick to the output formats LaTeX and HTML
+(you need of course LaTeX installed to process `.tex` files).
 
 #### Preprocessors
 
@@ -7661,31 +7707,26 @@ If you make use of the [Preprocess](http://code.google.com/p/preprocess)
 preprocessor, this program must be installed:
 
 
-        svn checkout http://preprocess.googlecode.com/svn/trunk/ preprocess
-        cd preprocess
-        cd doconce
-        sudo python setup.py install
-        cd ..
+        pip install -e svn+http://preprocess.googlecode.com/svn/trunk#egg=preprocess
 
 A much more advanced alternative to Preprocess is
-[Mako](http://www.makotemplates.org). Its installation is most
-conveniently done by `pip`,
+[Mako](http://www.makotemplates.org). Its installation is done by
 
 
         pip install Mako
 
-This command requires `pip` to be installed. On Debian Linux systems,
-such as Ubuntu, the installation is simply done by
+Note that neither Preprocess nor Mako is run if you do not have
+preprocessor directives in your DocOnce source. That is, you only need
+this extra software if you make active use of preprocessors.
+
+#### Bibliography
+
+The Python package [Publish](https://bitbucket.org/logg/publish) is needed if you use a bibliography
+in your document (`cite` commands and a `BIBFILE:` specification).
+The installation is done by
 
 
-        sudo apt-get install python-pip
-
-Alternatively, one can install from the `pip` [source code](http://pypi.python.org/pypi/pip).
-
-Mako can also be installed directly from
-[source](http://www.makotemplates.org/download.html): download the
-tarball, pack it out, go to the directory and run
-the usual `sudo python setup.py install`.
+        pip install -e hg+https://bitbucket.org/logg/publish#egg=publish
 
 #### Image file handling
 
@@ -7722,27 +7763,16 @@ spellcheck. On Debian (including Ubuntu) it is installed by
 
         sudo apt-get install ispell
 
-#### Bibliography
-
-The Python package [Publish](https://bitbucket.org/logg/publish) is needed if you use a bibliography
-in your document. On the website, click on *Clone*, copy the
-command and run it:
-
-
-        hg clone https://bitbucket.org/logg/publish
-
-Thereafter go to the `publish` directory and run the `setup.py` script
-for installing Publish:
-
-
-        cd publish
-        sudo python setup.py
-
 #### Ptex2tex for LaTeX Output
 
-To make LaTeX documents with very flexible choice of typesetting of
-verbatim code blocks you need [ptex2tex](http://code.google.com/p/ptex2tex),
-which is installed by
+Originally, DocOnce relied on the [ptex2tex](http://code.google.com/p/ptex2tex) program for very flexible choice of typesetting of
+verbatim code blocks. A simplified version, `doconce ptex2tex`, is bundled
+with DocOnce. However, even greater flexibility is now offered by the
+`--latex_code_style=` option to `doconce format` so unless you already are
+a `ptex2tex` user, it is recommended to forget about `ptex2tex` and
+just use the `--latex_code_style=` option.
+
+The stand-alone `ptex2tex` program is installed by
 
 
         svn checkout http://ptex2tex.googlecode.com/svn/trunk/ ptex2tex
@@ -7772,33 +7802,19 @@ Note that the `doconce ptex2tex` command, which needs no installation
 beyond DocOnce itself, can be used as a simpler alternative to the `ptex2tex`
 program.
 
-The *minted* LaTeX style is offered by `ptex2tex` and `doconce ptext2tex`
-and popular among many
-users. This style requires the package [Pygments](http://pygments.org)
-to be installed. On Debian Linux,
+#### Pygments and the Minted Code Style
 
-        sudo apt-get install python-pygments
-
-Alternatively, the package can be installed manually:
-
-        hg clone ssh://hg@bitbucket.org/birkenfeld/pygments-main pygments
-        cd pygments
-        sudo python setup.py install
-
-One can also do the simple
+The *minted* LaTeX style is
+popular for typesetting code.
+This style requires the package [Pygments](http://pygments.org)
+to be installed. On Debian Linux, the simplest approach is to
+install `sphinx`:
 
 
         pip install sphinx
 
-which also installs pygments.
-
-If you use the minted style together with `ptex2tex`, you have to
-enable it by the `-DMINTED` command-line argument to `ptex2tex`.
-This is not necessary if you run the alternative `doconce ptex2tex` program.
-
 All use of the minted style requires the `-shell-escape` command-line
-argument when running LaTeX, i.e., `latex -shell-escape` or `pdflatex
--shell-escape`.
+argument when running LaTeX, i.e., `pdflatex -shell-escape`.
 
 Inline comments apply the `todonotes` LaTeX package if the option
 `--latex_todonotes` is given.  The `todonotes` package requires
@@ -7806,18 +7822,17 @@ several other packages: `xcolor`, `ifthen`, `xkeyval`, `tikz`, `calc`,
 `graphicx`, and `setspace`. The relevant Debian packages for
 installing all this are listed below.
 
+
 #### LaTeX packages
 
-Many LaTeX packages are potentially needed (depending on various
-preprocessor variables given to `ptex2tex` or `doconce ptex2tex`.  The
-standard packages always included are `relsize`, `epsfig`, `makeidx`,
+Many LaTeX packages are potentially needed, depending on various
+constructions in the text and command-line options used when compling DocOnce to
+LaTeX. The
+standard packages always required are `relsize`, `makeidx`,
 `setspace`, `color`, `amsmath`, `amsfonts`, `xcolor`, `bm`,
-`microtype`, `titlesec`, and `hyperref`.  The `ptex2tex` package (from
-[ptex2tex](http://code.google.com/p/ptex2tex)) is also included, but
-removed again if `doconce ptex2tex` is run instead of the `ptex2tex`
-program, meaning that if you do not use `ptex2tex`, you do not need
-`ptex2tex.sty`. Optional packages that might be included are `minted`,
-`fontspec`, `xunicode`, `inputenc`, `helvet`, `mathpazo`, `wrapfig`,
+`microtype`, `inputenc`, and `hyperref`.
+Optional packages that might be included in the `.tex` output are `minted`,
+`listings`, `fancyvrb`, `xunicode`, `inputenc`, `helvet`, `mathpazo`, `wrapfig`,
 `calc`, `ifthen`, `xkeyval`, `tikz`, `graphicx`, `setspace`, `shadow`,
 `disable`, `todonotes`, `lineno`, `xr`, `framed`, `mdframe`,
 `movie15`, `a4paper`, and `a6paper`.
@@ -7830,15 +7845,6 @@ Relevant Debian packages that gives you all of these LaTeX packages are
         texlive-latex-extra
         texlive-font-utils
 
-On old Ubuntu 12.04 one has to do `sudo add-apt-repository ppa:texlive-backports/ppa` and `sudo apt-get update` first, or alternatively install these as well:
-
-
-        texlive-math-extra
-        texlive-bibtex-extra
-        texlive-xetex
-        texlive-humanities
-        texlive-pictures
-
 Alternatively, one may pull in `texlive-full` to get all available
 style files.
 
@@ -7846,60 +7852,23 @@ If you want to use the *anslistings* code environment with `ptex2tex`
 (`.ptex2tex.cfg` styles `Python_ANS`, `Python_ANSt`, `Cpp_ANS`, etc.) or
 `doconce ptex2tex` (`envir=ans` or `envir=ans:nt`), you need the
 `anslistings.sty` file. It can be obtained from
-the [ptex2tex source](https://code.google.com/p/ptex2tex/source/browse/trunk/latex/styles/with_license/anslistings.sty). It should get installed
-by the `cp2texmf.sh` script executed above.
+the [ptex2tex source](https://code.google.com/p/ptex2tex/source/browse/trunk/latex/styles/with_license/anslistings.sty). The same code style is in
+"modern DocOnce" just implemented by the command-line option
 
 
-#### reStructuredText (reST) Output
+        "--latex_code_style=default:lst[style=yellow2_fb]"
 
-The `rst` output from DocOnce allows further transformation to LaTeX,
-HTML, XML, OpenOffice, and so on, through the [docutils](http://docutils.sourceforge.net) package.  The installation of the
-most recent version can be done by
+#### Sphinx or reStructuredText Output
 
-
-        svn checkout \
-          http://docutils.svn.sourceforge.net/svnroot/docutils/trunk/docutils
-        cd docutils
-        sudo python setup.py install
-        cd ..
-
-The command
-
-
-        pip install sphinx
-
-installs Docutils along with Sphinx and Pygments.
-
-To use the OpenOffice suite you will typically on Debian systems install
-
-        sudo apt-get install unovonv libreoffice libreoffice-dmaths
-
-There is a possibility to create PDF files from reST documents
-using ReportLab instead of LaTeX. The enabling software is
-[rst2pdf](http://code.google.com/p/rst2pdf). Either download the tarball
-or clone the svn repository, go to the `rst2pdf` directory and
-run the usual `sudo python setup.py install`.
-
-#### Sphinx Output
-
-Output to `sphinx` requires of course the
+Output to `sphinx` or `rst` requires the
 [Sphinx software](http://sphinx.pocoo.org),
 installed by
 
 
-        hg clone https://bitbucket.org/birkenfeld/sphinx
-        cd sphinx
-        sudo python setup.py install
-        cd ..
-
-An alternative is
-
-
-        pip install sphinx
+        pip install sphinx --upgrade
 
 DocOnce comes with many Sphinx themes that are not part of the
-standard Sphinx source distribution. Some of these themes require
-additional Python/Sphinx modules to be installed:
+standard Sphinx source distribution:
 
  * cloud and redcloud: <https://bitbucket.org/ecollins/cloud_sptheme>
  * bootstrap: <https://github.com/ryan-roemer/sphinx-bootstrap-theme>
@@ -7907,14 +7876,39 @@ additional Python/Sphinx modules to be installed:
  * impressjs: <https://github.com/shkumagai/sphinxjp.themes.impressjs>
  * sagecellserver: <https://github.com/kriskda/sphinx-sagecell>
 
-These must be downloaded or cloned, and `setup.py` must be run as shown
-above.
+Appropriate installation commands for these themes are
+
+
+        pip install -e hg+https://bitbucket.org/ecollins/cloud_sptheme#egg=cloud_sptheme
+        pip install -e git+https://github.com/ryan-roemer/sphinx-bootstrap-theme#egg=sphinx-bootstrap-theme
+        pip install -e hg+https://bitbucket.org/miiton/sphinxjp.themes.solarized#egg=sphinxjp.themes.solarized
+        pip install -e git+https://github.com/shkumagai/sphinxjp.themes.impressjs#egg=sphinxjp.themes.impressjs
+        pip install -e git+https://github.com/kriskda/sphinx-sagecell#egg=sphinx-sagecell
+
+It can also be handy to have special typesetting of IPython sessions:
+
+
+        pip install -e git+https://bitbucket.org/hplbit/pygments-ipython-console#egg=pygments-ipython-console
+
+To make OpenOffice or LibreOffice documents from `rst` output, you
+will need more software, typically the following on a Debian system:
+
+
+        sudo apt-get install unovonv libreoffice libreoffice-dmaths
+
+<!-- There is a possibility to create PDF files from reST documents -->
+<!-- using ReportLab instead of LaTeX. The enabling software is -->
+<!-- [rst2pdf](http://code.google.com/p/rst2pdf). Either download the tarball -->
+<!-- or clone the svn repository, go to the `rst2pdf` directory and -->
+<!-- run the usual `sudo python setup.py install`. -->
 
 #### Markdown and Pandoc Output
 
-The DocOnce format `pandoc` outputs the document in the Pandoc
-extended Markdown format, which via the `pandoc` program can be
-translated to a range of other formats. Installation of [Pandoc](http://johnmacfarlane.net/pandoc/), written in Haskell, is most
+The DocOnce format `pandoc` outputs the document in various Markdown
+versions: the Pandoc
+extended Markdown format (which via the `pandoc` program can be
+translated to a range of other formats), strict Markdown, and
+GitHub-flavored Markdown. Installation of [Pandoc](http://johnmacfarlane.net/pandoc/), written in Haskell, is most
 easily done by
 
 
@@ -7965,60 +7959,7 @@ appear in the table below.
 <tr><td align="left">   <code>tkdiff.tcl</code>    </td> <td align="left">   [tkdiff](https://sourceforge.net/projects/tkdiff/)                                       </td> <td align="left">   not in Debian                                                                      </td> </tr>
 </tbody>
 </table>
-### Quick Debian/Ubuntu Install
-<div id="install:debian:script"></div>
 
-On Debian (including Ubuntu) systems, it is straightforward to install the
-long series of DocOnce dependencies:
-
-
-        # Version control systems
-        sudo apt-get install -y mercurial git subversion
-        
-        # Python
-        sudo apt-get install -y idle ipython python-pip python-pdftools texinfo
-        
-        # LaTeX
-        sudo apt-get install -y texlive texlive-extra-utils texlive-latex-extra texlive-math-extra texlive-font-utils
-        # or sudo apt-get install -y texlive-full  # get everything
-        sudo apt-get install -y latexdiff auctex
-        
-        # Image and movie tools
-        sudo apt-get install -y imagemagick netpbm mjpegtools pdftk giftrans gv libav-tools libavcodec-extra-53 libx264-dev ffmpeg mencoder evince mplayer gnome-mplayer totem vlc browser-plugin-vlc
-        
-        # Misc
-        sudo apt-get install -y ispell pandoc libreoffice unoconv libreoffice-dmaths curl a2ps wdiff meld xxdiff diffpdf kdiff3 diffuse
-        
-        # More Python software
-        sudo pip install sphinx  # install pygments and docutils too
-        sudo pip install mako
-        sudo pip install -e svn+http://preprocess.googlecode.com/svn/trunk#egg=preprocess
-        sudo pip install -e hg+https://bitbucket.org/logg/publish#egg=publish
-        
-        sudo pip install -e hg+https://bitbucket.org/ecollins/cloud_sptheme#egg=cloud_sptheme
-        sudo pip install -e git+https://github.com/ryan-roemer/sphinx-bootstrap-theme#egg=sphinx-bootstrap-theme
-        sudo pip install -e hg+https://bitbucket.org/miiton/sphinxjp.themes.solarized#egg=sphinxjp.themes.solarized
-        sudo pip install -e git+https://github.com/shkumagai/sphinxjp.themes.impressjs#egg=sphinxjp.themes.impressjs
-        sudo pip install -e git+https://github.com/kriskda/sphinx-sagecell#egg=sphinx-sagecell
-        sudo pip install -e svn+https://epydoc.svn.sourceforge.net/svnroot/epydoc/trunk/epydoc#egg=epydoc
-        
-        # DocOnce itself
-        rm -rf srclib   # put downloaded software in srclib
-        mkdir srclib
-        cd srclib
-        git clone git@github.com:hplgit/doconce.git
-        cd doconce
-        sudo python setup.py install -y
-        cd ../..
-        
-        # Ptex2tex
-        cd srclib
-        svn checkout http://ptex2tex.googlecode.com/svn/trunk/ ptex2tex
-        cd ptex2tex
-        sudo python setup.py install -y
-        cd latex
-        sh cp2texmf.sh  # copy stylefiles to ~/texmf directory
-        cd ../../..
 
 ## Basic Parsing Ideas
 
