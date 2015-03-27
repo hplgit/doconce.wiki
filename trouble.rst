@@ -5,7 +5,10 @@ DocOnce Troubleshooting
 %%%%%%%%%%%%%%%%%%%%%%%
 
 :Authors: Hans Petter Langtangen
-:Date: Dec 29, 2014
+:Date: Mar 22, 2015
+
+.. contents:: Table of Contents
+   :depth: 2
 
 
 .. admonition:: Disclaimer
@@ -25,6 +28,29 @@ DocOnce Troubleshooting
 
 General Problems
 ================
+
+GitHub gh-pages will not display files starting with a dot or underscore
+------------------------------------------------------------------------
+
+This is a typical problem related to publishing either splitted HTML documents
+or Sphinx versions of documents on GitHub, using a gh-pages branch.
+Filenames starting with a dot (as in ``._mydoc001.html``) or located in
+a directory whose name starts with an underscore (as in ``spninx/_static``)
+will not be properly shown in HTML if not the root directory of the
+gh-pages branch contains a file ``.nojekyll``. This file can be empty.
+A typical fix is::
+
+        Terminal> git checkout gh-pages
+        Terminal> touch .nojekyll
+        Terminal> git add .nojekyll
+        Terminal> git commit -am updates
+        Terminal> git push origin gh-pages
+
+GitHub gh-pages will not display files
+--------------------------------------
+
+A common error is to link to addresses starting with ``https//github.com``
+rather than the required ``http://username.github.io/``.
 
 A newline in equations (double backslash) becomes single backslash and eats up spaces
 -------------------------------------------------------------------------------------
@@ -105,6 +131,23 @@ Without ``<linebreak>`` the rendering becomes
 
 The ``<linebreak>`` is a newline in LaTeX if it has preceding text,
 otherwise it is a ``\vspace{3mm}``. In HTML, ``<linebreak>`` is ``<br>``.
+
+Spellcheck reports a mistakes that I cannot find
+------------------------------------------------
+
+The ``doconce spellcheck`` command strips off a lot of text
+(math, code, syntax tags) before it starts spellchecking. The
+spellchecked text is therefore different from the doconce source!
+Fortunately, the file that is actually spellchecked can be examined.
+If the spellcheck command is::
+
+        doconce spellcheck mydoc
+
+the file ``tmp_stripped_mydoc.do.txt`` contains the text that is actually
+run through spellchecker. Search for the misspelled word there and
+try to find it in the doconce source code. Very often, strange misspellings
+come from a syntax typo that has led to a strange word in the stripped
+version.
 
 Spellcheck reports a lot of mistakes related to LaTeX math
 ----------------------------------------------------------
@@ -956,6 +999,12 @@ simply by automatic editing of the HTML code in a little shell script::
 
 Problems with reveal/deck HTML5 slides
 ======================================
+
+Python Online Tutor code does not work in reveal
+------------------------------------------------
+
+Use the Chrome browser (the code does not work in Firefox in combination
+with reveal HTML5, but it works in plain HTML).
 
 Reveal slides are stacked on top of each other
 ----------------------------------------------
