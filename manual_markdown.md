@@ -2,7 +2,7 @@
 ### Author
 
 **Hans Petter Langtangen** at Center for Biomedical Computing, Simula Research Laboratory and Department of Informatics, University of Oslo
-#### Date: Mar 27, 2015
+#### Date: Mar 28, 2015
 <!-- lines beginning with # are doconce comment lines -->
 <!-- (documents can also have mako comment lines) -->
 
@@ -23,7 +23,7 @@ DocOnce supports a working strategy of never duplicating information.
 Text is written in a single place and then transformed to a number of
 different destinations of diverse type: scientific reports, software
 manuals, books, thesis, software source code, wikis, blog posts, emails,
-etc.  The slogan is: "Write once, include anywhere".
+etc.  The slogan is: "Document once, include anywhere".
 
 Here are some DocOnce features:
 
@@ -40,7 +40,8 @@ Here are some DocOnce features:
     warning, notice, question, etc.) in HTML and LaTeX.
   * DocOnce targets in particular large book projects where many different
     pieces of text and software can be assembled in different ways
-    and published in different formats for different devices.
+    and published in different formats for different devices
+    (see [example](http://hplgit.github.io/setup4book-doconce/doc/web/index.html)).
   * DocOnce enables authors who write for many times of media
     (blog posts, wikis, LaTeX manuscripts, Sphinx, HTML) to use a common
     source language such that lots of different pieces can easily be
@@ -2864,7 +2865,7 @@ The example above can now be written as the generalized reference
         "http://some.net/doc/matheqs.html" cite{math_eqs_2020}].
 
 (Note that there must be no spaces between closing and opening brackets: `][`.)
-When `<div id="sec:eqs"></div>` is found in the current DocOnce document,
+When the label `sec:eqs` is found in the current DocOnce document,
 this generalized reference becomes
 
 
@@ -2903,41 +2904,44 @@ the `Externaldocument` comment after the title, author, and date.
 When compiling DocOnce documents with generalized references
 to `latex` or `pdflatex`,
 all documents listed in
-the `# Externaldocuments:` comment must have been recently compiled
+the `Externaldocuments` comment must have been recently compiled
 such that their `.aux` files *are available and updated*.
 
 Note that cleaning (`doconce clean`)
 of the directory holding an external document will destroy the
-`.aux` file, and `latex` or 'pdflatex` may then complain that
+`.aux` file, and `latex` or `pdflatex` may then complain that
 a file listed as `\externaldocument{}` has no `.aux` file.
 
 
 
 #### Generalized References to Chapters
 
-Very often a reference to a chapter in a book becomes just
-a reference to a complete document, not a specific section,
-if chapters are compiled individually. Here is an example of
-a reference to a chapter in a book:
+A reference to a chapter in a book becomes just
+a reference to a complete stand-alone document
+if chapters are compiled individually. Here is an example:
 
 
         ...as shown in Chapter ref{ch:model}.
 
-If the chapter with label `ch:model` is compiled separately, we would
+This reference works fine if the present document is a book and `ch:model`
+is a label of a chapter in the book. However,
+if the chapter with label `ch:model` is compiled separately, we would
 rather write
 
 
         ...as shown in cite{math_eqs_2020}.
 
-in printed output and perhaps
+where `math_eqs_2020` is the citation label for the external document
+as listed in the Publish database. Or if the output format supports
+hyperlinks, we would perhaps add such a link:
 
 
         the document "Mathematical Equations":
         "http://some.net/doc/matheqs.html" cite{math_eqs_2020}.
 
-in electronic documents with hyperlinks. Such references to
-chapters or complete documents are much like the previously
-generalized references, but now written with `refch` instead
+Such references to
+chapters or complete documents are very much like the previously
+generalized references, but written with `refch` instead
 of `ref`:
 
 
@@ -2945,8 +2949,8 @@ of `ref`:
 
 The only difference between `refch` and `ref` is that the former,
 for `latex` and `pdflatex` output, just use the `cite` text
-and not `internal` if the labels `internal` are not found in
-the document. The following reference,
+and not `internal` if the labels in the `internal` text are not found in
+the document. To be precise, the reference
 
 
         ...as shown in refch[Chapter ref{ch:eqs}][cite{eqs_doc_2008}][
@@ -2957,7 +2961,7 @@ will be
 
         ...as shown in Chapter ref{ch:eqs}.
 
-if `ch:eqs` is a label in the present document. It becomes
+if `ch:eqs` is a label defined in the present document. It becomes
 
 
         ...as shown in Chapter cite{eqs_doc_2008}.
@@ -2991,8 +2995,8 @@ the Publish file, and make a substitution command
 
         doconce subst "Section\s+ref{sec:eqs}" "..." $files
 
-where `"..."` is the generalized reference as shown in the
-examples above.
+where `"..."` is the complete generalized reference for this particular
+reference.
 In other words, with `doconce ref_external` one can automatically
 generate generalized references between, for example, chapters in
 a book that exist as stand-alone documents.
@@ -3005,7 +3009,7 @@ a book that exist as stand-alone documents.
 
 <!-- `\<div id="eqs:g1"></div>` and `\<div id="eqs:g4"></div>` -->
 
-*Warning.* 
+*References to equations.* 
 Generalized references to equations work well in LaTeX, but
 not in other formats as one cannot resolve the equation number
 in the external document. It is then better to write different
@@ -5629,6 +5633,37 @@ A simple scientific report is available in [a lot of different formats](http://h
 How to create the different formats is explained in more depth
 in the coming sections.
 
+### Useful Options for `doconce format`
+
+The `doconce format` command used to translate a DocOnce document to
+an output format performs some syntax check and to notify the user
+about common problems. There are some useful options for turning on
+additional checks:
+
+ * `--labelcheck=on` (or `off`) to check that every `ref` reference
+   has a corresponding `label` definition within the document (this check
+   may lead to wrong diagnostics, e.g., when a label is defined in an
+   external document and referred via generalized references, so the
+   check must be used with care)
+ * `--urlcheck` checks that all URLs referred to in the document are valid.
+
+Other useful options are
+
+ * `--os_prompt=PROMPT>` sets the prompt, here `PROMPT>`, as terminal
+   prompt in output from running OS commands with the `@@@OSCMD` instruction.
+   The value `None` gives no prompt.
+ * `--code_prefix=X` prefixes all `@@@CODE` imports with some path `X`
+   (if the source files are located in some other directory)
+ * `--figure_prefix=X` and `--movie_prefix=X` prefix figure/movie file
+   names with a path or URL
+ * `--sections_down` and `--sections_up` move all sections down or up
+   (e.g., sections become subsections or chapters).
+ * `--tables2csv` translates each table to a CSV file.
+ * `--short_title=X` sets a short title `X` for the document.
+
+Many more options, depending on the output format, are listed in the
+following sections.
+
 ### HTML
 <div id="do2any:html"></div>
 
@@ -7678,6 +7713,12 @@ here for convenience.
         --urlcheck
         
         Check that all URLs referred to in the document are valid.
+        
+        
+        --labelcheck=...
+        
+        Check that all ref{X} has a corresponding \label{X}. Fake examples will fail this check and so will generalized references.
+        Turn on when useful. Values: off (default), on.
         
         
         --short_title=...

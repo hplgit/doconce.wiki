@@ -8,7 +8,7 @@ DocOnce Quick Reference
 =======================
 
 :Authors: Hans Petter Langtangen
-:Date: Mar 27, 2015
+:Date: Mar 28, 2015
 
 .. contents:: Table of Contents
    :depth: 2
@@ -803,8 +803,8 @@ BibTeX ``.bib`` files can easily be combined to a Publish database
 (which DocOnce needs to create bibliographies in other formats
 than LaTeX).
 
-Generalized Citations
----------------------
+Generalized References
+----------------------
 
 There is a *generalized referencing* feature in DocOnce that allows
 a reference with ``ref`` to have one formulation if the label is
@@ -815,8 +815,9 @@ a book assembly of some of the small elements.
 The syntax of a generalized reference is::
 
         ref[internal][cite][external]
-        
-        # Example:
+
+with a specific example being::
+
         As explained in
         ref[Section ref{subsec:ex}][in cite{testdoc:12}][a "section":
         "testdoc.html#___sec2" in the document
@@ -824,12 +825,14 @@ The syntax of a generalized reference is::
         DocOnce documents may include movies.
 
 The output from a generalized reference is the text ``internal`` if all
-"label`_` references in ``internal`` are references to labels in the
-present document. Otherwise, if cite is non-empty and the format is
-``latex`` or ``pdflatex`` one assumes that the references in ``internal``
-are to external documents declared by a comment line ``#
-Externaldocuments: testdoc, mydoc`` (usually after the title, authors,
-and date). In this case the output text is ``internal cite`` and the
+references with ``ref`` in the text ``internal`` are references to labels
+defined in the
+present document. Otherwise, if ``cite`` is non-empty and the format is
+``latex`` or ``pdflatex``, one assumes that the references in ``internal``
+are to external documents declared by a comment line
+``# Externaldocuments: testdoc, mydoc`` (usually after the title, authors,
+and date). In this case the output text is ``internal`` followed by ``cite``,
+and the
 LaTeX package ``xr`` is used to handle the labels in the external
 documents.  If none of the two situations above applies, the
 ``external`` text will be the output.
@@ -1164,7 +1167,7 @@ programming language, very similar to Python.
 
 The command ``doconce format`` first runs ``preprocess`` and then ``mako``.
 Here is a typical example on utilizing ``preprocess`` to include another
-document, ``comment out" a large portion of text, and to write format-specific
+document, "comment out" a large portion of text, and to write format-specific
 constructions::
 
         # #include "myotherdoc.do.txt"
