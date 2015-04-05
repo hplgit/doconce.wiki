@@ -1,11 +1,13 @@
 .. Automatically generated reStructuredText file from DocOnce source
    (https://github.com/hplgit/doconce/)
 
+.. Document title:
+
 DocOnce Troubleshooting
 %%%%%%%%%%%%%%%%%%%%%%%
 
 :Authors: Hans Petter Langtangen
-:Date: Mar 22, 2015
+:Date: Apr 5, 2015
 
 .. contents:: Table of Contents
    :depth: 2
@@ -89,6 +91,16 @@ end of the coloring. Here is an example::
         moving constructions with braces (`label`, `cite`) out of the
         text to be colored.
 
+How can I get a native LaTeX example or other environments?
+-----------------------------------------------------------
+
+LaTeX writers often lack their favorite environments, but DocOnce
+has a way to define such environments, with corresponding typesetting
+also for HTML and all other output formats. See the
+section *User-Defined Environments* in the DocOnce manual. It contains
+all the details for using a standard example or theorem environment
+in LaTeX output.
+
 How can I control the vertical spacing in slides?
 -------------------------------------------------
 
@@ -132,8 +144,8 @@ Without ``<linebreak>`` the rendering becomes
 The ``<linebreak>`` is a newline in LaTeX if it has preceding text,
 otherwise it is a ``\vspace{3mm}``. In HTML, ``<linebreak>`` is ``<br>``.
 
-Spellcheck reports a mistakes that I cannot find
-------------------------------------------------
+Spellcheck reports mistakes that I cannot find
+----------------------------------------------
 
 The ``doconce spellcheck`` command strips off a lot of text
 (math, code, syntax tags) before it starts spellchecking. The
@@ -144,7 +156,7 @@ If the spellcheck command is::
         doconce spellcheck mydoc
 
 the file ``tmp_stripped_mydoc.do.txt`` contains the text that is actually
-run through spellchecker. Search for the misspelled word there and
+run through the spellchecker (``ispell``). Search for the misspelled word there and
 try to find it in the doconce source code. Very often, strange misspellings
 come from a syntax typo that has led to a strange word in the stripped
 version.
@@ -233,6 +245,17 @@ However, the following will not be typeset correctly::
 
 The back-ticks must be removed, or the text can be reformulated as
 in the line above it.
+
+Inline verbatim code or boldface is not detected when used with a footnote
+--------------------------------------------------------------------------
+
+There must be a space between the verbatim code (or boldface words)
+and the footnote bracket::
+
+        The construction `def f(x,y):`[^whitespace] is standard.
+        
+        [^whitespace]: Well, a space before the `y` argument, as in `f(x, y)`,
+        would be the standard.
 
 Inline verbatim code is not detected
 ------------------------------------

@@ -2,7 +2,7 @@
 ### Author
 
 **Hans Petter Langtangen** at Center for Biomedical Computing, Simula Research Laboratory and Department of Informatics, University of Oslo
-#### Date: Mar 28, 2015
+#### Date: Apr 5, 2015
 <!-- lines beginning with # are doconce comment lines -->
 <!-- (documents can also have mako comment lines) -->
 
@@ -4121,6 +4121,212 @@ a summary, while a box is often used to highlight a key finding
 in the running text: an equation, a hypothesis, a theorem, a
 rule, or a conclusion.
 
+### User-Defined Environments
+
+LaTeX writers are often fond of their favorite environments and think
+that formats like DocOnce, Markdown, and HTML are primitive without
+these favorite environments. DocOnce, however, offers *user-defined* environments with begin and end tags, as typical in LaTeX. This section explains
+how to define such user-defined environments.
+
+*Remark.*
+Special environments can always be implemented by Mako code as illustrated
+in the section [Example: Defining a Theorem Environment](#manual:theorem:envir), but the DocOnce user-defined
+environments are easier to use.
+
+For example, suppose you want to typeset examples using
+a native *example* environment in LaTeX, while other formats can
+simply typeset examples as subsections. You can
+then introduce your own example
+environment in DocOnce and write the environment like this:
+
+
+        |bu-example Addition label=ex:math:1p1
+        We have
+        
+        !bt
+        \[ 1 + 1 = 2 \]
+        !et
+        |!eu-example
+
+The convention for this type of examples is to have a title,
+and the title line
+may feature `label=xxx`, where we can use `xxx` as a label for the
+example.
+The example environment above is in the `${FORMAT}` output format
+typeset like this:
+
+
+
+### Example 1: Addition
+<div id="ex:math:1p1"></div>
+
+We have
+
+$$
+ 1 + 1 = 2 
+$$
+
+
+
+The definition of the example environment must be done in a Python
+module `userdef_environments`, located in the same directory as the
+DocOnce source code. In this file (`userdef_environments.py`),
+we must provide a dictionary `envir2format` for translating an
+environment into the right code for a specific format:
+
+
+        envir2format = {
+            'intro': {
+                'latex': r"""
+        \usepackage{amsthm}
+        \theoremstyle{definition}
+        \newtheorem{example}{Example}[section]
+        """,},
+            'example': {
+                'latex': example,
+                'do': do_example,
+                },
+        }
+
+The `intro` key contains initializing statements for the LaTeX and
+HTML formats (the preamble and the `head` tag, respectively).
+Here, we need the `amsthm` package and a definition of the `example`
+environment in LaTeX. No initialization is needed for HTML.
+The other keys are the names of the environments. For each environment,
+we use a function to format the code for a specific output format.
+The `do` key is a default DocOnce formatting, expressed in
+DocOnce syntax and applied if the output format is not present amont
+the other keys. The LaTeX output is here defined by the function
+`example`:
+
+
+        def example(text, titleline, counter, format):
+            """LaTeX typesetting of example environment."""
+            label, titleline = get_label(titleline)
+            s = r"""
+        \begin{example}
+        """
+            if label:
+                s += 'label{%s}\n' % label  # no \ (is added by DocOnce)
+            s += r"""
+        \noindent\emph{%s}.
+        
+        %s
+        \end{example}
+        """ % (titleline, text)
+            return s
+
+The arguments are `text` for the body of the environment, `titleline`
+for the title (everything that comes after `!bc-example` on the line),
+an integer `counter` that counts the number of the current environment
+(1, 2, and so on, which can be used for reference as an alternative to
+the label), and the `format` string holding the user's output format.
+In the present case,
+we add the label inside the example environment if we have a  label
+in the title, and we typeset the title in the emphasize font.
+Otherwise, we rely on the standard `example` (or `newtheorem`)
+LaTeX environment.
+
+In HTML and other formats, we simply typeset the example as a subsection:
+
+
+        def do_example(text, titleline, counter, format):
+            """General typesetting of example environment via a section."""
+            label, titleline = get_label(titleline)
+            s = """
+        
+        ===== Example %d: %s =====
+        """ % (counter, titleline)
+            if label:
+                s += 'label{%s}\n' % label
+            s += '\n%s\n\n' % text
+            return s
+
+We quickly encounter a problem when referring to a specific example.
+In LaTeX, we want to write `Example ref{label}`, using the label
+defined in the example heading. In other formats, this label is a
+section number, or usually the section (example) heading. Different
+wording is needed for different formats. This is easiest accomplished
+by a little Mako function in the top of the DocOnce source:
+
+
+        <%
+        def refex(label, capital=False):
+            if FORMAT in ('latex', 'pdflatex'):
+                return 'Example ref{%s}' % label
+            else:
+                s = 'The ' if capital else 'the '
+                s += 'example in Section ref{%s}' % label
+                return s
+        %>
+
+We can then write something like
+
+
+        ${refex('ex:test:1p1', capital=True)} demonstrates how to do 1+1.
+        That is, the calculation 1+1 appears in ${refex('ex:test:1p1')}.
+
+Note that we distinguish between `capital=True`, which means that the
+example reference opens a sentence, and `capital=False`, which refers
+to a reference later in the sentence. In HTML we see the difference:
+
+
+        The example in the section
+        <a href="#ex:test:1p1">Example 1: A test function</a>
+        demonstrates how to do 1+1.
+        That is, the calculation 1+1 appears in the example in the section
+        <a href="#ex:test:1p1">Example 1: A test function</a>.
+
+while there is no difference in LaTeX since we refer to *Example* with
+capital E anyway:
+
+
+        Example~\ref{ex:test:1p1} demonstrates how to do 1+1.
+        That is, the calculation 1+1 appears in Example~\ref{ex:test:1p1}.
+
+To summarize, the *example* environment together with the `refex` Mako
+function allows you to work with native LaTeX example environments, while
+there is a neat alternative solution for all other formats.
+
+You may take a look at a complete [`userdef_environments.py`](https://github.com/hplgit/doconce/blob/master/test/userdef_environments.py)
+file to see this example environment and another *highligh* environment
+where we define blue boxes in LaTeX and HTML and rely on a standard
+notice admon for all other formats. The highlight environment is
+written like
+
+
+        |bu-highlight Highlight box!
+        This environment is used to highlight something:
+        
+        !bt
+        \[ E = mc^2 \]
+        !et
+        |eu-highlight
+
+and typeset (in `${FORMAT}`) as
+
+*Highlight box!* 
+This environment is used to highlight something:
+
+$$
+ E = mc^2 
+$$
+
+
+
+
+*Tip: Test `userdef_environments.py`!* 
+Make sure you run the `userdef_environments.py` file to check
+that all syntax is correct:
+
+
+        Terminal> python userdef_environments.py
+
+A common error is to have the `envir2format` dictionary defined
+before the functions it refers to.
+
+
+
 
 ## Bibliography (References)
 
@@ -7798,6 +8004,13 @@ here for convenience.
         --quiz_horizontal_rule=...
         
         on (default): <hr> before and after quiz in HTML. off: no <hr>.
+        
+        
+        --quiz_explanations=...
+        
+        on/off
+        (some output formats do not support explanations with figures,
+        math and/or code, this option turns all explanations off.
         
         
         --rst_uio

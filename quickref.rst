@@ -4,11 +4,13 @@
 .. |nbsp| unicode:: 0xA0
    :trim:
 
+.. Document title:
+
 DocOnce Quick Reference
 =======================
 
 :Authors: Hans Petter Langtangen
-:Date: Mar 28, 2015
+:Date: Apr 5, 2015
 
 .. contents:: Table of Contents
    :depth: 2
