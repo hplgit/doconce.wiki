@@ -2,32 +2,11 @@
 ### Author
 
 **Hans Petter Langtangen** at Center for Biomedical Computing, Simula Research Laboratory and Department of Informatics, University of Oslo
-#### Date: Mar 28, 2015
- * When writing a note, report, manual, etc., do you find it difficult
-   to choose the typesetting format? That is, to choose between plain
-   (email-like) text, wiki, Word/OpenOffice, LaTeX, HTML,
-   reStructuredText, Sphinx, XML, etc.  Would it be convenient to
-   start with some very simple text-like format that easily converts
-   to the formats listed above, and then at some later stage
-   eventually go with a particular format?
- * Do you need to write documents in varying formats but find it
-   difficult to remember all the typesetting details of various
-   formats like [LaTeX](http://refcards.com/docs/silvermanj/amslatex/LaTeXRefCard.v2.0.pdf), [HTML](http://www.htmlcodetutorial.com/), [reStructuredText](http://docutils.sourceforge.net/docs/ref/rst/restructuredtext.html), [Sphinx](http://sphinx.pocoo.org/contents.html), and [wiki](http://code.google.com/p/support/wiki/WikiSyntax)? Would it be convenient
-   to generate the typesetting details of a particular format from a
-   very simple text-like format with minimal tagging?
- * Do you have the same information scattered around in different
-   documents in different typesetting formats? Would it be a good idea
-   to write things once, in one format, stored in one place, and
-   include it anywhere?
-
-If any of these questions are of interest, you should keep on reading.
-
-
+#### Date: May 6, 2015
 ## Some DocOnce Features
 
  * Strong support for texts with much math and code.
- * Same source can produce a variety of output formats.
-   The following support LaTeX math and (pygmentized) code:
+ * Same source can produce a variety of output formats:
    * [traditional LaTeX B/W documents for printing](http://hplgit.github.com/teamods/writing_reports/_static/report_4printing.pdf)
    * [color LaTeX PDF documents](http://hplgit.github.com/teamods/writing_reports/_static/report.pdf)
    * [color LaTeX PDF documents for viewing on small phones](http://hplgit.github.com/teamods/writing_reports/_static/report_4phone.pdf)
@@ -100,32 +79,34 @@ GitHub).
 
 ### What Can DocOnce Be Used For?
 
-LaTeX is ideal for articles, thesis, and books, but not so suited
-for web documents. Nice environments for web documents, such as
-Sphinx, Markdown, or plain HTML, are not particularly well
-suited for thesis and books. IPython notebooks are ideal for
-documenting computational experiments, but do not (yet) meet the
-requirements of books and thesis.
-
-What about migrating a part of a book to blog posts? What about making
-an MS Word version of parts or an untagged text for inclusion in
-email?  What about efficiently generating slides in modern HTML5
-style?  DocOnce enables all this with just *one source* (the slogan is
-*document once - include anywhere*).
+LaTeX is ideal for articles, thesis, and books, but the PDF files does
+not look fresh and modern on tablets and phones or big computer
+screens. For the latter type of media you need HTML-based documents
+with strong support for nice layouts. Tools like
+Sphinx, Markdown, or plain HTML with Bootstrap are then more
+appropriate than LaTeX, but involves a very different syntax.
+DocOnce lets you write one text in one place and then generate
+the most appropriate language for the media you want to target.
 DocOnce also
-has many extra features for supporting documents with much code and
-mathematics, not found in any of the mentioned formats.
+has many extra features for supporting large documents with much code and
+mathematics, not found in any of other publishing tool.
 
 ### Basic Syntax
 
 Here is an example of some simple text written in the DocOnce format:
 
 
-        ======= First a Section Heading =======
+        ======= First a Section Heading with 7 = Characters =======
         
-        Section headings have 7 equality characters before and after the heading.
-        With 9 characters we have a chapter heading, 5 gives a subsection
-        heading, and 3 a subsubsection heading.
+        ===== Then a Subsection Heading with 5 = Characters =====
+        
+        === Finally a Subsubection Heading with 3 = Characters ===
+        
+        You can also have paragraphs with a paragraph heading surrounded
+        by double underscores are the beginning of a line.
+        
+        __This is a paragraph heading.___
+        And here comes the text.
         
         ===== A Subsection with Sample Text =====
         \label{my:first:sec}
@@ -138,7 +119,7 @@ Here is an example of some simple text written in the DocOnce format:
         
         Below the section title we have a *label*, which can be used to
         refer to Section ref{my:first:sec}.
-        References to equations, such as \eqref{myeq1}, work in the same
+        References to equations, such as (ref{myeq1}), work in the same
         LaTeX-inspired way.
         
         Lists are typeset as you would do in email,
@@ -153,12 +134,13 @@ Here is an example of some simple text written in the DocOnce format:
         
           o item 1
           o item 2
-          o item 3
+          o item 3,
+            but be careful with the indentation of the next lines!
         
-        __Hyperlinks.__ Paragraph headings are surrounded by double underscores.
+        __Hyperlinks.__
         URLs with a link word are possible, as in "hpl": "http://folk.uio.no/hpl".
-        If the word is URL, the URL itself becomes the link name,
-        as in "URL": "tutorial.do.txt". DocOnce distinguishes between paper
+        If the word is just URL, the URL itself becomes the link name,
+        as in URL: "tutorial.do.txt". DocOnce distinguishes between paper
         and screen output. In traditional paper output, in PDF generated from LaTeX
         generated from DocOnce, the URLs of links appear as footnotes.
         With screen output, all links are clickable hyperlinks, except in
@@ -169,7 +151,12 @@ Here is an example of some simple text written in the DocOnce format:
         a space after `name:`), e.g., such as [hpl: here I will make some
         remarks to the text]. Inline comments can be removed from the output
         by a command-line argument (see Section ref{doconce2formats} for an
-        example).
+        example). Inline comments can also be used for detailed editing of
+        text, much like track changes in word, to illustrate how a text
+        is revised. (However, for seeing how others have revised the text, I
+        strongly recommend using Git for version control and running `git diff`
+        on the appropriate versions, or you can click on differences at
+        GitHub if the files are hosted there.)
         
         __Footnotes.__ Adding a footnote[^footnote] is also possible.
         
@@ -178,7 +165,7 @@ Here is an example of some simple text written in the DocOnce format:
         __Tables.__
         Tables are also written in the plain text way, e.g.,
         
-          |--------------------------------|
+          |--c--------c-----------c--------|
           |time  | velocity | acceleration |
           |---r-------r-----------r--------|
           | 0.0  | 1.4186   | -5.01        |
@@ -186,16 +173,25 @@ Here is an example of some simple text written in the DocOnce format:
           | 4.0  | 1.1E+1   | 14.717624    |
           |--------------------------------|
         
-        # lines beginning with # are comment lines
+        The characters `c`, `r`, and `l` can be inserted, as illustrated above,
+        for aligning the headings and the columns (center, right, left).
+        
+        # Lines beginning with # are comment lines.
 
 The DocOnce text above results in the following little document:
 
 
-## First a Section Heading
+## First a Section Heading with 7 = Characters
 
-Section headings have 7 equality characters before and after the heading.
-With 9 characters we have a chapter heading, 5 gives a subsection
-heading, and 3 a subsubsection heading.
+### Then a Subsection Heading with 5 = Characters
+
+#### Finally a Subsubection Heading with 3 = Characters
+
+You can also have paragraphs with a paragraph heading surrounded
+by double underscores are the beginning of a line.
+
+*This is a paragraph heading.*
+And here comes the text.
 
 ### A Subsection with Sample Text
 <div id="my:first:sec"></div>
@@ -208,10 +204,10 @@ example".
 
 Below the section title we have a *label*, which can be used to
 refer to the section [A Subsection with Sample Text](#my:first:sec).
-References to equations, such as \eqref{myeq1}, work in the same
+References to equations, such as '\eqref{myeq1}', work in the same
 LaTeX-inspired way.
 
-Lists are typeset as you would do in an email,
+Lists are typeset as you would do in email,
 
   * item 1
   * item 2,
@@ -219,17 +215,16 @@ Lists are typeset as you would do in an email,
   * item 3
 
 Note the consistent use of indentation (as in Python programming!).
-
-Lists can also have numbered items instead of bullets, just use an `o`
-(for ordered) instead of the asterisk:
+Lists can also have automatically numbered items instead of bullets,
 
  1. item 1
  2. item 2
- 3. item 3
+ 3. item 3,
+    but be careful with the indentation of the next lines!
 
-*Hyperlinks.* Paragraph headings are surrounded by double underscores.
+*Hyperlinks.*
 URLs with a link word are possible, as in [hpl](http://folk.uio.no/hpl).
-If the word is URL, the URL itself becomes the link name,
+If the word is just URL, the URL itself becomes the link name,
 as in <tutorial.do.txt>. DocOnce distinguishes between paper
 and screen output. In traditional paper output, in PDF generated from LaTeX
 generated from DocOnce, the URLs of links appear as footnotes.
@@ -237,15 +232,18 @@ With screen output, all links are clickable hyperlinks, except in
 the plain text format which does not support hyperlinks.
 
 *Inline comments.*
-DocOnce also allows inline comments such as [hpl 1: here I will make
-some remarks to the text] for allowing authors to make notes. Inline
-comments can be removed from the output by a command-line argument
-(see the section [From DocOnce to Other Formats](#doconce2formats) for an example). Ordinary comment
-lines start with `#` and are copied to comment lines in the
-output format.
+DocOnce also allows inline comments of the form [name 1: comment] (with
+a space after `name:`), e.g., such as [hpl 2: here I will make some
+remarks to the text]. Inline comments can be removed from the output
+by a command-line argument (see the section [From DocOnce to Other Formats](#doconce2formats) for an
+example). Inline comments can also be used for detailed editing of
+text, much like track changes in word, to illustrate how a text
+is revised. (However, for seeing how others have revised the text, I
+strongly recommend using Git for version control and running `git diff`
+on the appropriate versions, or you can click on differences at
+GitHub if the files are hosted there.)
 
-*Footnotes.*
-Adding a footnote[^footnote] is also possible.
+*Footnotes.* Adding a footnote[^footnote] is also possible.
 
 [^footnote]: The syntax for footnotes is borrowed from Extended Markdown.
 
@@ -262,40 +260,27 @@ Tables are also written in the plain text way, e.g.,
 <tr><td align="right">   4.0     </td> <td align="right">   1.1E+1      </td> <td align="right">   14.717624       </td> </tr>
 </tbody>
 </table>
-### Mathematics and Computer Code
+The characters `c`, `r`, and `l` can be inserted, as illustrated above,
+for aligning the headings and the columns (center, right, left).
 
-Inline mathematics, such as $\nu = \sin(x)$,
-allows the formula to be specified both as LaTeX and as plain text.
-This results in a professional LaTeX typesetting, but in formats
-not supporting LaTeX mathematics
-the text version normally looks better than raw LaTeX mathematics with
-backslashes. An inline formula like $\nu = \sin(x)$ is
-typeset as
+<!-- Lines beginning with # are comment lines. -->
 
 
-        $\nu = \sin(x)$|$v = sin(x)$
+### Mathematics
 
-The pipe symbol acts as a delimiter between LaTeX code and the plain text
-version of the formula. If you write a lot of mathematics, only the
-output formats `latex`, `pdflatex`, `html`, `sphinx`, and `pandoc`
-are of interest
-and all these support inline LaTeX mathematics so then you will naturally
-drop the pipe symbol and write just
+Inline mathematics, such as $\nu = \sin(x)$ is written exactly as in LaTeX:
 
 
         $\nu = \sin(x)$
 
-However, if you want more textual formats, like plain text or reStructuredText,
-the text after the pipe symbol may help to make the math formula more readable
-if there are backslahes or other special LaTeX symbols in the LaTeX code.
-
 Blocks of mathematics are typeset with raw LaTeX, inside
-`!bt` and `!et` (begin TeX, end TeX) instructions:
+`!bt` and `!et` (begin TeX, end TeX) directives:
 
 
         !bt
         \begin{align}
-        {\partial u\over\partial t} &= \nabla^2 u + f, \label{myeq1}\\ 
+        {\partial u\over\partial t} &= \nabla^2 u + f,
+        \label{myeq1}\\ 
         {\partial v\over\partial t} &= \nabla\cdot(q(u)\nabla v) + g
         \end{align}
         !et
@@ -326,13 +311,12 @@ LaTeX writers who adopt DocOnce need to pay attention to the following:
    and `ipynb` formats.
  * Only five equation environments can be used: `\[ ... \]`,
    `equation*`, `equation`, `align*`, and `align`.
- * Newcommands in mathematical formulas are allowed, but not in
-   the running text. Newcommands must be defined in files with names
+ * Newcommands in mathematical formulas are allowed (but not in
+   the running text). Newcommands must be defined in files with names
    `newcommands*.tex`.
  * MediaWiki (`mwiki`) does not support references to equations.
-
-(DocOnce performs extensions to `sphinx` and other formats such that
-labels in `align` environments work well.)
+   DocOnce has extended Markdown, Sphinx, and HTML to better support
+   equation referencing (across web pages for example).
 
 *Remark.* 
 Although DocOnce allows user-defined styles in the preamble of LaTeX output,
@@ -347,6 +331,8 @@ tables, and
 `subfigure` (combine image files to one file instead, via `doconce combine_images`).
 
 
+
+### Computer Code
 
 You can have blocks of computer code, starting and ending with
 `!bc` and `!ec` instructions, respectively.
@@ -375,13 +361,32 @@ A code block must come after some plain sentence (at least for successful
 output to `sphinx`, `rst`, and formats close to plain text),
 not directly after a section/paragraph heading or a table.
 
+Blocks of computer code has *named environments*, such as *pycod*. The *py*
+stands for Python and *cod* indicates a code snippet that cannot be run
+without more code. Another example is *fpro*, *f* for Fortran and *pro* for
+a complete program that will run as it stands. There is support for
+code in C, C++, Fortran, Java, Python, Perl, Ruby, JavaScript, HTML, and LaTeX,
+
+<!-- Note: the @@@CODE command starts in column 2 below such that we fool -->
+<!-- DocOnce to drop copying the file... -->
 
 One can also copy computer code directly from files, either the
-complete file or specified parts.  Computer code is then never
-duplicated in the documentation (important for the principle of
-avoiding copying information!).
+complete file or specified parts, e.g,
 
-Another document can be included by writing `# #include "mynote.do.txt"`
+
+         @@@CODE src/myprog.py fromto: def regression\(@import mymod
+
+The copying is based on regular expressions and not on line numbers, which
+makes the specifications much more robust during software and document
+developing. With the `@@@CODE` command,
+computer code is never
+duplicated in the documentation (important for the principle of
+avoiding copying information!) and once the software is updated, the
+next compilation of the document is up-to-date.
+
+*Inclusion of files.*
+Another DocOnce document or any file
+can be included by writing `# #include "mynote.do.txt"`
 at the beginning of a line.  DocOnce documents have
 extension `do.txt`. The `do` part stands for doconce, while the
 trailing `.txt` denotes a text document so that editors gives you
@@ -434,6 +439,10 @@ Here is an example:
         ===== References =====
         
         BIBFILE: papers.pub
+
+DocOnce applies [Publish](https://bitbucket.org/logg/publish) for specifying bibliographies because
+this tool has more functionality than BibTeX, but any BibTeX database can
+be automatically converted to the simple Publish format.
 
 For further details on functionality and
 syntax we refer to the `doc/manual/manual.do.txt` file
@@ -887,18 +896,20 @@ Blog posts at Google can also be published [automatically through email](http://
 A Python program can send the contents of the HTML file
 to the blog site's email address using the packages  `smtplib` and `email`.
 
-WordPress (`wordpress.com`) allows raw HTML code in blogs,
-but has very limited
-LaTeX support, basically only formulas. The `--wordpress` option to
-`doconce` modifies the HTML code such that all equations are typeset
-in a way that is acceptable to WordPress.
-Look at a [simple doconce example](http://doconce.wordpress.com)
-and a [scientific report](http://doconcereportdemo.wordpress.com/)
-to see blog posts with mathematics and code on WordPress.
+WordPress (`wordpress.com`) allows raw HTML code in blogs, but has
+very limited LaTeX support, basically only formulas. The `--wordpress`
+option to `doconce` modifies the HTML code such that all equations are
+typeset in a way that is acceptable to WordPress.  Look at a [simple
+doconce example](http://doconce.wordpress.com) and a [scientific
+report](http://doconcereportdemo.wordpress.com/) to see blog posts
+with mathematics and code on WordPress.
 
 Speaking of WordPress, the related project <http://pressbooks.com> can take raw HTML code (from DocOnce, for
-instance) and produce very nice-looking books.  There is no support
-for mathematics in the text, though.
+instance, but use the `--wordpress` option)
+and produce very nice-looking books.  There is support for LaTeX
+mathematics as in WordPress blog posts, meaning that one cannot refer
+to equations.
+
 
 ### Pandoc and Markdown
 <div id="do2any:pandoc"></div>
@@ -1726,6 +1737,14 @@ and reuse it the next time `doconce sphinx_dir` is run
         doconce sphinx_dir theme=scipy_lectures \ 
                            conf.py=../some/path/conf.py mydoc
 
+*RunestoneInteractive books.*
+The `doconce format sphinx` command accepts an option `--runestone`
+for generating [RunestoneInteractive](http://runestoneinteractive.org)
+books (which build on Sphinx).
+You must run the generated `automake_sphinx.py` also with a `--runestone`
+option to generate these type of documents.
+
+
 #### The manual Sphinx procedure
 
 If it is not desirable to use the autogenerated scripts explained
@@ -2073,6 +2092,10 @@ here for convenience.
         where foreground and background color is inherited from the
         surroundnings (e.g., to avoid the red Boostrap color).
         Default: on (use the css-specified typesetting of <pre> tags).
+        NOTE: the naming "html_code_style" is not optimal: it has nothing
+        to do with code block style, but the <code> tag for inline verbatim text
+        in the context of bootstrap css styles.
+        
         
         
         --html_pre_style=...
@@ -2082,6 +2105,7 @@ here for convenience.
         Default: on (use the css-specified typesetting of <pre> tags).
         This option is most relevant for Bootstrap styles to
         avoid white background in code blocks inside colorful admons.
+        
         
         
         --html_toc_depth=...
@@ -2468,7 +2492,7 @@ here for convenience.
         The color to be used as background in admonitions.
         Either rgb tuple or saturated color a la yellow!5:
           --latex_admon_color=0.1,0.1,0.4
-         '--latex_admon_color=yellow!5'
+          '--latex_admon_color=yellow!5'
         Note the quotes, needed for bash, in the latter example.
         
         If --latex_admon=mdfbox, the background of the title and
@@ -2478,6 +2502,11 @@ here for convenience.
         
         doconce replace 'linecolor=black,' 'linecolor=darkblue,' mydoc.tex
         doconce subst 'frametitlebackgroundcolor=.*?,' 'frametitlebackgroundcolor=blue!5,' mydoc.tex
+        
+        Actually, this particular (and common) edit is automatically done by the option
+          --latex_admon_color=bluestyle
+          --latex_admon_color=yellowstyle
+        (the latter has color yellow!5 instead and yellow!20 for the border)
         
         
         
@@ -2496,8 +2525,8 @@ here for convenience.
         admons.
         If specifying a number, say 2, as in --latex_admon_envir_map=2,
         an envir like pycod gets the number appended: pycod2. One can
-        then in doconce ptex2tex (or ptex2tex) specify the typesetting
-        of pycod2 environments.
+        then in --latex_code_style= or in doconce ptex2tex or ptex2tex
+        specify the typesetting of pycod2 environments.
         Otherwise the specification must be a mapping for each envir
         that should be changed inside the admons:
         --latex_admon_envir_map=pycod-pycod_yellow,fpro-fpro2
@@ -2534,11 +2563,21 @@ here for convenience.
         Default: none (no journal name).
         
         
+        --ipynb_cite=...
+        
+        Typesetting of bibliography.
+        plain: simple native typesetting (same as pandoc) (default)
+        latex: ipynb support for latex-style bibliographies.
+        
+        
         --ipynb_admon=...
         
-        Typesetting of admonitions and quotes.
+        Typesetting of admonitions (hint, remarks, box, notice, summary,
+        warning, question, block - quotes are typeset as quotes).
         quote: as Markdown quote (default) with gray line on the left.
         paragraph: just the content with the title as paragraph heading.
+        hrule: title with horizontal rule above and below, then text and
+        horozontal rule.
         
         
         --ipynb_figure=...
@@ -2620,6 +2659,11 @@ here for convenience.
         Terminal prompt in output from running OS commands (the
         @@@OSCMD instruction). None or empty: no prompt, just the command;
         nocmd: no command, just the output. Default is "Terminal>".
+        
+        
+        --code_skip_until=...
+        
+        @@@CODE import: skip lines in files up to (and incuding) specified line.
         
         
         --code_prefix=...
@@ -2737,6 +2781,13 @@ here for convenience.
         --quiz_horizontal_rule=...
         
         on (default): <hr> before and after quiz in HTML. off: no <hr>.
+        
+        
+        --quiz_explanations=...
+        
+        on/off
+        (some output formats do not support explanations with figures,
+        math and/or code, this option turns all explanations off.
         
         
         --rst_uio
