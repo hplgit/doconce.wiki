@@ -10,7 +10,7 @@ DocOnce Quick Reference
 =======================
 
 :Authors: Hans Petter Langtangen
-:Date: Apr 16, 2015
+:Date: May 6, 2015
 
 .. contents:: Table of Contents
    :depth: 2
@@ -508,6 +508,19 @@ part of the file (here from ``name=`` until the end of the file).
 Copying a part will by default lead to ``!bc shcod``, which indicates a
 code snippet that normally needs more code to run properly.
 
+The ``--code_prefix=text`` option adds a path ``text`` to the filename specified
+in the ``@@@CODE`` command. For example::
+
+         @@@CODE src/myfile.py
+
+and ``--code_prefix=http://some.place.net``, the file::
+
+        http://some.place.net/src/myfile.py
+
+will be included. If source files have a header with author, email, etc.,
+one can remove this header by the option ``'--code_skip_until=# ---``.
+The lines up to and including (the first) ``# ---`` will then be excluded.
+
 Important warnings:
 
  * A code block must come after some plain sentence (at least for successful
@@ -864,7 +877,7 @@ list of capabilities::
 
         DocOnce version 1.0.3
         Usage: doconce command [optional arguments]
-        commands: format help sphinx_dir subst replace replace_from_file clean spellcheck ptex2tex guess_encoding expand_commands expand_mako combine_images change_encoding capitalize gwiki_figsubst md2html md2latex remove_inline_comments apply_inline_edits grab remove remove_exercise_answers split_rst split_html slides_html slides_beamer slides_markdown latin2html grep latex_header latex_footer latex_problems ref_external html_colorbullets list_fig_src_files list_labels teamod sphinxfix_localURLs latex_exercise_toc insertdocstr old2new_format linkchecker latex2doconce latex_dislikes html2doconce pygmentize makefile diff gitdiff fix_bibtex4publish csv2table
+        commands: format help sphinx_dir subst replace replace_from_file clean spellcheck ptex2tex guess_encoding expand_commands expand_mako combine_images change_encoding capitalize gwiki_figsubst md2html md2latex remove_inline_comments apply_inline_edits grab remove remove_exercise_answers split_rst split_html slides_html slides_beamer slides_markdown latin2html grep latex_header latex_footer latex_problems ref_external html_colorbullets list_fig_src_files list_labels teamod sphinxfix_localURLs latex_exercise_toc insertdocstr old2new_format linkchecker latex2doconce latex_dislikes html2doconce pygmentize makefile diff gitdiff fix_bibtex4publish csv2table extract_exercises
         
         
         # transform doconce file to another format
@@ -932,6 +945,9 @@ list of capabilities::
         
         # replace bullets in lists by colored bullets
         doconce html_colorbullets file1.html file2.html ...
+        
+        # extract all exercises (projects and problems too)
+        doconce extract_exercises tmp_mako__mydoc
         
         # grab selected text from a file
         doconce grab   --from[-] from-text [--to[-] to-text] somefile > result
@@ -1151,10 +1167,14 @@ the environments:
 
  * ``sol``: full solution to exercise or sub-exercise
 
+ * ``hint``: multiple help items in an exercise or sub-exercise
+
  * ``quote``: indented text
 
- * ``notice``, ``summary``, ``warning``, ``question``, ``hint``: admonition boxes with
-    custom title, special icon, and (frequently) background color
+ * ``notice``, ``summary``, ``warning``, ``question``: admonition boxes with
+    custom title, special icon, and (sometimes) background color
+
+ * ``block``, ``box``: simpler boxes (``block`` may have title but never any icon)
 
  * ``pop``: text to gradually pop up in slide presentations
 

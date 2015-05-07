@@ -10,7 +10,7 @@ DocOnce Description
 %%%%%%%%%%%%%%%%%%%
 
 :Authors: Hans Petter Langtangen
-:Date: Apr 5, 2015
+:Date: May 6, 2015
 
 .. lines beginning with # are doconce comment lines
 
@@ -56,7 +56,7 @@ Here are some DocOnce features:
     and published in different formats for different devices
     (see `example <http://hplgit.github.io/setup4book-doconce/doc/web/index.html>`__).
 
-  * DocOnce enables authors who write for many times of media
+  * DocOnce enables authors who write for many types of media
     (blog posts, wikis, LaTeX manuscripts, Sphinx, HTML) to use a common
     source language such that lots of different pieces can easily be
     brought together later to form a coherent (big) document.
@@ -66,7 +66,7 @@ Here are some DocOnce features:
     for the start and end lines.
 
   * DocOnce first runs two preprocessors (Preprocess and Mako), which
-    allow programming constructs (includes, if-tests, function calls)
+    allow programming constructs (includes, if-tests, function calls, variables)
     as part of the text. This feature makes it easy to write *one text*
     with different flavors: long vs short text, Python vs Matlab code
     examples, experimental vs mature content.
@@ -327,16 +327,6 @@ say ``.eps`` when requesting an HTML format, DocOnce tries to find another
 file, and if not, the given file is converted to a proper format
 (using ImageMagick's ``convert`` utility).
 
-The height, width, and frac keywords can be included
-if desired and may have effect for some formats: the height and width
-are used for output in the formats ``html``, ``rst``, ``sphinx``, while
-the frac specification is used for ``latex`` and ``pdflatex`` to specify
-the width of the image as a fraction of the text width.
-
-The figure caption is optional. If omitted, the figure appears "inline"
-in the text without any figure environment in LaTeX formats or HTML.
-The caption may contain a label for referencing the figure.
-
 
 .. warning::
     Note the comma
@@ -349,6 +339,26 @@ The caption may contain a label for referencing the figure.
     newlines in a long caption will destroy the formatting (only the
     part of the caption appearing on the same line as ``FIGURE:`` will be
     included in the formatted caption).
+
+
+
+
+The height, width, and frac keywords can be included
+if desired and may have effect for some formats: the height and width
+are used for output in the formats ``html``, ``rst``, ``sphinx``, while
+the frac specification is used for ``latex`` and ``pdflatex`` to specify
+the width of the image as a fraction of the text width.
+
+The figure caption is optional. If omitted, the figure appears "inline"
+in the text without any figure environment in LaTeX formats or HTML.
+The caption may contain a label for referencing the figure.
+
+
+.. admonition:: Tip: use linebreak to insert space around inline figures
+
+   Sometimes inline figures (``FIGURE`` line without caption) get squeezed
+   into the text. You can add vertical space in LaTeX and HTML by
+   inserting seeral lines with ``<linebreak>``.
 
 
 
@@ -3383,12 +3393,13 @@ if ``mydoc.do.txt`` is the name of the DocOnce file.  The file contains
 a list of dictionaries, where keys in the dictionary corresponds to
 elements in the exercise: filename, solution file, answer, label, list
 of hints, list of subexercises, closing remarks, and the main body of
-text. From this data structure it is easy to generate stand-alone
-documents with exercises, problems, and projects with or without
-short answers and full solutions.
+text.
+
+Typesetting of Exercises
+~~~~~~~~~~~~~~~~~~~~~~~~
 
 Tailored formatting of exercises in special output formats can make
-use of the elements in an exercise.  For example, one can image web
+use of the elements in an exercise.  For example, one can imagine web
 formats where the hints are displayed one by one when needed and where
 the result file can be uploaded. One can also think of mechanisms for
 downloading the solution file if the result file meets certain
@@ -3408,7 +3419,9 @@ or *Project:* word, so that references like::
 
 works well in all formats (i.e., no double ``Problem Problem`` appears).
 
-**Remark.**
+Remark on Typesettng of Examples
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
 Examples are *not* typeset similarly to exercises unless one adds
 the command-line option ``--examples_as_exercises``. That is, without
 this option, any heading and starting with ``Example:`` makes DocOnce
@@ -3439,6 +3452,270 @@ There is a special LaTeX environment for the exercises that one can
 use to further tailor the appearance of exercises (given that one
 edits the ``.tex`` file, preferably by a script after each ``doconce format``
 command).
+
+Extracting Exercises in a Separate Document
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The command::
+
+        Terminal> doconce extract_exercises tmp_mako__mydoc.do.txt --filter=key1;key2
+
+extracts all exercises in ``mydoc.do.txt`` with keywords ``key1`` or ``key2``
+in a separate document ``mydoc_exer.do.txt``. For example, this feature can
+be used to extract all exercises suitable for being published as
+IPython/Jupyter notebooks (and perhaps automatically graded by "`nbgrader`" "https://github.com/jupyter/nbgrader"). Just attach the keyword ``ipynb`` to all
+exercises suitable for the IPython/Jupyter notebook and run the command
+with ``--filter=ipynb``. Without ``--filter=``, the ``extract_exercises`` utility
+extracts all exercises such that one can publish this document separately,
+with or without solutions and/or short answers.
+By "exercise" we here mean all exerices, problems,
+and projects.
+
+Example on an Exercise
+----------------------
+
+The next section show the typesetting of the following exercise.
+For output in HTML with various Bootstrap styles, hints and answers
+appear as unfolded sections - one must click to open the text::
+
+        ===== Exercise: Compute integrals =====
+        label{doconce:manual:exercise:ex}
+        file=integrals.py
+        keywords=integrals
+        
+        Use the most appropriate tools to answer the various subexercises.
+        
+        !bsubex
+        What is 1+1?
+        
+        !bhint
+        Your brain is a perfectly appropriate tool for this task.
+        !ehint
+        !esubex
+        
+        !bans
+        2
+        !eans
+        
+        !bsubex
+        What is the integral of $e^{-at}\sin(wx)$?
+        
+        !bhint
+        Assume $a$ and $w$ real.
+        !ehint
+        
+        !bsol
+        This is an easy task for SymPy:
+        
+        !bc pyshell
+        >>> import sympy as sp
+        >>> x = sp.symbols('x')
+        >>> a, w = sp.symbols('a w', real=True,positive=True)
+        >>> F = sp.integrate(sp.exp(-a*x)*sp.sin(w*x), x)
+        >>> F
+        -a*sin(w*x)/(a**2*exp(a*x) + w**2*exp(a*x)) -
+        w*cos(w*x)/(a**2*exp(a*x) + w**2*exp(a*x))
+        >>> sp.simplify(F)
+        -(a*sin(w*x) + w*cos(w*x))*exp(-a*x)/(a**2 + w**2)
+        !ec
+        That is, $-\frac{e^{- a x}}{a^{2} + w^{2}}
+        \left(a \sin{\left (w x \right )}
+        + w \cos{\left (w x \right )}\right)$.
+        !esol
+        !esubex
+        
+        !bsubex
+        Compute $\int_{-\infty}^1 e^{-x^4}dx$.
+        
+        !bsol
+        Continuing the last session,
+        
+        !bc pyshell
+        >>> F = sp.integrate(sp.exp(-x**4), (x, -sp.oo, 0))
+        >>> F
+        gamma(1/4)/4
+        >>> F.evalf()
+        0.906402477055477
+        !ec
+        !esol
+        !esubex
+        
+        !bsubex
+        !bquiz
+        Q: What is correct about the integral $\int e^{-t^2}dt$?
+        
+        Cw: The integral is the error function.
+        E: Almost correct, but the error function has a slightly different
+        definition:
+        
+        !bt
+        \[ \hbox{erf}(x) = \frac{2}{\sqrt{2}}\int_{0}^x e^{-t^2}dt.\]
+        !et
+        
+        Cw: It cannot be computed.
+        E: That would be correct if computed means ``calculated as
+        a closed-form formula by hand'', but the integral
+        $\int_a^b e^{-t^2}dt$? can be easily computed numerical
+        methods.
+        
+        Cr: It equals
+        
+        !bt
+        \[ \frac{\Gamma{\left(\frac{1}{4} \right)}
+        \gamma\left(\frac{1}{4}, x^{4}\right)}{16
+        \Gamma{\left(\frac{5}{4} \right)}},\]
+        !et
+        where $\Gamma(x)$ is the (upper) incomplete gamma function
+        and $\gamma(x)$ is the lower incomplete gamma function
+        (see "Wikipedia":
+        "http://en.wikipedia.org/wiki/Incomplete_gamma_function"
+        for definition).
+        E: This is correct, as proved by SymPy:
+        
+        !bc pyshell
+        >>> F = sp.integrate(sp.exp(-x**4), x)
+        >>> F
+        gamma(1/4)*lowergamma(1/4, x**4)/(16*gamma(5/4))
+        !ec
+        
+        Cw: It equals the cumulative normal density function.
+        E: The cumulative normal density function, with mean $\mu$ and
+        standard deviation $\sigma$, is defined as
+        
+        !bt
+        \[ \Phi(x) = \int_{-\infty}^x \frac{1}{\sqrt{2\pi}\sigma}
+        e^{-\frac{(t-\mu)^2}{2\sigma}}dt.\]
+        !et
+        !equiz
+        !esubex
+        
+        !bremarks
+        This exercise demonstrates subexercise, hint, solution, short answer,
+        multiple-choice question (quiz), and final remark - combined with
+        mathematics and computer code.
+        !eremarks
+
+.. --- begin exercise ---
+
+.. _doconce:manual:exercise:ex:
+
+Exercise 1: Compute integrals
+-----------------------------
+
+.. keywords = integrals
+
+Use the most appropriate tools to answer the various subexercises.
+
+**a)**
+What is 1+1?
+
+.. --- begin hint in exercise ---
+
+**Hint.**
+Your brain is a perfectly appropriate tool for this task.
+
+.. --- end hint in exercise ---
+
+.. --- begin answer of exercise ---
+
+**Answer.**
+2
+
+.. --- end answer of exercise ---
+
+**b)**
+What is the integral of e^{-at}\sin(wx)?
+
+.. --- begin hint in exercise ---
+
+**Hint.**
+Assume a and w real.
+
+.. --- end hint in exercise ---
+
+.. --- begin solution of exercise ---
+
+**Solution.**
+This is an easy task for SymPy::
+
+        >>> import sympy as sp
+        >>> x = sp.symbols('x')
+        >>> a, w = sp.symbols('a w', real=True,positive=True)
+        >>> F = sp.integrate(sp.exp(-a*x)*sp.sin(w*x), x)
+        >>> F
+        -a*sin(w*x)/(a**2*exp(a*x) + w**2*exp(a*x)) -
+        w*cos(w*x)/(a**2*exp(a*x) + w**2*exp(a*x))
+        >>> sp.simplify(F)
+        -(a*sin(w*x) + w*cos(w*x))*exp(-a*x)/(a**2 + w**2)
+
+That is, -\frac{e^{- a x}}{a^{2} + w^{2}}
+\left(a \sin{\left (w x \right )}
++ w \cos{\left (w x \right )}\right).
+
+.. --- end solution of exercise ---
+
+**c)**
+Compute \int_{-\infty}^1 e^{-x^4}dx.
+
+.. --- begin solution of exercise ---
+
+**Solution.**
+Continuing the last session::
+
+        >>> F = sp.integrate(sp.exp(-x**4), (x, -sp.oo, 0))
+        >>> F
+        gamma(1/4)/4
+        >>> F.evalf()
+        0.906402477055477
+
+.. --- end solution of exercise ---
+
+**d)**
+
+.. --- previous heading type: exercise
+
+
+
+.. begin quiz
+
+
+
+**Question:** What is correct about the integral \int e^{-t^2}dt?
+
+
+**Choice A:** The integral is the error function. :abbr:`? (Wrong!)` :abbr:`# (Almost correct, but the error function has a slightly different definition::          \[ \hbox{erf}(x) = \frac{2}{\sqrt{2}}\int_{0}^x e^{-t^2}dt.\])`
+
+**Choice B:** It cannot be computed. :abbr:`? (Wrong!)` :abbr:`# (That would be correct if computed means "calculated as a closed-form formula by hand", but the integral \int_a^b e^{-t^2}dt? can be easily computed numerical methods.)`
+
+**Choice C:** It equals::
+
+        \[ \frac{\Gamma{\left(\frac{1}{4} \right)}
+        \gamma\left(\frac{1}{4}, x^{4}\right)}{16
+        \Gamma{\left(\frac{5}{4} \right)}},\]
+
+where \Gamma(x) is the (upper) incomplete gamma function
+and \gamma(x) is the lower incomplete gamma function
+(see `Wikipedia <http://en.wikipedia.org/wiki/Incomplete_gamma_function>`__
+for definition). :abbr:`? (Right!)` :abbr:`# (This is correct, as proved by SymPy::          >>> F = sp.integrate(sp.exp(-x**4), x)         >>> F         gamma(1/4)*lowergamma(1/4, x**4)/(16*gamma(5/4)))`
+
+**Choice D:** It equals the cumulative normal density function. :abbr:`? (Wrong!)` :abbr:`# (The cumulative normal density function, with mean \mu and standard deviation \sigma, is defined as::          \[ \Phi(x) = \int_{-\infty}^x \frac{1}{\sqrt{2\pi}\sigma}         e^{-\frac{(t-\mu)^2}{2\sigma}}dt.\])`
+
+.. end quiz
+
+
+
+Filename: ``integrals.py``.
+
+.. Closing remarks for this Exercise
+
+Remarks
+~~~~~~~
+
+This exercise demonstrates subexercise, hint, solution, short answer,
+multiple-choice question (quiz), and final remark - combined with
+mathematics and computer code.
+
+.. --- end exercise ---
 
 .. !split
 
@@ -3705,6 +3982,19 @@ to edits of the source code file than the line numbers.
 Moreover, copy of code from file works in Dococe across formats
 (HTML, Sphinx, Markdown, etc.).
 
+The ``--code_prefix=text`` option adds a path ``text`` to the filename specified
+in the ``@@@CODE`` command. For example::
+
+         @@@CODE src/myfile.py
+
+and ``--code_prefix=http://some.place.net``, the file::
+
+        http://some.place.net/src/myfile.py
+
+will be included. If source files have a header with author, email, etc.,
+one can remove this header by the option ``'--code_skip_until=# ---'``.
+The lines up to and including (the first) ``# ---`` will then be excluded.
+
 .. !split
 
 .. _mathtext:
@@ -3968,7 +4258,8 @@ as warning boxes, notification boxes, question boxes,
 and summary boxes. The boxes normally have an icon, a heading,
 and may also have a background color. A special box, the block,
 has never any icon and can be used when an icon would be disturbing
-or misleading.
+or misleading. The variety of admonitions and their many typesetting
+styles are available through a `demo <http://hplgit.github.io/doconce/doc/pub/admon/index.html>`__.
 
 Examples on Admonition Types
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -4085,7 +4376,7 @@ Layout of admonitions in HTML
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The command-line argument ``--html_admon`` sets the admonition style
-for the ``html`` format:
+for the ``html`` format (see `demo <http://hplgit.github.io/doconce/doc/pub/admon/index.html>`__):
 
  * ``--html_admon=gray`` for
    icons with gray background and small font,
@@ -4131,7 +4422,7 @@ Layout of admonitions in LaTeX
 
 In ``latex`` and ``pdflatex``, the type of admonition style is set by
 the command-line option ``--latex_admon=``.
-Several values are available:
+Several values are available (see `demo <http://hplgit.github.io/doconce/doc/pub/admon/index.html>`__):
 
  * ``paragraph`` is the simplest type of admonition and typeset
    as plain text with an optional paragraph heading.
@@ -4255,7 +4546,7 @@ simply typeset examples as subsections. You can
 then introduce your own example
 environment in DocOnce and write the environment like this::
 
-        |bu-example Addition label=ex:math:1p1
+        !bu-example Addition label=ex:math:1p1
         We have
         
         !bt
@@ -4322,6 +4613,16 @@ the other keys. The LaTeX output is here defined by the function
         
         %s
         \end{example}
+        
+        def get_label(titleline):
+            label = ''
+            if 'label=' in titleline:
+                pattern = r'label=([^\s]+)'
+                m = re.search(pattern, titleline)
+                if m:
+                    label = m.group(1)
+                    titleline = re.sub(pattern, '', titleline).strip()
+            return label, titleline
         """ % (titleline, text)
             return s
 
@@ -4398,13 +4699,13 @@ where we define blue boxes in LaTeX and HTML and rely on a standard
 notice admon for all other formats. The highlight environment is
 written like::
 
-        |bu-highlight Highlight box!
+        !bu-highlight Highlight box!
         This environment is used to highlight something:
         
         !bt
         \[ E = mc^2 \]
         !et
-        |eu-highlight
+        !eu-highlight
 
 and typeset (in ``${FORMAT}``) as
 
@@ -4431,6 +4732,21 @@ and typeset (in ``${FORMAT}``) as
 
 
 
+
+A complete example showing how one can create tailored environments
+for computer code, in particular the following one (with a caption),
+
+| 
+| 
+
+.. figure:: ../latexcode/fig/userdef_code_envir.png
+   :width: 400
+
+| 
+| 
+
+appears at the end of the document
+`Demonstration of DocOnce support for LaTeX code block environments <http://hplgit.github.io/doconce/doc/pub/latexcode/demo.html>`__.
 
 Bibliography (References)
 =========================
@@ -4799,10 +5115,10 @@ and Bootstrap-style buttons are used.
 Here is a typical split of a large Sphinx document ``mydoc.rst``
 into smaller pieces::
 
-        Terminal> doconce sphinx_dir author="Some Author" \
-                  title="Short title" theme=fenics dirname=mydir mydoc
         Terminal> doconce format sphinx mydoc
         Terminal> doconce split_rst mydoc
+        Terminal> doconce sphinx_dir author="Some Author" \
+                  title="Short title" theme=fenics dirname=mydir mydoc
         Terminal> python automake_sphinx.py
 
 The ``doconce format sphinx mydoc`` command is needed to produce ``mydoc.rst``,
@@ -6365,18 +6681,19 @@ Blog posts at Google can also be published `automatically through email <http://
 A Python program can send the contents of the HTML file
 to the blog site's email address using the packages  ``smtplib`` and ``email``.
 
-WordPress (``wordpress.com``) allows raw HTML code in blogs,
-but has very limited
-LaTeX support, basically only formulas. The ``--wordpress`` option to
-``doconce`` modifies the HTML code such that all equations are typeset
-in a way that is acceptable to WordPress.
-Look at a `simple doconce example <http://doconce.wordpress.com>`__
-and a `scientific report <http://doconcereportdemo.wordpress.com/>`__
-to see blog posts with mathematics and code on WordPress.
+WordPress (``wordpress.com``) allows raw HTML code in blogs, but has
+very limited LaTeX support, basically only formulas. The ``--wordpress``
+option to ``doconce`` modifies the HTML code such that all equations are
+typeset in a way that is acceptable to WordPress.  Look at a `simple
+doconce example <http://doconce.wordpress.com>`__ and a `scientific
+report <http://doconcereportdemo.wordpress.com/>`__ to see blog posts
+with mathematics and code on WordPress.
 
 Speaking of WordPress, the related project `<http://pressbooks.com>`_ can take raw HTML code (from DocOnce, for
-instance) and produce very nice-looking books.  There is no support
-for mathematics in the text, though.
+instance, but use the ``--wordpress`` option)
+and produce very nice-looking books.  There is support for LaTeX
+mathematics as in WordPress blog posts, meaning that one cannot refer
+to equations.
 
 .. _do2any:pandoc:
 
@@ -7222,6 +7539,13 @@ and reuse it the next time ``doconce sphinx_dir`` is run::
         doconce sphinx_dir theme=scipy_lectures \
                            conf.py=../some/path/conf.py mydoc
 
+**RunestoneInteractive books.**
+The ``doconce format sphinx`` command accepts an option ``--runestone``
+for generating `RunestoneInteractive <http://runestoneinteractive.org>`__
+books (which build on Sphinx).
+You must run the generated ``automake_sphinx.py`` also with a ``--runestone``
+option to generate these type of documents.
+
 The manual Sphinx procedure
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -7579,6 +7903,10 @@ here for convenience::
         where foreground and background color is inherited from the
         surroundnings (e.g., to avoid the red Boostrap color).
         Default: on (use the css-specified typesetting of <pre> tags).
+        NOTE: the naming "html_code_style" is not optimal: it has nothing
+        to do with code block style, but the <code> tag for inline verbatim text
+        in the context of bootstrap css styles.
+        
         
         
         --html_pre_style=...
@@ -7588,6 +7916,7 @@ here for convenience::
         Default: on (use the css-specified typesetting of <pre> tags).
         This option is most relevant for Bootstrap styles to
         avoid white background in code blocks inside colorful admons.
+        
         
         
         --html_toc_depth=...
@@ -7974,7 +8303,7 @@ here for convenience::
         The color to be used as background in admonitions.
         Either rgb tuple or saturated color a la yellow!5:
           --latex_admon_color=0.1,0.1,0.4
-         '--latex_admon_color=yellow!5'
+          '--latex_admon_color=yellow!5'
         Note the quotes, needed for bash, in the latter example.
         
         If --latex_admon=mdfbox, the background of the title and
@@ -7984,6 +8313,11 @@ here for convenience::
         
         doconce replace 'linecolor=black,' 'linecolor=darkblue,' mydoc.tex
         doconce subst 'frametitlebackgroundcolor=.*?,' 'frametitlebackgroundcolor=blue!5,' mydoc.tex
+        
+        Actually, this particular (and common) edit is automatically done by the option
+          --latex_admon_color=bluestyle
+          --latex_admon_color=yellowstyle
+        (the latter has color yellow!5 instead and yellow!20 for the border)
         
         
         
@@ -8002,8 +8336,8 @@ here for convenience::
         admons.
         If specifying a number, say 2, as in --latex_admon_envir_map=2,
         an envir like pycod gets the number appended: pycod2. One can
-        then in doconce ptex2tex (or ptex2tex) specify the typesetting
-        of pycod2 environments.
+        then in --latex_code_style= or in doconce ptex2tex or ptex2tex
+        specify the typesetting of pycod2 environments.
         Otherwise the specification must be a mapping for each envir
         that should be changed inside the admons:
         --latex_admon_envir_map=pycod-pycod_yellow,fpro-fpro2
@@ -8040,11 +8374,21 @@ here for convenience::
         Default: none (no journal name).
         
         
+        --ipynb_cite=...
+        
+        Typesetting of bibliography.
+        plain: simple native typesetting (same as pandoc) (default)
+        latex: ipynb support for latex-style bibliographies.
+        
+        
         --ipynb_admon=...
         
-        Typesetting of admonitions and quotes.
+        Typesetting of admonitions (hint, remarks, box, notice, summary,
+        warning, question, block - quotes are typeset as quotes).
         quote: as Markdown quote (default) with gray line on the left.
         paragraph: just the content with the title as paragraph heading.
+        hrule: title with horizontal rule above and below, then text and
+        horozontal rule.
         
         
         --ipynb_figure=...
@@ -8126,6 +8470,11 @@ here for convenience::
         Terminal prompt in output from running OS commands (the
         @@@OSCMD instruction). None or empty: no prompt, just the command;
         nocmd: no command, just the output. Default is "Terminal>".
+        
+        
+        --code_skip_until=...
+        
+        @@@CODE import: skip lines in files up to (and incuding) specified line.
         
         
         --code_prefix=...
@@ -8780,5 +9129,3 @@ References
    **H. P. Langtangen**. The FEMDEQS Program System,
    *Department of Mathematics, University of Oslo*,
    1989.
-
-
