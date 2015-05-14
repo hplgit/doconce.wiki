@@ -2,7 +2,7 @@
 ### Author
 
 **Hans Petter Langtangen** at Center for Biomedical Computing, Simula Research Laboratory and Department of Informatics, University of Oslo
-#### Date: May 6, 2015
+#### Date: May 12, 2015
 ## Some DocOnce Features
 
  * Strong support for texts with much math and code.
@@ -1184,17 +1184,17 @@ look for options starting with `--latex` to get a more verbose description):
  * `--latex_list_of_exercises=loe,toc,none` (LaTeX list of exercises, integrated into the table of contents, or no list)
  * `--latex_fancy_header` (chapter/section headings at top of pages, style depends on value of `--latex_section_headings`)
  * `--latex_section_headings=std,blue,strongblue,gray,gray-wide` (standard LaTeX, blue headings, strong blue headings, white in gray box, white in gray box that fills the page width)
- * `--latex_colored_table_rows=blue,gray,no` (color of every two lines in tables)
+ * `--latex_colored_table_rows=blue, gray, no` (color of every two lines in tables)
  * `--latex_todonotes` (inline comments typeset as "bubbles")
- * `--latex_double_spacing`
- * `--latex_line_numbers`
+ * `--latex_double_spacing` (to ease hand-writing between the lines)
+ * `--latex_line_numbers` (to ease references to sentences)
  * `--latex_labels_in_margin` (name of section, equation, citation labels in the margin)
  * `--latex_preamble=filename` (user-specific preamble)
- * `--latex_admon=mdfbox,graybox2,grayicon,yellowicon,paragraph,colors1,colors2`
- * `--latex_admon_color=0.34,0.02,0.8`
- * `--latex_admon_envir_map=2`
- * `--latex_exercise_numbering=absolute,chapter`
- * `--latex_movie=media9,href,multimedia,movie15`
+ * `--latex_admon=mdfbox, graybox2, grayicon, yellowicon, paragraph, colors1, colors2`
+ * `--latex_admon_color=0.34,0.02,0.8` (background color in admons)
+ * `--latex_admon_envir_map=2` (code environment names in admons)
+ * `--latex_exercise_numbering=absolute, chapter`
+ * `--latex_movie=media9, href, multimedia, movie15` (control typesetting of movies)
  * `--latex_movie_controls=on`
  * `--latex_external_movie_viewer` (for `movie15` package)
  * `--xelatex` (prepare for XeLaTeX)
@@ -1455,14 +1455,16 @@ file:
 The transformation works well for simple text files, but LaTeX mathematics
 does not work.
 
-### IPython Notebooks
+### Jupyter (IPython) Notebooks
 <div id="do2any:ipynb"></div>
 
 
-DocOnce can generate json files for IPython notebook (Jupyter):
+DocOnce can generate json files for the Jupyter Notebook:
 
 
         Terminal> doconce format ipynb mydoc  # results in mydoc.ipynb
+
+#### Hidden code blocks
 
 It is no guarantee that the notebook can be executed. For example,
 having the code
@@ -1496,6 +1498,8 @@ for the import statement to work:
         sys.path.append('src-test')
         !ec
 
+#### Displaying code as plain text instead of executable cells
+
 Some code blocks may just be there for explanation and are not
 meant to be executed. These can be marked by `!bc pycod-t` (or
 `!bc Xcod-t` for any supported programming language `X`):
@@ -1510,8 +1514,57 @@ The code segment above will then be typeset as verbatim text and not
 an executable cell, and there is no need to worry about a missing
 definition of `myvar` (which would cause problems in an executable cell).
 
+Interactive sessions with the `pyshell` or `ipy` environment will
+by default be broken up into many cells such that each output command
+ends a cell. By executing the cells, the input *and* output from the
+session is recovered. This is usually the behavior that is wanted, but
+there is an option `--ipynb_split_pyshell=off` that can be used to
+typeset the entire session with all input but no output in one cell
+(`print` statements will lead to output, but plain dumping of
+a variable will not lead to output like it does in a Python shell).
+
+To have an interactive session typeset with input and output in plain
+text, use the `-t` extension to the environment: `pyshell-t` and `ipy-t`.
+
+#### Figures
+
 As with HTML files, you need to ensure that the notebook has access to
 figures and source code as requested.
+
+Figures in notebooks can be typeset in various ways, specified by
+the `--ipynb_figure=` option, with the following values:
+
+ * `md`: plain Markdown syntax for a figure, with no possibility to adjust
+   the size (default)
+ * `imgtag`: `<img ...>` tag in HTML taking the specified width into account
+ * `Image`: Python notebook cell with `Image` object
+
+#### Movies
+
+Typesetting of movies is specified by `--ipynb_movie=`, and valid options
+are
+
+ * `md`: raw HTML code with `iframe` tag - not relevant for the notebook
+ * `HTML`: raw HTML code with `iframe` tag
+    embedded in the `HTML` object from the notebook (default)
+ * `HTML-YouTube`: as `HTML` but use an `IPython.display.YouTubeVideo`
+   object to display YouTube videos
+ * `ipynb`: use `IPython.display.YouTubeVideo` object for YouTube videos,
+   and use an `HTML` object with `video` tag for local movies
+
+#### Admonitions
+
+Typesetting of admonition is rather primitive in notebooks.
+We offer these different choices, set by the
+option `--ipynb_admon=`:
+
+ * `quote`: typeset admon as Markdown quote (special font and gray vertical bar on
+   the left)
+ * `paragraph`: typeset admon as a plain paragraph with a heading if any (default)
+ * `hrule`: use a horozontal rule to surround the heading and the text
+
+Note that quotes in `!bc quote` environments
+are always typeset as Markdown quotes.
 
 ### Plain ASCII Text
 <div id="do2any:ascii"></div>
@@ -2563,11 +2616,28 @@ here for convenience.
         Default: none (no journal name).
         
         
+        --ipynb_version=...
+        
+        ipynb version 3 (default) or 4.
+        
+        
+        --ipynb_split_pyshell=...
+        
+        Split interactive sessions into multiple cells after each output.
+        Applies to pyshell and ipy code environments.
+        on, True, yes: split (default).
+        off, False, no: do not split.
+        Note that pyshell-t and ipy-t environments just displays the session,
+        while default pyshell and ipy removes all output (all output from print
+        statements will come after the entire session).
+        
+        
+        
         --ipynb_cite=...
         
         Typesetting of bibliography.
         plain: simple native typesetting (same as pandoc) (default)
-        latex: ipynb support for latex-style bibliographies.
+        latex: ipynb support for latex-style bibliographies (not mature).
         
         
         --ipynb_admon=...
@@ -2592,11 +2662,11 @@ here for convenience.
         
         How to typeset movies in ipynb:
         md (plain Markdown syntax, default)
-        HTML (python cell with HTML object containing the code that is used
-        in the HTML format)
-        HTML-YouTubeVideo: If YouTube video, use YouTubeVideo object, otherwise
-        use the HTML object with appropriat HTML code.
-        local: local video files with encoding.
+        HTML: python cell with notebook `HTML` object containing the raw HTML code
+        that is used in the DocOnce HTML format
+        ipynb: python cell with notebook `HTML` object with simple/standard
+        ipynb HTML code for showing a YouTube or local video with a <video>
+        tag.
         
         
         --verbose
