@@ -2,7 +2,7 @@
 ### Author
 
 **Hans Petter Langtangen** at Center for Biomedical Computing, Simula Research Laboratory and Department of Informatics, University of Oslo
-#### Date: May 12, 2015
+#### Date: Jun 7, 2015
 ## Some DocOnce Features
 
  * Strong support for texts with much math and code.
@@ -105,7 +105,7 @@ Here is an example of some simple text written in the DocOnce format:
         You can also have paragraphs with a paragraph heading surrounded
         by double underscores are the beginning of a line.
         
-        __This is a paragraph heading.___
+        __This is a paragraph heading.__
         And here comes the text.
         
         ===== A Subsection with Sample Text =====
@@ -827,6 +827,7 @@ Other options:
    choice is made, based on the current style.
  * `--html_exercise_icon_width=X`: set the width of the exercise icon
    image to `X` pixels.
+ * `--exercise_numbering=absolute, chapter`
  * `--html_DOCTYPE`: insert `<!DOCTYPE HTML>` at the top of the HTML
    output file. This is normally recommended, but malformed CSS files
    will then not be loaded (so by default, the doctype is not specified).
@@ -1193,7 +1194,7 @@ look for options starting with `--latex` to get a more verbose description):
  * `--latex_admon=mdfbox, graybox2, grayicon, yellowicon, paragraph, colors1, colors2`
  * `--latex_admon_color=0.34,0.02,0.8` (background color in admons)
  * `--latex_admon_envir_map=2` (code environment names in admons)
- * `--latex_exercise_numbering=absolute, chapter`
+ * `--exercise_numbering=absolute, chapter`
  * `--latex_movie=media9, href, multimedia, movie15` (control typesetting of movies)
  * `--latex_movie_controls=on`
  * `--latex_external_movie_viewer` (for `movie15` package)
@@ -2032,6 +2033,25 @@ here for convenience.
         Remove all inline comments of the form [ID: comment].
         
         
+        --exercise_numbering=...
+        
+        absolute: exercises numbered as 1, 2, ... (default)
+        chapter: exercises numbered as 1.1, 1.2, ... , 3.1, 3.2, ..., B.1, B.2, etc.
+                 with a chapter or appendix prefix.
+        
+        
+        --exercises_in_zip
+        
+        Place each exercises as an individual DocOnce file in a zip archive.
+        
+        
+        --exercises_in_zip_filename=...
+        
+        Filenames of individual exercises in zip archive.
+        logical: use the (first) logical filename specified by file=...
+        number:  use either absolute exercise number or chapter.localnumber.
+        
+        
         --encoding=...
         
         Specify encoding (e.g., latin1 or utf-8).
@@ -2543,10 +2563,23 @@ here for convenience.
         --latex_admon_color=...
         
         The color to be used as background in admonitions.
+        A single value applies to all admons:
         Either rgb tuple or saturated color a la yellow!5:
           --latex_admon_color=0.1,0.1,0.4
           '--latex_admon_color=yellow!5'
         Note the quotes, needed for bash, in the latter example.
+        
+        Multiple values can be assigned, one for each admon (all admons must
+        be specified):
+          '--latex_admon_color=warning:darkgreen!40!white;notice:darkgray!20!white;summary:tucorange!20!white;question:red!50!white;block:darkgreen!40!white'
+        
+        If --latex_admon=mdfbox, the specification above with color1!X!color2
+        will automatically trigger 2*X as the background color of the frametitle.
+        
+        There are predefined multiple values, e.g.,
+          --latex_admon_color=colors1
+        gives red warnings, blue notice, orange questions, green summaries and
+        yellow blocks, automatically adjusted with darker frametitles for
         
         If --latex_admon=mdfbox, the background of the title and
         the color of the border of box can also be customized by
@@ -2584,13 +2617,6 @@ here for convenience.
         that should be changed inside the admons:
         --latex_admon_envir_map=pycod-pycod_yellow,fpro-fpro2
         (from-to,from-to,... syntax).
-        
-        
-        --latex_exercise_numbering=...
-        
-        absolute: exercises numbered as 1, 2, ...
-        chapter: exercises numbered as 1.1, 1.2, ... , 3.1, 3.2, etc.
-                 with a chapter prefix.
         
         
         --latex_subex_header_postfix=...
@@ -2908,12 +2934,21 @@ various formats. The `make.sh` script runs a set of translations.
 
 Below, we explain the manual installation of all software that may be
 needed when working with DocOnce documents.
-The impatient way to install everything what is needed on a Debian-based Linux
-computer (running, e.g., Ubuntu) is to run the Bash script
+The impatient way to install everything that is needed is to use
+Anaconda Python and the `conda` program:
+
+
+        Terminal> conda install --channel johannr doconce
+
+The `conda` package is available for Mac and Linux only.
+
+If you do not want to use Anaconda and are
+on a Debian-based Linux
+computer (running, e.g., Ubuntu), you can instead run the Bash script
 [`install_doconce.sh`](https://raw.githubusercontent.com/hplgit/doconce/master/doc/src/manual/install_doconce.sh) or the equivalent Python script
 [`install_doconce.py`](https://raw.githubusercontent.com/hplgit/doconce/master/doc/src/manual/install_doconce.py).
 These scripts gives a comprehensive installation. Some users will prefer to
-install what is needed, and this is explained below.
+install just what is needed for them, and this is explained below.
 
 *Version control systems are needed!* 
 The coming installation instructions require that the version control systems
@@ -2928,6 +2963,10 @@ Since most packages are Python-based and can be installed via `pip install`
 no problems should arise on Mac and Windows. However, some of the
 image processing tools and spell checking apply Unix-specific software.
 
+
+
+You can omit reading the next sections if you rely on `conda` or
+`apt-get install` commands in the Bash script for installing DocOnce.
 
 
 ### DocOnce

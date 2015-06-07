@@ -2,7 +2,7 @@
 ### Author
 
 **Hans Petter Langtangen** at Center for Biomedical Computing, Simula Research Laboratory and Department of Informatics, University of Oslo
-#### Date: May 12, 2015
+#### Date: Jun 7, 2015
 <!-- lines beginning with # are doconce comment lines -->
 <!-- (documents can also have mako comment lines) -->
 
@@ -349,6 +349,32 @@ remove surrounding whitespace):
         Terminal> pdftk file1.pdf file2.pdf ... file4.pdf output tmp.pdf
         Terminal> pdfnup --nup 2x2 tmp.pdf        # output in tmp-nup.pdf
         Terminal> pdfcrop tmp-nup.pdf result.png  # output in FE1.png
+
+#### Sidecaption in LaTeX and HTML
+
+The figure caption can be placed on the (right) side of figures by
+using the `sidecap` feature as figure option, e.g.,
+`FIGURE: [myfig, width=500 frac=0.5 sidecap=True]`. The generated
+`latex` and `pdflatex` output then uses the `sidecap` package and
+the `SCfigure` environment to typeset the figure. Remember to
+use a quite low `frac` value for figures with sidecaption (0.5
+for instance). A table is used for typsetting a figure with
+sidecaption in HTML, and a low `width` value is recommended.
+The `sidecap=True` figure option has no impact on other formats.
+
+#### Plot Files in LaTeX
+
+Users who applies Matplotlib to make figures get plots with fonts that
+differ from the rest of a LaTeX document.
+A [blog post](http://bkanuka.com/articles/native-latex-plots/) describes
+techniques for overcoming this problem. The plotfile is then a `.pgf`
+file and one must use the `pgf` LaTeX package. DocOnce supports `.pgf`
+plot files for the `pdflatex` output format
+and will make use of such files if they exist. These
+are included by a simple `\input{file.pgf}`. If no `.pgf` file is found,
+the `pdflatex` output format will apply `.pdf`, `.png`, or `.jpg` file,
+in that order of preferance.
+
 
 <!-- !split -->
 ### Movies
@@ -3216,9 +3242,7 @@ The command-line option `--no_emoji` removes all emojis from the output.
 
 
 <!-- !split -->
-## Environments
-
-### Exercises, Problems, Projects, and Examples
+## Exercises, Problems, Projects, and Examples
 
 
 DocOnce has special support for four types of "exercises", named
@@ -3229,6 +3253,9 @@ headline surrounded 5 `=` characters, and last up to the
 next headline or the end of the file. The headline itself must
 consists of the word *Exercise*, *Problem*, *Project*, or *Example*, followed
 by a colon and a title of the exercise, problem, or project.
+
+### Examples on Exercise Syntax
+
 The next line(s) may contain a label and specification of the
 name of the result file (if the answer to the exercise is to be handed
 in) and a solution file. The DocOnce code looks like this:
@@ -3341,7 +3368,7 @@ elements in the exercise: filename, solution file, answer, label, list
 of hints, list of subexercises, closing remarks, and the main body of
 text.
 
-#### Typesetting of Exercises
+### Typesetting of Exercises
 
 Tailored formatting of exercises in special output formats can make
 use of the elements in an exercise.  For example, one can imagine web
@@ -3377,7 +3404,7 @@ one can use the `!bsubex` and `!bsol`
 commands to indicate a subproblem and a solution. In this way, the
 typesetting of the example looks like an exercise equipped with a solution.
 
-#### List of Exercises, Problems, and Projects
+### List of Exercises, Problems, and Projects
 
 DocOnce also supports listing all exercises, problems, and projects
 with corresponding page numbers.
@@ -3397,7 +3424,7 @@ edits the `.tex` file, preferably by a script after each `doconce format`
 command).
 
 
-#### Extracting Exercises in a Separate Document
+### Extracting All Exercises in a Separate Document
 
 The command
 
@@ -3414,6 +3441,56 @@ extracts all exercises such that one can publish this document separately,
 with or without solutions and/or short answers.
 By "exercise" we here mean all exerices, problems,
 and projects.
+
+### Extracting All Exercises as Stand-Alone Documents
+<div id="exercises:standalone"></div>
+
+It is sometimes convenient to publish exercises from a larger document
+as individual files. With the `--exercises_in_zip` option, DocOnce will
+generate a zip file `mydoc_exercises.zip` (for `mydoc.do.txt`) with
+each exercise (problem, project, or example) in a separate `.do.txt` file.
+The zip archive also contains a script `make.py` for translating the
+`.do.txt` files to various formats. In university courses it may be
+attractive to give the students `.tex` with the exercise text such that
+the students can fill in the answers and extend the text to a report.
+Or one may distribute the exercises as IPython/Jupyter Notebook files
+and let the students fill in answers in the notebooks. The zip archive
+also contains a file `index.do.txt` with a list of all the exercise
+files that can be published on the Internet and used for download of
+the exercises. The `index.do.txt` file contains a variable
+`FILE_EXTENSIONS` for the type of formats the exercises are available
+in. The user must edit `make.py` accordingly so the right set of formats
+are compiled as desired.
+
+*Note:* Unzipping the archive packs out the files in a subdirectory
+`standalone_exercises`. For figure and movie references to work one
+needs the `--figure_prefix=../` and `--movie_prefix=../` options.
+If the exercise files are distributed to students, make sure figure
+files are also available (check the compiled exercises).
+
+*References in stand-alone exercises may not work!* 
+Exercises with references to sections in the running text of the
+original document cause trouble when the exercises are compiled as
+stand-alone documents. For LaTeX this may work if the original document
+is compiled in the parent directory of `standalone_exercises` and
+the corresponding `.aux` file is available (the exercise will in such
+cases make use of the `# Externaldocuments:` command in the file and
+use the `xr` package for cross-referencing between documents).
+All other formats will face problems with references to the original
+parent document. If missing references are encountered, a comment about
+the issue is inserted in the exercise file.
+
+
+
+*Naming of Exercise Files.*
+The option `--exercises_in_zip_filename=X` can be used to determine the
+name of the exercise files. With `X=logical`, the logical name specified by
+the `file=` command in the exercise is used. With `X=number`, the
+filename contains the exercise number, either an absolute number (integer)
+like `132`
+or a `chapter.local_number` like `5.2` or `B.4` (in case of an appendix),
+depending on the option
+`--exercise_numbering=X`, with `X=absolute` or `X=chapter`, respectively.
 
 ### Example on an Exercise
 
@@ -3661,6 +3738,8 @@ mathematics and computer code.
 
 
 <!-- !split -->
+## Other Environments
+
 ### Blocks of Verbatim Computer Code
 <div id="sec:verbatim:blocks"></div>
 
@@ -6403,6 +6482,7 @@ Other options:
    choice is made, based on the current style.
  * `--html_exercise_icon_width=X`: set the width of the exercise icon
    image to `X` pixels.
+ * `--exercise_numbering=absolute, chapter`
  * `--html_DOCTYPE`: insert `<!DOCTYPE HTML>` at the top of the HTML
    output file. This is normally recommended, but malformed CSS files
    will then not be loaded (so by default, the doctype is not specified).
@@ -6769,7 +6849,7 @@ look for options starting with `--latex` to get a more verbose description):
  * `--latex_admon=mdfbox, graybox2, grayicon, yellowicon, paragraph, colors1, colors2`
  * `--latex_admon_color=0.34,0.02,0.8` (background color in admons)
  * `--latex_admon_envir_map=2` (code environment names in admons)
- * `--latex_exercise_numbering=absolute, chapter`
+ * `--exercise_numbering=absolute, chapter`
  * `--latex_movie=media9, href, multimedia, movie15` (control typesetting of movies)
  * `--latex_movie_controls=on`
  * `--latex_external_movie_viewer` (for `movie15` package)
@@ -7608,6 +7688,25 @@ here for convenience.
         Remove all inline comments of the form [ID: comment].
         
         
+        --exercise_numbering=...
+        
+        absolute: exercises numbered as 1, 2, ... (default)
+        chapter: exercises numbered as 1.1, 1.2, ... , 3.1, 3.2, ..., B.1, B.2, etc.
+                 with a chapter or appendix prefix.
+        
+        
+        --exercises_in_zip
+        
+        Place each exercises as an individual DocOnce file in a zip archive.
+        
+        
+        --exercises_in_zip_filename=...
+        
+        Filenames of individual exercises in zip archive.
+        logical: use the (first) logical filename specified by file=...
+        number:  use either absolute exercise number or chapter.localnumber.
+        
+        
         --encoding=...
         
         Specify encoding (e.g., latin1 or utf-8).
@@ -8119,10 +8218,23 @@ here for convenience.
         --latex_admon_color=...
         
         The color to be used as background in admonitions.
+        A single value applies to all admons:
         Either rgb tuple or saturated color a la yellow!5:
           --latex_admon_color=0.1,0.1,0.4
           '--latex_admon_color=yellow!5'
         Note the quotes, needed for bash, in the latter example.
+        
+        Multiple values can be assigned, one for each admon (all admons must
+        be specified):
+          '--latex_admon_color=warning:darkgreen!40!white;notice:darkgray!20!white;summary:tucorange!20!white;question:red!50!white;block:darkgreen!40!white'
+        
+        If --latex_admon=mdfbox, the specification above with color1!X!color2
+        will automatically trigger 2*X as the background color of the frametitle.
+        
+        There are predefined multiple values, e.g.,
+          --latex_admon_color=colors1
+        gives red warnings, blue notice, orange questions, green summaries and
+        yellow blocks, automatically adjusted with darker frametitles for
         
         If --latex_admon=mdfbox, the background of the title and
         the color of the border of box can also be customized by
@@ -8160,13 +8272,6 @@ here for convenience.
         that should be changed inside the admons:
         --latex_admon_envir_map=pycod-pycod_yellow,fpro-fpro2
         (from-to,from-to,... syntax).
-        
-        
-        --latex_exercise_numbering=...
-        
-        absolute: exercises numbered as 1, 2, ...
-        chapter: exercises numbered as 1.1, 1.2, ... , 3.1, 3.2, etc.
-                 with a chapter prefix.
         
         
         --latex_subex_header_postfix=...
@@ -8468,12 +8573,21 @@ here for convenience.
 
 Below, we explain the manual installation of all software that may be
 needed when working with DocOnce documents.
-The impatient way to install everything what is needed on a Debian-based Linux
-computer (running, e.g., Ubuntu) is to run the Bash script
+The impatient way to install everything that is needed is to use
+Anaconda Python and the `conda` program:
+
+
+        Terminal> conda install --channel johannr doconce
+
+The `conda` package is available for Mac and Linux only.
+
+If you do not want to use Anaconda and are
+on a Debian-based Linux
+computer (running, e.g., Ubuntu), you can instead run the Bash script
 [`install_doconce.sh`](https://raw.githubusercontent.com/hplgit/doconce/master/doc/src/manual/install_doconce.sh) or the equivalent Python script
 [`install_doconce.py`](https://raw.githubusercontent.com/hplgit/doconce/master/doc/src/manual/install_doconce.py).
 These scripts gives a comprehensive installation. Some users will prefer to
-install what is needed, and this is explained below.
+install just what is needed for them, and this is explained below.
 
 *Version control systems are needed!* 
 The coming installation instructions require that the version control systems
@@ -8488,6 +8602,10 @@ Since most packages are Python-based and can be installed via `pip install`
 no problems should arise on Mac and Windows. However, some of the
 image processing tools and spell checking apply Unix-specific software.
 
+
+
+You can omit reading the next sections if you rely on `conda` or
+`apt-get install` commands in the Bash script for installing DocOnce.
 
 
 ### DocOnce
