@@ -7,7 +7,7 @@ DocOnce Troubleshooting and FAQ
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 :Authors: Hans Petter Langtangen
-:Date: Jun 14, 2015
+:Date: Jul 19, 2015
 
 .. contents:: Table of Contents
    :depth: 2
@@ -736,6 +736,20 @@ instructions. DocOnce will then only run Preprocess.
 Problems with code or Tex Blocks
 ================================
 
+Too long lines in math blocks
+-----------------------------
+
+A common problem in LaTeX (not directly related to DocOnce) is too long lines
+in math blocks. The trick is to use the ``align`` or ``align*`` environment
+and introduce newlines with ``\nonumber\\`` to break up lines (without introducing
+an equation number). Typically,
+
+1. Insert ``\nonumber\\`` where you see a linebreak should occur.
+
+2. Start next line with ``&\quad`` such that the continuing line starts slightly to the right of the alignment character used to align the equations. If you have only one equation, find some point where you insert ``&`` and just start the next line with ``&`` - no ``\quad`` displacement to the right is needed in that case.
+
+3. ``\left(`` and ``\right)`` (and similar constructions for automatic adjustment of the sizes of parentheses) do not work accross linebreaks. This means that you must replace ``\left(`` by (e.g.) ``\biggl(`` unless there is a corresponding ``\right`` on the same line. Whether to choose ``\biggl``, ``\bigl``, or ``\Biggl`` depends on the desired size of the the parenthesis.
+
 Code or math block errors in reST
 ---------------------------------
 
@@ -893,6 +907,19 @@ verbatim environment.
 Problems with LaTeX Output
 ==========================
 
+Lines are too long
+------------------
+
+Too long lines are often handled with a forced newline like ``\\`` in
+LaTeX, but this double backslash does not look good in other formats
+when you use DocOnce. Try to rewrite the text such that LaTeX
+naturally avoids too long lines. Inline verbatim can easily force
+LaTeX to extend the line width, but see if you can use other words to
+move the inline verbatim to the left or to the next line.
+
+A last resort is to use the preprocessor and test on ``FORMAT == 'pdflatex'`
+and then use the double backslash.
+
 Sphinx and HTML show pygmetized code, but not LaTeX
 ---------------------------------------------------
 
@@ -911,11 +938,11 @@ the backslash) or use the preprocessor
 to insert LaTeX-specific text with a backslash, e.g.::
 
         Here is a word underscore:
-        % if FORMAT in ('latex', 'pdflatex'):
+        %% if FORMAT in ('latex', 'pdflatex'):
         my\_word
-        % else
+        %% else
         my_word
-        % endif
+        %% endif
 
 Usually, inline verbatim text is way to go with underscores anyway.
 
@@ -1135,7 +1162,7 @@ this file to the preamble: ``--latex_preamble=mypreamble.tex``.
 **Edit the .tex file.**
 There is a special line in the ``.tex`` file::
 
-        % insert custom LaTeX commands...
+        %% insert custom LaTeX commands...
 
 which can be used
 to insert desired commands, in this case by::
@@ -1187,6 +1214,21 @@ order. A working remedy is to insert a text before the code::
             return x + 2
         !ec
         !esol
+
+Subexercises (``subex{a)}``) triggers "Missing number, treated as zero"
+-----------------------------------------------------------------------
+
+Check if you have
+done a ``doconce subst`` of ``section`` to ``section*``. Such a substitution
+will alter the newcommand ``\subex`` defined in the ``.tex`` file and insert
+an erroneous ``\@startsection*``, which should not contain the ``*``.
+Be more specific with the substitution of ``section`` in the ``.tex`` file::
+
+        doconce subst '\\section\{' '\\section*{' mydoc.tex
+        doconce subst '\\subsection\{' '\\subsection*{' mydoc.tex
+        # or
+        doconce replace '\section{' '\section*{' mydoc.tex
+        doconce replace '\subsection{' '\subsection*{' mydoc.tex
 
 Problems with gwiki Output
 ==========================
