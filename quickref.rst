@@ -10,7 +10,7 @@ DocOnce Quick Reference
 =======================
 
 :Authors: Hans Petter Langtangen
-:Date: Jul 10, 2015
+:Date: Aug 15, 2015
 
 .. contents:: Table of Contents
    :depth: 2
@@ -636,6 +636,9 @@ LaTeX, but if output in the ``sphinx``, ``pandoc``, ``mwiki``, ``html``, or
 
  * Spaces are not allowed in labels.
 
+ * Never use ``\pageref`` as pages are not a concept in web documents
+   (there is only a ``ref`` command in DocOnce and it refers to labels).
+
  * Only figures and movies are floating elements in DocOnce, all other elements
    (code, tables, algorithms) must appear *inline* without numbers or labels
    for reference [#exception]_ (refer to inline elements by a section label).
@@ -655,6 +658,10 @@ LaTeX, but if output in the ``sphinx``, ``pandoc``, ``mwiki``, ``html``, or
    the ``doconce combine_images`` tool. Refer to individual image files
    in the caption or text by (e.g.) "left" and "right", or
    "upper left", "lower right", etc.
+
+ * Footnotes can be used as usual in LaTeX, but some HTML formats are not
+   able to display mathematics or inline verbatim or other formatted
+   code (emphasis, boldface, color) in footnotes - have that in mind.
 
  * Use plain ``cite`` for references (e.g., ``\citeauthor`` has no counterpart
    in DocOnce). The bibliography must be prepared in the Publish format,
@@ -999,7 +1006,7 @@ list of capabilities::
 
         DocOnce version 1.0.3
         Usage: doconce command [optional arguments]
-        commands: format help sphinx_dir subst replace replace_from_file clean spellcheck ptex2tex guess_encoding expand_commands expand_mako combine_images change_encoding capitalize gwiki_figsubst md2html md2latex remove_inline_comments apply_inline_edits grab remove remove_exercise_answers split_rst split_html slides_html slides_beamer slides_markdown latin2html grep latex_header latex_footer latex_problems ref_external html_colorbullets list_fig_src_files list_labels teamod sphinxfix_localURLs latex_exercise_toc insertdocstr old2new_format linkchecker latex2doconce latex_dislikes html2doconce ipynb2doconce pygmentize makefile diff gitdiff fix_bibtex4publish csv2table extract_exercises
+        commands: format help sphinx_dir subst replace replace_from_file clean spellcheck ptex2tex guess_encoding expand_commands expand_mako combine_images change_encoding capitalize find_nonascii_chars gwiki_figsubst md2html md2latex remove_inline_comments apply_inline_edits grab remove remove_exercise_answers split_rst split_html slides_html slides_beamer slides_markdown latin2html grep latex_header latex_footer latex_problems ref_external html_colorbullets list_fig_src_files list_labels teamod sphinxfix_localURLs latex_exercise_toc insertdocstr old2new_format linkchecker latex2doconce latex_dislikes html2doconce ipynb2doconce pygmentize makefile diff gitdiff fix_bibtex4publish csv2table extract_exercises
         
         
         # transform doconce file to another format
@@ -1045,6 +1052,9 @@ list of capabilities::
         
         # guess the encoding in a text
         doconce guess_encoding filename
+        
+        # find non-ascii characters in a file
+        doconce find_nonascii_chars file1 file2 ...
         
         # split a sphinx/rst file into parts
         doconce format sphinx complete_file

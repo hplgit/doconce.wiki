@@ -7,7 +7,7 @@ DocOnce: Document Once, Include Anywhere
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 :Authors: Hans Petter Langtangen
-:Date: Jun 7, 2015
+:Date: Aug 15, 2015
 
 Some DocOnce Features
 =====================
@@ -357,6 +357,12 @@ LaTeX writers who adopt DocOnce need to pay attention to the following:
  * MediaWiki (``mwiki``) does not support references to equations.
    DocOnce has extended Markdown, Sphinx, and HTML to better support
    equation referencing (across web pages for example).
+
+ * Only figures are floating elements in DocOnce, all other elements
+   (code, tables, algorithms) are *inline* without numbers or labels
+   for reference. The reason is that floating elements are in general
+   not used in web documents, but we made an exception with figures
+   and movies.
 
 
 .. admonition:: Remark
@@ -862,6 +868,14 @@ Options for Bootstrap styles:
 
 Other options:
 
+ * ``--html_share=http://...`` makes sharing buttons at the end of the
+   document: email, Facebook, Google+, LinkedIn, Twitter, and print by
+   default. ``--html_share=http://...,twitter,linkedin`` will make just
+   to sharing buttons for Twitter and LinkedIn. Sites are separated
+   by comma and valid names are ``email``, ``facebook``, ``google+``,
+   ``linkedin``, ``twitter``, and ``print``. The URL ``http://...`` must be
+   the URL where the document is published.
+
  * ``--html_toc_depth=X``: controls the depth of the table of contents
    in documents. Default value of ``X`` is 3, meaning chapters,
    sections, and subsections. ``X`` as 0 gives the table of contents as a
@@ -1148,8 +1162,8 @@ be advantageous to go via LaTeX.
 
 .. _do2any:latex:
 
-LaTeX
------
+LaTeX: Overview
+---------------
 
 
 .. note::
@@ -1177,10 +1191,19 @@ translation, which is simpler and actually more versatile than even
 using the ``ptex2tex`` program.
 
 Direct translation is specified by the ``--latex_code_style=`` command-line
-option. A `separate document <http://hplgit.github.io/doconce/doc/pub/latexcode/demo.html>`__ describes how this option is used and the demonstrates
-various possibilities that are available.
+option. A separate document, `Demonstration of DocOnce support for LaTeX code block environments <http://hplgit.github.io/doconce/doc/pub/latexcode/demo.html>`__, describes how this option is used and the demonstrates
+many possibilities that are available.
+The ``--latex_code_style=`` option makes the use of ``ptex2tex`` or
+``doconce ptex2tex`` redundant.
 
-Here, we describe the old translation via a ``.p.tex`` file, i.e., first we
+The old ``ptex2tex`` step
+-------------------------
+
+Here, we describe the old translation via a ``.p.tex`` file.
+New users should jump over this information and use
+the ``--latex_code_style=`` option to specify verbatim code environments.
+
+First we
 compile the DocOnce source to the ``ptex2tex`` format, and then we compile
 the ``ptex2tex`` format to standard LaTeX.
 The `ptex2tex <http://code.google.com/p/ptex2tex>`__ format can be
@@ -1210,16 +1233,17 @@ the ``ptex2tex`` step.)
 
 Going from ``ptex2tex`` format to standard LaTeX format is enabled by
 either the ``ptex2tex`` program or DocOnce's (simplified) version of it:
-``doconce ptex2tex``. Details are given below.
+``doconce ptex2tex``.
 
 
-.. admonition:: Information on typesetting of inline verbatim
+.. admonition:: Inline verbatim tries to use ``texttt`` and not ``Verb`` if possible
 
-   The ``ptex2tex`` and the ``doconce ptex2tex`` programs take inline verbatim
-   code, typeset with backticks in DocOnce, and translate this to::
+   Inline verbatim
+   code, typeset with backticks in DocOnce, is translated to::
    
            \Verb!text!
    
+   or similar constructions with other delimiters if the pipe is used in ``text``.
    Thereafter, if ``text`` does not contain illegal characters for the ``\texttt``
    command, the latter is used instead since then LaTeX can insert
    linebreaks in the inline verbatim text and hence avoid overfull hboxes.
@@ -1233,15 +1257,19 @@ either the ``ptex2tex`` program or DocOnce's (simplified) version of it:
 
 .. environment, as used here.
 
-**Step 1.**
-Filter the doconce text to the ``ptex2tex`` pre-LaTeX form
-``mydoc.p.tex``::
+.. _do2any:latex:compile1:
 
-        Terminal> doconce format latex mydoc
+From DocOnce to LaTeX-PDF: Generate LaTeX (Step 1)
+--------------------------------------------------
 
-Or filter the doconce text directly to valid LaTeX::
+Filter the doconce text directly to valid LaTeX using
+the ``--latex_code_style=`` option::
 
-        Terminal> doconce format latex mydoc --latex_code_style=vrb
+        Terminal> doconce format pdflatex mydoc --latex_code_style=vrb
+
+Without ``--latex_code_style=``, the output will be a ``mydoc.p.tex`` file
+that has to be converted to a standard ``mydoc.tex`` LaTeX file via
+the programs ``ptex2tex`` or ``doconce ptex2tex``.
 
 LaTeX-specific commands ("newcommands") in math formulas and similar
 can be placed in files ``newcommands.tex``, ``newcommands_keep.tex``, or
@@ -1271,13 +1299,15 @@ look for options starting with ``--latex`` to get a more verbose description):
 
  * ``--latex_title_layout=titlepage, std, beamer, doconce_heading, Springer_collection``
 
- * ``--latex_style=std, Springer_lncse, Springer_llncs, Springer_lnup, Springer_T2, siamltex, siamltexmm, elsevier``
+ * ``--latex_style=std, Springer_sv, Springer_lncse, Springer_llncs, Springer_lnup, Springer_T2, Springer_T4, siamltex, siamltexmm, elsevier``
 
  * ``--latex_list_of_exercises=loe,toc,none`` (LaTeX list of exercises, integrated into the table of contents, or no list)
 
  * ``--latex_fancy_header`` (chapter/section headings at top of pages, style depends on value of ``--latex_section_headings``)
 
  * ``--latex_section_headings=std,blue,strongblue,gray,gray-wide`` (standard LaTeX, blue headings, strong blue headings, white in gray box, white in gray box that fills the page width)
+
+ * ``--latex_table_format=quote, center, footnotesize, tiny`` (environment around tables)
 
  * ``--latex_colored_table_rows=blue, gray, no`` (color of every two lines in tables)
 
@@ -1363,7 +1393,11 @@ It is easy to specify different styles for different code environments, say
 blue background with plain verbatim style for code but a special terminal
 window for the ``sys`` environment::
 
-        "--latex_code_style=default:vrb-blue1@sys:vrb[frame=lines,label=\\fbox{{\tiny Terminal}},framesep=2.5mm,framerule=0.7pt]"
+        "--latex_code_style=default:vrb-blue1@
+        sys:vrb[frame=lines,label=\\fbox{{\tiny Terminal}},
+        framesep=2.5mm,framerule=0.7pt,fontsize=\fontsize{9pt}{9pt}]"
+
+(but no linebreaks, as here, they are for formatting this document only).
 
 During development of a manuscript, may prefer line numbers, double line spacing, frequent use of inline comments, and label names printed in the margin.
 This is enabled by the options ``--latex_line_numbers --latex_double_spacing --latex_todonotes --latex_labels_in_margin``. One may also (automatically) edit the
@@ -1376,7 +1410,7 @@ inserts native latex code for tables
 inside ``% if FORMAT in ('latex', 'pdflatex'):`` (or similar ``preprocess`` syntax)
 tests.
 
-**Step 2.**
+**Part 2 of Step 1 (outdated).**
 In case you *did not* specify the ``--latex_code_style=`` option,
 you must run ``ptex2tex`` (if you have installed the
 Python ptex2tex package) to make a standard LaTeX file::
@@ -1443,8 +1477,12 @@ If no environments like ``sys``, ``fpro``, or the common
 ``envir`` are defined on the command line, the plain ``\begin{Verbatim}``
 and ``\end{Verbatim}`` instructions are used.
 
-**Step 2b (optional).**
-Edit the ``mydoc.tex`` file to your needs.
+.. _do2any:latex:compile2:
+
+From DocOnce to LaTeX-PDF: Edit the LaTeX File (Step 2, Optional)
+-----------------------------------------------------------------
+
+You can *edit* the ``mydoc.tex`` file to your needs.
 For example, you may want to substitute ``section`` by ``section*`` to
 avoid numbering of sections, you may want to insert linebreaks
 (and perhaps space) in the title, etc. This can be automatically
@@ -1469,52 +1507,27 @@ substitutions. You are anyway encourged to make a script for
 generating PDF from the LaTeX file so the ``doconce subst`` or
 ``doconce replace`` commands can be put inside the script.
 
-**Step 3.**
-Compile ``mydoc.tex``
-and create the PDF file::
+.. _do2any:latex:compile3:
 
-        Terminal> latex mydoc
-        Terminal> latex mydoc
+From DocOnce to LaTeX-PDF: Generate PDF (Step 3)
+------------------------------------------------
+
+Compile ``mydoc.tex`` and create the PDF file, using ``pdflatex``::
+
+        Terminal> pdflatex mydoc
+        Terminal> pdflatex mydoc
         Terminal> makeindex mydoc   # if index
         Terminal> bibtex mydoc      # if bibliography
-        Terminal> latex mydoc
-        Terminal> dvipdf mydoc
+        Terminal> pdflatex mydoc
 
-See the next two sections for compilation with XeLaTeX or pdfLaTeX.
+One can also compile ``mydoc`` the "old way" with ``latex`` and ``dvipdf``.
+Use ``doconce format latex`` in that case and proceed with ``latex mydoc``.
 
-If one wishes to use the minted LaTeX package for
-typesetting code blocks (``Minted_Python``, ``Minted_Cpp``, etc., in
-``ptex2tex`` specified through the ``*pro`` and ``*cod`` variables in
-``.ptex2tex.cfg`` or ``$HOME/.ptex2tex.cfg``), the minted LaTeX package is
-needed.  This package is automatically included by ``doconce ptex2tex`` if
-the minted style is used, while you have to include the
-``-DMINTED`` preprocessor option when running the ``ptex2tex`` program::
-
-        Terminal> ptex2tex -DMINTED mydoc
-
-If the minted style is used, ``latex`` (or ``pdflatex`` or ``xelatex``)
+If the minted style is used, ``latex``, ``pdflatex``, or ``xelatex``
 *must* be run with the
 ``-shell-escape`` option::
 
-        Terminal> latex -shell-escape mydoc
-        Terminal> latex -shell-escape mydoc
-        Terminal> makeindex mydoc   # if index
-        Terminal> bibtex mydoc      # if bibliography
-        Terminal> latex -shell-escape mydoc
-        Terminal> dvipdf mydoc
-
-.. _do2any:pdflatex:
-
-PDFLaTeX
---------
-
-Running ``pdflatex`` instead of ``latex`` follows almost the same steps,
-but the start is::
-
-        Terminal> doconce format latex mydoc
-
-Then ``ptex2tex`` is run as explained above, and finally::
-
+        Terminal> pdflatex -shell-escape mydoc
         Terminal> pdflatex -shell-escape mydoc
         Terminal> makeindex mydoc   # if index
         Terminal> bibtex mydoc      # if bibliography
@@ -1528,8 +1541,8 @@ XeLaTeX
 XeLaTeX is an alternative to pdfLaTeX and is run in almost the
 same way, except for the ``--xelatex`` flag to ``doconce format``::
 
-        Terminal> doconce format pdflatex mydoc --xelatex
-        Terminal> doconce ptex2tex mydoc
+        Terminal> doconce format pdflatex mydoc --xelatex \ 
+                  --latex_code_style=lst
         Terminal> xelatex mydoc
 
 .. _do2any:epub:
@@ -1677,6 +1690,41 @@ option ``--ipynb_admon=``:
 
 Note that quotes in ``!bc quote`` environments
 are always typeset as Markdown quotes.
+
+References to an External Textbook
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Sometimes one wants to refer to equations and sections in an external
+LaTeX book where a ``book.aux`` file is available. The references in the
+notebook to the LaTeX book can then be hardcoded from the ``book.aux`` file
+with this construction::
+
+        Terminal> doconce format ipynb mydoc \ 
+                  --replace_ref_by_latex_auxno=book.aux
+
+.. _do2any:matlabnb:
+
+Matlab Notebooks
+----------------
+
+The Matlab *publish* format is aimed at notebooks, but the markup is
+quite primitive, so only a small subset of DocOnce markup can translate
+successfully to the Matlab publish format. However, if you write within
+that subset, it is easy to create notebooks in DocOnce that can translate
+both to Python and Matlab (use preprocessor directives or Mako functions
+to include Matlab or Python code, depending on the output format).
+
+The Matlab publish format is called ``matlabnb``::
+
+        Terminal> doconce format matlabnb mydoc
+
+The ``--replace_ref_by_latex_auxno=`` option for referring to equations
+and sections in a textbook, as explained at the end of the section on
+Jupyter/IPython notebooks, also works with Matlab notebooks (and for
+any other output format)::
+
+        Terminal> doconce format matlabnb mydoc \ 
+                  --replace_ref_by_latex_auxno=book.aux
 
 .. _do2any:ascii:
 
@@ -2220,6 +2268,14 @@ here for convenience::
         (to prevent too long lines). Default: None (no length restriction).
         
         
+        --replace_ref_by_latex_auxno=...
+        
+        Replace all ref{...} by hardcoded numbers from a latex .aux file.
+        Makes it possible for a notebook or html page to refer to a latex textbook.
+        Recommended syntax: see (ref{my:eq1}) in cite{MyBook}, or see
+        Section ref{my:sec2} in cite{MyBook}.
+        
+        
         --keep_pygments_html_bg
         
         Do not allow change of background in code blocks in HTML.
@@ -2249,6 +2305,11 @@ here for convenience::
         (In LaTeX line numbers can be added via doconce subst or
         doconce replace such that the verbatim environments get
         the linenos=true parameter.)
+        
+        
+        --xhtml
+        
+        Use BeautifulSoap to try to produce XHTML output. It inserts end tags (e.g. </p>) and guesses where to do it.
         
         
         --html_output=...
@@ -2363,6 +2424,19 @@ here for convenience::
         --html_box_shadow
         
         Add a shadow effect in HTML box environments.
+        
+        
+        --html_share=...
+        
+        Specify URL and there will be Facebook, Twitter, etc. buttons
+        at the end of the HTML document.
+        
+        --html_share=http://mysite.com/specials shares on email, Facebook, Google+,
+        LinkedIn, Twitter, and enables a print button too.
+        
+        --html_share=http://mysite.com/specials,twitter,facebook shares on
+        Twitter and Facebook only. Sites are separated by comma. The following
+        names are allowed: email, facebook, google+, linkedin, twitter, print.
         
         
         --html_exercise_icon=...
@@ -2510,6 +2584,11 @@ here for convenience::
         --latex_code_bg=...
         
         Background color code blocks. Default: white.
+        
+        
+        --latex_code_bg_vpad
+        
+        Vertical padding of background. Has only effect for vrb/pyg-bgcolor styles (not lst!).
         
         
         --latex_code_lststyles=...

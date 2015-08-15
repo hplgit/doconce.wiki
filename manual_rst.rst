@@ -10,7 +10,7 @@ DocOnce Description
 %%%%%%%%%%%%%%%%%%%
 
 :Authors: Hans Petter Langtangen
-:Date: Jun 24, 2015
+:Date: Aug 15, 2015
 
 .. lines beginning with # are doconce comment lines
 
@@ -275,21 +275,11 @@ or equal signs (=):
    * 2 *underscrores* (only! - it looks best) for paragraphs
      (paragraph heading will be inlined)
 
-Headings can be surrounded by as many blanks as desired.
+Headings can be surrounded by as many blanks as desired, but the
+first ``=`` must start in column 1 and there must one blank
+on each side of the heading, between the heading and the ``=`` signs.
+Here are examples on headings::
 
-DocOnce also supports abstracts. This is typeset as a paragraph, but
-*must* be followed by a section heading (everything up to the first
-section heading is taken as part of the text of the abstract).
-
-Here are some examples::
-
-        __Abstract.__ The following text just attempts to exemplify
-        various section headings.
-        
-        Appendix is supported too: just let the heading start with ``Appendix: ''
-        (this affects only `latex` output, where the appendix formatting
-        is used - all other formats just leave the heading as it is written).
-        
         ======= Example on a Section Heading =======
         
         The running text goes here.
@@ -304,6 +294,62 @@ Here are some examples::
         The running text goes here.
         
         __A Paragraph.__ The running text goes here.
+
+Abstract
+--------
+
+DocOnce also supports abstracts. The syntax is like an ordinary
+paragraph with heading *Abstract*, *Summary*, or *Preface,
+but the text *must* be followed by a
+
+ * section or paragraph heading
+
+ * table of contents (``TOC:``)
+
+ * date (``DATE:``)
+
+Everything up to the first heading, table of contents, or date is
+taken as the abstract.  For articles, the abstract is placed after the
+date, but before the table of contents or the first ordinary
+heading. For books one may insert the abstract before the date to make
+appear on the first page.
+
+Here are examples on an abstract and some type of ending
+text (section headings, table of contents, or date)::
+
+        __Abstract.__ This abstract
+        lasts up to the section heading.
+        
+        ======= Here Is the First Section Heading =======
+        
+        # or
+        
+        __Summary.__
+        This is
+        a summary.
+        
+        Even with two paragraphs. It lasts
+        until the table of contents.
+        
+        TOC: on
+        
+        # In books we may place the summary before DATE
+        
+        TITLE: Some Title
+        AUTHOR: Some Author
+        
+        __Summary.__ Here is the backmatter
+        promotion text for this book, appearing
+        on the front page...
+        
+        DATE: today
+
+Appendix
+--------
+
+Appendix is supported too: just let the heading start with "Appendix: "
+This affects only ``latex`` output, where the appendix formatting
+is used - all other formats just leave the heading as it is written.
 
 .. !split
 
@@ -2862,20 +2908,23 @@ References and labels are supported. The syntax is simple::
         label{section:verbatim}   # defines a label
         For more information we refer to Section ref{section:verbatim}.
 
-This syntax is close that that of labels and cross-references in
-LaTeX. When the label is placed after a section or subsection heading,
-the plain text, Epytext, and StructuredText formats will simply
+The DocOnce label syntax is close that that of labels and cross-references in
+LaTeX, but note that *labels cannot contain whitespace and cannot have a backslash*.
+
+When the label is placed after a section or subsection heading,
+the ``plain`` text, ``epytext``, and ``st`` formats will simply
 replace the reference by the title of the (sub)section.  All labels
 will become invisible, except those in math environments.  In the
 ``rst`` and ``sphinx`` formats, the end effect is the same, but
-the "label" and "ref" commands are first translated to the proper
-reST commands by ``doconce format``. In the HTML and wiki formats,
+the ``label`` and ``ref`` commands are first translated to the proper
+reST commands by ``doconce format``. In the ``html``, ``ipynb``, and wiki formats,
 labels become anchors and references become links,
-and with LaTeX "label" and "ref" are just equipped with backslashes so
+and with LaTeX ``label`` and ``ref`` are just equipped with backslashes so
 these commands work as usual in LaTeX.
 
-It is, in general, recommended to use labels and references for
-(sub)sections, equations, and figures only.
+Labels and references should only be used for
+(sub)sections, equations, figures, and movies (since DocOnce does not
+support references to tables and algorithms, for instance).
 By the way, here is an example on referencing Figure `fig:viz`_
 (the label appears in the figure caption in the source code of this document).
 Additional references to the sections `LaTeX Blocks of Mathematical Text`_ and `Macros (Newcommands)`_ are
@@ -2886,6 +2935,21 @@ are handled by the format in question.
 
 Hyperlinks to files or web addresses are handled as explained
 in the section `Inline Tagging`_.
+
+References to equations and sections in other documents can be done
+by the *generalized cross-referencing* syntax explained in the next
+section. However, sometimes one wants in an HTML document or notebook
+to make references to equations and sections in
+a LaTeX textbook. This is not well handled by the generalized cross-referencing
+technique, but DocOnce has a special option for this feature:
+``--replace_ref_by_latex_auxno=../book.aux`` will read the label and numbering
+information from ``../book.aux`` and replace all references (``ref``) by the
+corresponding number found in the ``../book.aux`` file. Sometimes one wants
+to use this feature for selected references. In that case, use ``refaux``
+instead of ``ref``. If there is a single ``refaux`` command in the DocOnce
+source, only ``refaux`` references will be replaced by numbers from the
+``.aux`` file. Otherwise, all ``ref`` commands corresponding to labels in
+the ``.aux`` file will be replaced.
 
 .. _manual:genrefs:
 
@@ -3056,6 +3120,47 @@ format is ``latex`` or ``pdflatex``. In all other cases the result becomes::
         ...as shown in
         the document "Some Equations": "http://some.net/someeqs/"].
 
+Generalized References to LaTeX Documents
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+It is difficult in the ``[external]`` part of the generalized reference to
+refer to equation numbers in an external document. If one wants to refer
+to a LaTeX document, say a textbook, from some HTML or notebook, then
+one can use the ``refaux`` reference and an ``.aux`` as explained at the
+end of the previous section. Here is one example::
+
+        From ref[(ref{eq1})][ in cite{Langtangen_2045}][
+        equation (refaux{eq1}) in cite{Langtangen_2045}], we realize that...
+
+For LaTeX output, the reference to ``eq1`` will remain, but for other
+formats::
+
+        (refaux{eq1})
+
+will be replaced by (say)
+``(1.5)`` if we provide the option ``--replace_ref_by_latex_auxno=mybook.aux``
+and ``mybook.aux`` defines label ``eq1`` to have number ``1.5``.
+Replacing ``refaux`` by ``ref`` above will lead to hardcoding of "eq1`_`
+as ``1.5`` also in LaTeX output (which is okay, the ``xr`` package and
+giving ``Externaldocuments: mybook`` results in the same).
+
+The example above is particularly relevant if one writes exercises that
+are to be filtered out as notebooks. The notebooks can then refer to
+a LaTeX book, while in the LaTeX version of the document,
+the exercises make references to the LaTeX book via the ``xr`` package the
+usual way.
+
+Sometimes one does not want to refer to a LaTeX document in the
+``[external]`` part of a generalized reference, but to a web document.
+Then the text must be
+written in a different way if one has equation or section references.
+For example::
+
+        From ref[(ref{eq1})][ in cite{Langtangen_2045}][
+        the differential equation for $u(t)$ in the section
+        "Setting up the model": "http://some.where.net/doc#model"
+        in cite{Langtangen_2045}], we realize that...
+
 Tool for Generating Generalizedd References
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -3087,7 +3192,7 @@ a book that exist as stand-alone documents.
 
 .. box below, otherwise split_html will complain that we have
 
-.. "X`_`, but not corresponding ``... Also, we
+.. ``X`_`, but not corresponding ``... Also, we
 
 .. need to typeset labels in verbatim to avoid them being
 
@@ -3779,9 +3884,13 @@ Continuing the last session::
 **Question:** What is correct about the integral \int e^{-t^2}dt?
 
 
-**Choice A:** The integral is the error function. :abbr:`? (Wrong!)` :abbr:`# (Almost correct, but the error function has a slightly different definition::          \[ \hbox{erf}(x) = \frac{2}{\sqrt{2}}\int_{0}^x e^{-t^2}dt.\])`
+**Choice A:** The integral is the error function.
 
-**Choice B:** It cannot be computed. :abbr:`? (Wrong!)` :abbr:`# (That would be correct if computed means "calculated as a closed-form formula by hand", but the integral \int_a^b e^{-t^2}dt? can be easily computed numerical methods.)`
+:abbr:`? (Wrong!)` :abbr:`# (Almost correct, but the error function has a slightly different definition::          \[ \hbox{erf}(x) = \frac{2}{\sqrt{2}}\int_{0}^x e^{-t^2}dt.\])`
+
+**Choice B:** It cannot be computed.
+
+:abbr:`? (Wrong!)` :abbr:`# (That would be correct if computed means "calculated as a closed-form formula by hand", but the integral \int_a^b e^{-t^2}dt? can be easily computed numerical methods.)`
 
 **Choice C:** It equals::
 
@@ -3792,9 +3901,13 @@ Continuing the last session::
 where \Gamma(x) is the (upper) incomplete gamma function
 and \gamma(x) is the lower incomplete gamma function
 (see `Wikipedia <http://en.wikipedia.org/wiki/Incomplete_gamma_function>`__
-for definition). :abbr:`? (Right!)` :abbr:`# (This is correct, as proved by SymPy::          >>> F = sp.integrate(sp.exp(-x**4), x)         >>> F         gamma(1/4)*lowergamma(1/4, x**4)/(16*gamma(5/4)))`
+for definition).
 
-**Choice D:** It equals the cumulative normal density function. :abbr:`? (Wrong!)` :abbr:`# (The cumulative normal density function, with mean \mu and standard deviation \sigma, is defined as::          \[ \Phi(x) = \int_{-\infty}^x \frac{1}{\sqrt{2\pi}\sigma}         e^{-\frac{(t-\mu)^2}{2\sigma}}dt.\])`
+:abbr:`? (Right!)` :abbr:`# (This is correct, as proved by SymPy::          >>> F = sp.integrate(sp.exp(-x**4), x)         >>> F         gamma(1/4)*lowergamma(1/4, x**4)/(16*gamma(5/4)))`
+
+**Choice D:** It equals the cumulative normal density function.
+
+:abbr:`? (Wrong!)` :abbr:`# (The cumulative normal density function, with mean \mu and standard deviation \sigma, is defined as::          \[ \Phi(x) = \int_{-\infty}^x \frac{1}{\sqrt{2\pi}\sigma}         e^{-\frac{(t-\mu)^2}{2\sigma}}dt.\])`
 
 .. end quiz
 
@@ -3878,17 +3991,30 @@ sessions are automatically recognized and handled in that format).
 in the ``.ptex2tex.cfg`` configuration file for ``ptex2tex`` and in
 the ``sphinx code-blocks`` comments for Sphinx, see below.)
 
-Since the config file for ``ptex2tex`` and command-line arguments for
-the alternative ``doconce ptex2tex`` program can define what some environments
-map onto with respect to typesetting, a similar possibility is
-supported for Sphinx as well.  The argument after ``!bc`` is in case of
-Sphinx output mapped onto a valid Pygments language for typesetting of
-the verbatim block by Pygments. This mapping takes place in an
-optional comment to be inserted in the DocOnce source file, e.g.::
+Executable and Non-Executable Code
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The ``ipynb`` and ``matlabnb`` formats create notebooks where computer
+code can be executed. Sometimes one wants to show code that is *not*
+to be executed, but just shown as a text block. Any code environment
+with a postfix ``-t`` indicates that the code is not to be executed, only
+displayed. For example, ``!bc pycod-t`` is a Python snippet not intended
+for execution. All other formats than the notebook formats ignore the
+``-t`` postfix.
+
+Customizing Code Environments Types for Sphinx
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The argument after ``!bc`` can in case of
+Sphinx output be mapped onto any valid Pygments language for typesetting of
+the verbatim block by Pygments, if you do not want to rely on
+the defaults. This mapping takes place in an
+optional comment to be inserted in the DocOnce source file. Here is an
+example on such a comment line::
 
         # sphinx code-blocks: pycod=python cod=fortran cppcod=c++ sys=console
 
-Here, three arguments are defined: ``!bc pycod`` maps on to the
+Three arguments are defined: ``!bc pycod`` maps on to the
 Pygments style ``python`` for Python code,
 ``!bc cod`` maps on to the Pygments style ``fortran`` for Fortran
 code, ``!bc cppcod``  maps on to the Pygments style ``c++`` for C++ code,
@@ -3907,18 +4033,8 @@ context).
 
 .. first one is used.)
 
-
-.. admonition:: Tip
-
-   The enclosing ``!ec`` tag of verbatim computer code blocks must
-   be followed by a newline.  A common error in list environments is to
-   forget to indent the plain text surrounding the code blocks. In
-   general, we recommend to use paragraph headings instead of list items
-   in combination with code blocks (it usually looks better, and some
-   common errors are naturally avoided).
-
-
-
+Examples
+~~~~~~~~
 
 Here is a verbatim code block with Python code (``pycod`` style)::
 
@@ -3939,6 +4055,19 @@ The typeset result of this block becomes::
         # Main program
         from math import pi
         print 'Testing f:', f(pi, 0)
+
+
+.. admonition:: Tip
+
+   The enclosing ``!ec`` tag of verbatim computer code blocks must
+   be followed by a newline.  A common error in list environments is to
+   forget to indent the plain text surrounding the code blocks. In
+   general, we recommend to use paragraph headings instead of list items
+   in combination with code blocks (it usually looks better, and some
+   common errors are naturally avoided).
+
+
+
 
 And here is a C++ code snippet (``cppcod`` style)::
 
@@ -4355,6 +4484,8 @@ LaTeX, but if output in the ``sphinx``, ``pandoc``, ``mwiki``, ``html``, or
    to end intermediate calculations on multiple lines and use a label
    in the last, final result).
 
+ * Do not use comments inside equations.
+
  * Newcommands in mathematical formulas are allowed, but not in
    the running text. Newcommands must be defined in files with names
    ``newcommands*.tex``. Use ``\newcommands`` and not ``\def``.
@@ -4364,6 +4495,11 @@ LaTeX, but if output in the ``sphinx``, ``pandoc``, ``mwiki``, ``html``, or
  * Use labels and refer to them
    for sections, figures, movies, and equations only.
    MediaWiki (``mwiki``) does not support references to equations.
+
+ * Spaces are not allowed in labels.
+
+ * Never use ``\pageref`` as pages are not a concept in web documents
+   (there is only a ``ref`` command in DocOnce and it refers to labels).
 
  * Only figures and movies are floating elements in DocOnce, all other elements
    (code, tables, algorithms) must appear *inline* without numbers or labels
@@ -4384,6 +4520,10 @@ LaTeX, but if output in the ``sphinx``, ``pandoc``, ``mwiki``, ``html``, or
    the ``doconce combine_images`` tool. Refer to individual image files
    in the caption or text by (e.g.) "left" and "right", or
    "upper left", "lower right", etc.
+
+ * Footnotes can be used as usual in LaTeX, but some HTML formats are not
+   able to display mathematics or inline verbatim or other formatted
+   code (emphasis, boldface, color) in footnotes - have that in mind.
 
  * Use plain ``cite`` for references (e.g., ``\citeauthor`` has no counterpart
    in DocOnce). The bibliography must be prepared in the Publish format,
@@ -5013,7 +5153,8 @@ and typeset (in ``${FORMAT}``) as
 
 
 A complete example showing how one can create tailored environments
-for computer code, in particular the following one (with a caption),
+for computer code, using ``--latex_code_style``,
+in particular the following one (with a caption),
 
 | 
 | 
@@ -6985,6 +7126,14 @@ Options for Bootstrap styles:
 
 Other options:
 
+ * ``--html_share=http://...`` makes sharing buttons at the end of the
+   document: email, Facebook, Google+, LinkedIn, Twitter, and print by
+   default. ``--html_share=http://...,twitter,linkedin`` will make just
+   to sharing buttons for Twitter and LinkedIn. Sites are separated
+   by comma and valid names are ``email``, ``facebook``, ``google+``,
+   ``linkedin``, ``twitter``, and ``print``. The URL ``http://...`` must be
+   the URL where the document is published.
+
  * ``--html_toc_depth=X``: controls the depth of the table of contents
    in documents. Default value of ``X`` is 3, meaning chapters,
    sections, and subsections. ``X`` as 0 gives the table of contents as a
@@ -7271,8 +7420,8 @@ be advantageous to go via LaTeX.
 
 .. _do2any:latex:
 
-LaTeX
------
+LaTeX: Overview
+---------------
 
 
 .. note::
@@ -7300,10 +7449,19 @@ translation, which is simpler and actually more versatile than even
 using the ``ptex2tex`` program.
 
 Direct translation is specified by the ``--latex_code_style=`` command-line
-option. A `separate document <http://hplgit.github.io/doconce/doc/pub/latexcode/demo.html>`__ describes how this option is used and the demonstrates
-various possibilities that are available.
+option. A separate document, `Demonstration of DocOnce support for LaTeX code block environments <http://hplgit.github.io/doconce/doc/pub/latexcode/demo.html>`__, describes how this option is used and the demonstrates
+many possibilities that are available.
+The ``--latex_code_style=`` option makes the use of ``ptex2tex`` or
+``doconce ptex2tex`` redundant.
 
-Here, we describe the old translation via a ``.p.tex`` file, i.e., first we
+The old ``ptex2tex`` step
+-------------------------
+
+Here, we describe the old translation via a ``.p.tex`` file.
+New users should jump over this information and use
+the ``--latex_code_style=`` option to specify verbatim code environments.
+
+First we
 compile the DocOnce source to the ``ptex2tex`` format, and then we compile
 the ``ptex2tex`` format to standard LaTeX.
 The `ptex2tex <http://code.google.com/p/ptex2tex>`__ format can be
@@ -7333,16 +7491,17 @@ the ``ptex2tex`` step.)
 
 Going from ``ptex2tex`` format to standard LaTeX format is enabled by
 either the ``ptex2tex`` program or DocOnce's (simplified) version of it:
-``doconce ptex2tex``. Details are given below.
+``doconce ptex2tex``.
 
 
-.. admonition:: Information on typesetting of inline verbatim
+.. admonition:: Inline verbatim tries to use ``texttt`` and not ``Verb`` if possible
 
-   The ``ptex2tex`` and the ``doconce ptex2tex`` programs take inline verbatim
-   code, typeset with backticks in DocOnce, and translate this to::
+   Inline verbatim
+   code, typeset with backticks in DocOnce, is translated to::
    
            \Verb!text!
    
+   or similar constructions with other delimiters if the pipe is used in ``text``.
    Thereafter, if ``text`` does not contain illegal characters for the ``\texttt``
    command, the latter is used instead since then LaTeX can insert
    linebreaks in the inline verbatim text and hence avoid overfull hboxes.
@@ -7356,15 +7515,19 @@ either the ``ptex2tex`` program or DocOnce's (simplified) version of it:
 
 .. environment, as used here.
 
-**Step 1.**
-Filter the doconce text to the ``ptex2tex`` pre-LaTeX form
-``mydoc.p.tex``::
+.. _do2any:latex:compile1:
 
-        Terminal> doconce format latex mydoc
+From DocOnce to LaTeX-PDF: Generate LaTeX (Step 1)
+--------------------------------------------------
 
-Or filter the doconce text directly to valid LaTeX::
+Filter the doconce text directly to valid LaTeX using
+the ``--latex_code_style=`` option::
 
-        Terminal> doconce format latex mydoc --latex_code_style=vrb
+        Terminal> doconce format pdflatex mydoc --latex_code_style=vrb
+
+Without ``--latex_code_style=``, the output will be a ``mydoc.p.tex`` file
+that has to be converted to a standard ``mydoc.tex`` LaTeX file via
+the programs ``ptex2tex`` or ``doconce ptex2tex``.
 
 LaTeX-specific commands ("newcommands") in math formulas and similar
 can be placed in files ``newcommands.tex``, ``newcommands_keep.tex``, or
@@ -7394,13 +7557,15 @@ look for options starting with ``--latex`` to get a more verbose description):
 
  * ``--latex_title_layout=titlepage, std, beamer, doconce_heading, Springer_collection``
 
- * ``--latex_style=std, Springer_lncse, Springer_llncs, Springer_lnup, Springer_T2, siamltex, siamltexmm, elsevier``
+ * ``--latex_style=std, Springer_sv, Springer_lncse, Springer_llncs, Springer_lnup, Springer_T2, Springer_T4, siamltex, siamltexmm, elsevier``
 
  * ``--latex_list_of_exercises=loe,toc,none`` (LaTeX list of exercises, integrated into the table of contents, or no list)
 
  * ``--latex_fancy_header`` (chapter/section headings at top of pages, style depends on value of ``--latex_section_headings``)
 
  * ``--latex_section_headings=std,blue,strongblue,gray,gray-wide`` (standard LaTeX, blue headings, strong blue headings, white in gray box, white in gray box that fills the page width)
+
+ * ``--latex_table_format=quote, center, footnotesize, tiny`` (environment around tables)
 
  * ``--latex_colored_table_rows=blue, gray, no`` (color of every two lines in tables)
 
@@ -7486,7 +7651,11 @@ It is easy to specify different styles for different code environments, say
 blue background with plain verbatim style for code but a special terminal
 window for the ``sys`` environment::
 
-        "--latex_code_style=default:vrb-blue1@sys:vrb[frame=lines,label=\\fbox{{\tiny Terminal}},framesep=2.5mm,framerule=0.7pt]"
+        "--latex_code_style=default:vrb-blue1@
+        sys:vrb[frame=lines,label=\\fbox{{\tiny Terminal}},
+        framesep=2.5mm,framerule=0.7pt,fontsize=\fontsize{9pt}{9pt}]"
+
+(but no linebreaks, as here, they are for formatting this document only).
 
 During development of a manuscript, may prefer line numbers, double line spacing, frequent use of inline comments, and label names printed in the margin.
 This is enabled by the options ``--latex_line_numbers --latex_double_spacing --latex_todonotes --latex_labels_in_margin``. One may also (automatically) edit the
@@ -7499,7 +7668,7 @@ inserts native latex code for tables
 inside ``% if FORMAT in ('latex', 'pdflatex'):`` (or similar ``preprocess`` syntax)
 tests.
 
-**Step 2.**
+**Part 2 of Step 1 (outdated).**
 In case you *did not* specify the ``--latex_code_style=`` option,
 you must run ``ptex2tex`` (if you have installed the
 Python ptex2tex package) to make a standard LaTeX file::
@@ -7566,8 +7735,12 @@ If no environments like ``sys``, ``fpro``, or the common
 ``envir`` are defined on the command line, the plain ``\begin{Verbatim}``
 and ``\end{Verbatim}`` instructions are used.
 
-**Step 2b (optional).**
-Edit the ``mydoc.tex`` file to your needs.
+.. _do2any:latex:compile2:
+
+From DocOnce to LaTeX-PDF: Edit the LaTeX File (Step 2, Optional)
+-----------------------------------------------------------------
+
+You can *edit* the ``mydoc.tex`` file to your needs.
 For example, you may want to substitute ``section`` by ``section*`` to
 avoid numbering of sections, you may want to insert linebreaks
 (and perhaps space) in the title, etc. This can be automatically
@@ -7592,52 +7765,27 @@ substitutions. You are anyway encourged to make a script for
 generating PDF from the LaTeX file so the ``doconce subst`` or
 ``doconce replace`` commands can be put inside the script.
 
-**Step 3.**
-Compile ``mydoc.tex``
-and create the PDF file::
+.. _do2any:latex:compile3:
 
-        Terminal> latex mydoc
-        Terminal> latex mydoc
+From DocOnce to LaTeX-PDF: Generate PDF (Step 3)
+------------------------------------------------
+
+Compile ``mydoc.tex`` and create the PDF file, using ``pdflatex``::
+
+        Terminal> pdflatex mydoc
+        Terminal> pdflatex mydoc
         Terminal> makeindex mydoc   # if index
         Terminal> bibtex mydoc      # if bibliography
-        Terminal> latex mydoc
-        Terminal> dvipdf mydoc
+        Terminal> pdflatex mydoc
 
-See the next two sections for compilation with XeLaTeX or pdfLaTeX.
+One can also compile ``mydoc`` the "old way" with ``latex`` and ``dvipdf``.
+Use ``doconce format latex`` in that case and proceed with ``latex mydoc``.
 
-If one wishes to use the minted LaTeX package for
-typesetting code blocks (``Minted_Python``, ``Minted_Cpp``, etc., in
-``ptex2tex`` specified through the ``*pro`` and ``*cod`` variables in
-``.ptex2tex.cfg`` or ``$HOME/.ptex2tex.cfg``), the minted LaTeX package is
-needed.  This package is automatically included by ``doconce ptex2tex`` if
-the minted style is used, while you have to include the
-``-DMINTED`` preprocessor option when running the ``ptex2tex`` program::
-
-        Terminal> ptex2tex -DMINTED mydoc
-
-If the minted style is used, ``latex`` (or ``pdflatex`` or ``xelatex``)
+If the minted style is used, ``latex``, ``pdflatex``, or ``xelatex``
 *must* be run with the
 ``-shell-escape`` option::
 
-        Terminal> latex -shell-escape mydoc
-        Terminal> latex -shell-escape mydoc
-        Terminal> makeindex mydoc   # if index
-        Terminal> bibtex mydoc      # if bibliography
-        Terminal> latex -shell-escape mydoc
-        Terminal> dvipdf mydoc
-
-.. _do2any:pdflatex:
-
-PDFLaTeX
---------
-
-Running ``pdflatex`` instead of ``latex`` follows almost the same steps,
-but the start is::
-
-        Terminal> doconce format latex mydoc
-
-Then ``ptex2tex`` is run as explained above, and finally::
-
+        Terminal> pdflatex -shell-escape mydoc
         Terminal> pdflatex -shell-escape mydoc
         Terminal> makeindex mydoc   # if index
         Terminal> bibtex mydoc      # if bibliography
@@ -7651,8 +7799,8 @@ XeLaTeX
 XeLaTeX is an alternative to pdfLaTeX and is run in almost the
 same way, except for the ``--xelatex`` flag to ``doconce format``::
 
-        Terminal> doconce format pdflatex mydoc --xelatex
-        Terminal> doconce ptex2tex mydoc
+        Terminal> doconce format pdflatex mydoc --xelatex \
+                  --latex_code_style=lst
         Terminal> xelatex mydoc
 
 .. _do2any:epub:
@@ -7800,6 +7948,41 @@ option ``--ipynb_admon=``:
 
 Note that quotes in ``!bc quote`` environments
 are always typeset as Markdown quotes.
+
+References to an External Textbook
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Sometimes one wants to refer to equations and sections in an external
+LaTeX book where a ``book.aux`` file is available. The references in the
+notebook to the LaTeX book can then be hardcoded from the ``book.aux`` file
+with this construction::
+
+        Terminal> doconce format ipynb mydoc \
+                  --replace_ref_by_latex_auxno=book.aux
+
+.. _do2any:matlabnb:
+
+Matlab Notebooks
+----------------
+
+The Matlab *publish* format is aimed at notebooks, but the markup is
+quite primitive, so only a small subset of DocOnce markup can translate
+successfully to the Matlab publish format. However, if you write within
+that subset, it is easy to create notebooks in DocOnce that can translate
+both to Python and Matlab (use preprocessor directives or Mako functions
+to include Matlab or Python code, depending on the output format).
+
+The Matlab publish format is called ``matlabnb``::
+
+        Terminal> doconce format matlabnb mydoc
+
+The ``--replace_ref_by_latex_auxno=`` option for referring to equations
+and sections in a textbook, as explained at the end of the section on
+Jupyter/IPython notebooks, also works with Matlab notebooks (and for
+any other output format)::
+
+        Terminal> doconce format matlabnb mydoc \
+                  --replace_ref_by_latex_auxno=book.aux
 
 .. _do2any:ascii:
 
@@ -8343,6 +8526,14 @@ here for convenience::
         (to prevent too long lines). Default: None (no length restriction).
         
         
+        --replace_ref_by_latex_auxno=...
+        
+        Replace all ref{...} by hardcoded numbers from a latex .aux file.
+        Makes it possible for a notebook or html page to refer to a latex textbook.
+        Recommended syntax: see (ref{my:eq1}) in cite{MyBook}, or see
+        Section ref{my:sec2} in cite{MyBook}.
+        
+        
         --keep_pygments_html_bg
         
         Do not allow change of background in code blocks in HTML.
@@ -8493,6 +8684,19 @@ here for convenience::
         Add a shadow effect in HTML box environments.
         
         
+        --html_share=...
+        
+        Specify URL and there will be Facebook, Twitter, etc. buttons
+        at the end of the HTML document.
+        
+        --html_share=http://mysite.com/specials shares on email, Facebook, Google+,
+        LinkedIn, Twitter, and enables a print button too.
+        
+        --html_share=http://mysite.com/specials,twitter,facebook shares on
+        Twitter and Facebook only. Sites are separated by comma. The following
+        names are allowed: email, facebook, google+, linkedin, twitter, print.
+        
+        
         --html_exercise_icon=...
         
         Specify a question icon (as a filename in the bundled/html_images
@@ -8638,6 +8842,11 @@ here for convenience::
         --latex_code_bg=...
         
         Background color code blocks. Default: white.
+        
+        
+        --latex_code_bg_vpad
+        
+        Vertical padding of background. Has only effect for vrb/pyg-bgcolor styles (not lst!).
         
         
         --latex_code_lststyles=...

@@ -7,7 +7,7 @@ DocOnce Troubleshooting and FAQ
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 :Authors: Hans Petter Langtangen
-:Date: Jul 19, 2015
+:Date: Aug 5, 2015
 
 .. contents:: Table of Contents
    :depth: 2
@@ -964,6 +964,16 @@ The remedy is to format the link text with inline verbatim tags (backticks)::
         "http://some.where.net/web/dir/my_file.txt".
 
 Verbatim text in links works fine with underscores.
+
+Inline verbatim fails in admon headings
+---------------------------------------
+
+A known problem is to have the word::
+
+        \Verb
+
+in (admon) headings. Otherwise inline verbatim should work, both in
+section headings and admon headings.
 
 How can I have unnumbered sections?
 -----------------------------------
