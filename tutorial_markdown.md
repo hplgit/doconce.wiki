@@ -2,7 +2,7 @@
 ### Author
 
 **Hans Petter Langtangen** at Center for Biomedical Computing, Simula Research Laboratory and Department of Informatics, University of Oslo
-#### Date: Aug 15, 2015
+#### Date: Aug 23, 2015
 ## Some DocOnce Features
 
  * Strong support for texts with much math and code.
@@ -10,7 +10,7 @@
    * [traditional LaTeX B/W documents for printing](http://hplgit.github.com/teamods/writing_reports/_static/report_4printing.pdf)
    * [color LaTeX PDF documents](http://hplgit.github.com/teamods/writing_reports/_static/report.pdf)
    * [color LaTeX PDF documents for viewing on small phones](http://hplgit.github.com/teamods/writing_reports/_static/report_4phone.pdf)
-   * [Sphinx HTML documents with 20+ different designs](http://hplgit.github.com/teamods/writing_reports/_static/sphinx-fenics_minimal/report.html)
+   * [Sphinx HTML documents with 20+ different designs](http://hplgit.github.com/teamods/writing_reports/_static/sphinx-fenics_minimal1/report.html)
    * [Plain HTML](http://hplgit.github.com/teamods/writing_reports/_static/report.html), [Boostrap HTML](http://hplgit.github.com/teamods/writing_reports/_static/report_bootstrap_bluegray.html), or with a [template](http://hplgit.github.com/teamods/writing_reports/_static/report_vagrant.html), or with [another template](http://hplgit.github.com/teamods/writing_reports/_static/report_github_minimal.html), or [solarized](http://hplgit.github.com/teamods/writing_reports/_static/report_solarized3_light.html)
    * HTML for [Google](http://doconce-report-demo.blogspot.no/) or [Wordpress](http://doconcereportdemo.wordpress.com/) blog posts
    * [MediaWiki](http://doconcedemo.shoutwiki.com/wiki/DocOnce_demo_page) (Wikipedia, Wikibooks, etc)
@@ -582,7 +582,7 @@ future revisions.
 ### Demo of different formats
 
 
-A simple scientific report is available in [a lot of different formats](http://hplgit.github.com/teamods/writing_reports/doconce_commands.html).
+A simple scientific report is available in [a lot of different formats](http://hplgit.github.com/teamods/writing_reports/index_with_doconce_commands.html).
 How to create the different formats is explained in more depth
 in the coming sections.
 

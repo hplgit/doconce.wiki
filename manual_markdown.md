@@ -2,7 +2,7 @@
 ### Author
 
 **Hans Petter Langtangen** at Center for Biomedical Computing, Simula Research Laboratory and Department of Informatics, University of Oslo
-#### Date: Aug 19, 2015
+#### Date: Aug 24, 2015
 <!-- lines beginning with # are doconce comment lines -->
 <!-- (documents can also have mako comment lines) -->
 
@@ -329,7 +329,7 @@ is used - all other formats just leave the heading as it is written.
 Figures are recognized by the special line syntax
 
 
-        FIGURE:[filename, height=400 width=600 frac=0.8] caption
+        FIGURE:[filename, width=600 frac=0.8] caption
         
 
 The filename can be without extension, and DocOnce will search for an
@@ -352,15 +352,84 @@ included in the formatted caption).
 
 
 
-The height, width, and frac keywords can be included
+The `height`, `width`, and `frac` keywords can be included
 if desired and may have effect for some formats: the height and width
 are used for output in the formats `html`, `rst`, `sphinx`, while
 the frac specification is used for `latex` and `pdflatex` to specify
 the width of the image as a fraction of the text width.
 
+#### Figure Placement
+
+In web formats (`html`, `sphinx`, `ipynb`, `matlabnb`, wikis), the `FIGURE:` command is replaced by
+an `img` tag exactly where the `FIGURE:` appears in the document.
+LaTeX, however, will normally place the figure at a different location.
+The generated LaTeX code applies `\begin{figure}[h] % my:fig`, i..e, we use the
+"here" option `[h]` to recommend a placement as near the `FIGURE:`
+command as possible. One can autoedit the `.tex` file and modify the
+`figure` environment options, e.g.,
+
+
+        Terminal> doconce replace '{figure}[h]' '{figure}[t]' mydoc.tex
+
+The above command will change all `[h]` options to `[t]` (top).
+A specific figure can also be edited, using the fact that the label
+is printed at the same line as `\begin{figure}`:
+
+
+        Terminal> doconce subst '{figure}[h] .+my:fig' \
+                  '{figure}[b] % my:fig' mydoc.tex
+
+Of greater influence than options like `[h]`, `[hb]`, etc., is the
+LaTeX code found in the preamble:
+
+
+        \setcounter{topnumber}{2}
+        \setcounter{bottomnumber}{2}
+        \setcounter{totalnumber}{4}
+        \renewcommand{\topfraction}{0.95}
+        \renewcommand{\bottomfraction}{0.95}
+        \renewcommand{\textfraction}{0}
+        \renewcommand{\floatpagefraction}{0.75}
+        % floatpagefraction must always be less than topfraction!
+        \usepackage[section]{placeins}  % flush all figs before next section
+
+These values can be manipulated to fine-tune how LaTeX places figures.
+
+#### Figure References
+
+Suppose we have the DocOnce code
+
+
+        The results are presented in Figure ref{myfig}.
+        
+        FIGURE:[myfigfile, width=400 frac=0.8] Results for $a=2$. \label{myfig}
+        
+
+Different formats will display the figure reference differently.
+In LaTeX, DocOnce generates the code `... in Figure\ \ref{myfig}`, which
+reads "... in Figure 5" (article) or "... in Figure 5.2" (book).
+Sphinx applies the caption as name of the figure, so the reference
+reads "... in Figure Results for .", and the caption/name is a link
+to the figure. Note that Sphinx strips off the mathematics from
+the caption. In HTML, figures are given numbers, so the reference
+reads "... in Figure 3", with the figure number as a link to the
+place in the document where the `FIGURE:` command was located.
+The IPython notebook format makes a Markdown link: `... in [Figure](#myfig)`,
+where `myfig` is an anchor such one can click on `Figure`.
+The plain text format displays the reference as "... in [Figure](#myfig).".
+Wiki formats show "... in Figure myfig.". So to summarize, figure
+references work best in LaTeX, HTML, and Sphinx. Other formats
+should avoid figure references with labels.
+
+#### Inline Figures
+
 The figure caption is optional. If omitted, the figure appears "inline"
 in the text without any figure environment in LaTeX formats or HTML.
-The caption may contain a label for referencing the figure.
+<!-- The caption may contain a label for referencing the figure also in this case. -->
+An inline figure is handy in LaTeX since it appears exactly where the
+`FIGURE:` command appears (figures with captions are encapsulated in the
+LaTeX `figure` environment and become floating objects whose placement
+is up to LaTeX do decide).
 
 *Tip: use linebreak to insert space around inline figures.* 
 Sometimes inline figures (`FIGURE` line without caption) get squeezed
@@ -3063,24 +3132,43 @@ LaTeX, but note that *labels cannot contain whitespace and cannot have a backsla
 When the label is placed after a section or subsection heading,
 the `plain` text, `epytext`, and `st` formats will simply
 replace the reference by the title of the (sub)section.  All labels
-will become invisible, except those in math environments.  In the
+will become invisible, except those in math environments.  (In the
 `rst` and `sphinx` formats, the end effect is the same, but
 the `label` and `ref` commands are first translated to the proper
-reST commands by `doconce format`. In the `html`, `ipynb`, and wiki formats,
+reST commands by `doconce format`.) In the `html`, `ipynb`, and wiki formats,
 labels become anchors and references become links,
 and with LaTeX `label` and `ref` are just equipped with backslashes so
 these commands work as usual in LaTeX.
 
+Since references to sections appear differently in different formats, we
+provide an example.
+
+
+        ..., we refer to Section ref{sec:theory}.
+        
+        ======= Basic Theory =======
+        \label{sec:theory}
+        
+        A first discovery was that 1+1 is 2.
+
+The reference appears as follows in various output formats:
+
+ * `latex` and `pdflatex`: "we refer to Section 2.3" with
+   LaTeX code `we refer to Section\ \ref{sec:theory}`
+ * `html`: "we refer to the section Basic Theory" with the HTML code `we refer to the section <a href="#sec:theory">Basic Theory</a>`
+ * `rst`, `sphinx`: "we refer to the section Basic Theory"
+ * `plain`: "we refer to the section "Basic Theory""
+ * `ipynb`: "we refer to the section Basic Theory" with Markdown code `we refer to the section [Basic Theory](#sec:theory)`
+ * `mwiki`: "we refer to the section Basic Theory" with MediaWiki code `We refer to the section [#Basic_Theory]`
+
 Labels and references should only be used for
 (sub)sections, equations, figures, and movies (since DocOnce does not
 support references to tables and algorithms, for instance).
-By the way, here is an example on referencing [Figure](#fig:viz)
-(the label appears in the figure caption in the source code of this document).
+By the way, here is an example on referencing [Figure](#fig:viz).
 Additional references to the sections [LaTeX Blocks of Mathematical Text](#mathtext) and [Macros (Newcommands)](#newcommands) are
 nice to demonstrate, as well as a reference to equations,
-say \eqref{myeq1}-\eqref{myeq2}. A comparison of the output and
-the source of this document illustrates how labels and references
-are handled by the format in question.
+say \eqref{myeq1}-\eqref{myeq2}.
+
 
 Hyperlinks to files or web addresses are handled as explained
 in the section [Inline Tagging](#inline:tagging).
@@ -3560,6 +3648,7 @@ The command-line option `--no_emoji` removes all emojis from the output.
 
 <!-- !split -->
 ## Exercises, Problems, Projects, and Examples
+<div id="manual:exercises"></div>
 
 
 DocOnce has special support for four types of "exercises", named
@@ -3660,7 +3749,8 @@ A recommended rule for using the different "exercise" types goes as follows:
   * Problems are sufficiently independent of the chapter's text
     that they make sense on their own, separated from the rest of the docoment.
   * Projects are larger problems that also make sense on their own.
-  * Examples are exercises, problems, or projects with full solutions.
+  * Examples are exercises, problems, or projects, but with full solutions
+    not typeset with `!bsol` and `!esol` but as running text
 
 The command line options `--without_answers` and `--without_solutions`
 turn off output of answers and solutions, respectively, except for
@@ -3739,6 +3829,42 @@ There is a special LaTeX environment for the exercises that one can
 use to further tailor the appearance of exercises (given that one
 edits the `.tex` file, preferably by a script after each `doconce format`
 command).
+
+
+### Numbering of Extra Equations in Solutions
+<div id="manual:exercises:sol:no"></div>
+
+A potential problem arises if you produce two versions of your document,
+one with solutions and one without solutions (`--without_solutions`),
+and there are numbered equations in the solutions. Equations in the
+text of the document *after* these exercises sections might then be
+numbered differently. There are two ways out of this problem.
+
+#### Book
+
+In a book with chapters, collect all exercises at the end in a
+separate section "Exercises".
+Equations are numbered chapter-wise, and equations in solutions
+will not influence the numbering of equations before this exercise
+section. However, if some of the exercises contain numbered equations
+in the exercise text, numbered equations in solutions to previous exercises
+will influence the numbering of equations. Avoid numbered equations
+in exercise text.
+
+#### Use the tag command
+
+Equations can be given explicit numbers, completely governed by the writer.
+The following equation is given the number `11.5.3` and a label `myeq`:
+
+
+        !bt
+        \[ 1 + 1 = 2 \tag{11.5.3}
+        \label{myeq}
+        !et
+
+Equations in solutions can then be given their own numbers (here, `11.5`
+could be chapter 11, section 5). One can use a Mako variable to automatically
+assign appropriate numbers in the `tag` command.
 
 
 ### Extracting All Exercises in a Separate Document
@@ -6888,7 +7014,7 @@ future revisions.
 ### Demo of different formats
 
 
-A simple scientific report is available in [a lot of different formats](http://hplgit.github.com/teamods/writing_reports/doconce_commands.html).
+A simple scientific report is available in [a lot of different formats](http://hplgit.github.com/teamods/writing_reports/index_with_doconce_commands.html).
 How to create the different formats is explained in more depth
 in the coming sections.
 
@@ -7511,6 +7637,7 @@ look for options starting with `--latex` to get a more verbose description):
  * `--latex_bibstyle=plain` (name of BibTeX style)
  * `--latex_title_layout=titlepage, std, beamer, doconce_heading, Springer_collection`
  * `--latex_style=std, Springer_sv, Springer_lncse, Springer_llncs, Springer_lnup, Springer_T2, Springer_T4, siamltex, siamltexmm, elsevier`
+ * `--latex_packages=package1,package2,package3` (list of extra packages to be included)
  * `--latex_list_of_exercises=loe,toc,none` (LaTeX list of exercises, integrated into the table of contents, or no list)
  * `--latex_fancy_header` (chapter/section headings at top of pages, style depends on value of `--latex_section_headings`)
  * `--latex_section_headings=std,blue,strongblue,gray,gray-wide` (standard LaTeX, blue headings, strong blue headings, white in gray box, white in gray box that fills the page width)
@@ -8810,6 +8937,11 @@ here for convenience.
         
         Encoding for \usepackage[encoding]{inputenc}.
         Values: utf8 (default) or latin1.
+        
+        
+        --latex_packages=...
+        
+        Comma-separated list of latex packages to be included in \usepackage commands..
         
         
         --latex_papersize=...

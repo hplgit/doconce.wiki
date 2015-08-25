@@ -10,7 +10,7 @@ DocOnce Quick Reference
 =======================
 
 :Authors: Hans Petter Langtangen
-:Date: Aug 18, 2015
+:Date: Aug 24, 2015
 
 .. contents:: Table of Contents
    :depth: 2
