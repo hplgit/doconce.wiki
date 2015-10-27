@@ -10,7 +10,7 @@ DocOnce Quick Reference
 =======================
 
 :Authors: Hans Petter Langtangen
-:Date: Aug 24, 2015
+:Date: Oct 27, 2015
 
 .. contents:: Table of Contents
    :depth: 2
@@ -23,7 +23,7 @@ computer code *once, in one place* and include it in traditional LaTeX
 books, thesis, and reports, and without extra efforts also make
 professionally looking web versions with Sphinx or HTML. Other outlets
 include Google's ``blogger.com``, Wikipedia/Wikibooks, IPython
-notebooks, plus a wide variety of formats for documents without
+notebooks, plus a wide variety of other formats for documents without
 mathematics and code.
 
 Supported Formats
@@ -31,25 +31,27 @@ Supported Formats
 
 DocOnce currently translates files to the following formats:
 
- * LaTeX (format ``latex`` and ``pdflatex``)
+ * LaTeX (format ``latex`` or ``pdflatex``)
 
  * HTML (format ``html``)
 
- * reStructuredText (format ``rst``)
-
- * plain (untagged) ASCII (format ``plain``)
-
  * Sphinx (format ``sphinx``)
+
+ * Pandoc-extended or GitHub-flavored Markdown (format ``pandoc``)
 
  * IPython notebook (format ``ipynb``)
 
- * MediaWiki (format ``mwiki``)
+ * Matlab notebook (format ``matlabnb``)
 
- * (Pandoc extended) Markdown (format ``pandoc``)
+ * MediaWiki (format ``mwiki``)
 
  * Googlecode wiki (format ``gwiki``)
 
  * Creoloe wiki (format ``cwiki``)
+
+ * reStructuredText (format ``rst``)
+
+ * plain (untagged) ASCII (format ``plain``)
 
  * Epydoc (format ``epydoc``)
 
@@ -124,6 +126,35 @@ The date can be set as any text different from ``today`` if not the
 current date is wanted, e.g., ``Feb 22, 2016``.
 
 The table of contents is removed by writing ``TOC: off``.
+
+Copyright
+---------
+
+.. Recall to ident AUTHOR commands to avoid interpretation
+
+Copyright for selected authors and/or institutions are easy to insert as part
+of the ``AUTHOR`` command. The copyright syntax is::
+
+        {copyright,year1-year2|license}
+
+and can be placed after the author or after an institution, e.g.::
+
+         AUTHOR: name Email: somename@adr.net {copyright,2006-present} at inst1
+         AUTHOR: name {copyright} at inst1 {copyright}
+
+The first line gives ``name`` a copyright for 2006 up to the present year,
+while the second line gives copyright to ``name`` and the institution ``inst1``
+for the present year. The license can be any formulation, but there are
+some convenient abbreviations for Creative Commons ("public domain")
+licenses: ``CC BY`` for Creative Commons Attribution 4.0 license,
+``CC BY-NC`` for Creative Commons Attribution-NonCommercial 4.0 license.
+For example::
+
+         AUTHOR: name1 {copyright|CC BY} at institution1
+         AUTHOR: name2 {copyright|CC BY} at institution2
+
+is a very common copyright for the present year with the Attribution license.
+The copyright must be identical for all authors and institutions.
 
 .. _quick:sections:
 
@@ -509,7 +540,7 @@ Copying a part will by default lead to ``!bc shcod``, which indicates a
 code snippet that normally needs more code to run properly.
 
 The ``--code_prefix=text`` option adds a path ``text`` to the filename specified
-in the ``@@@CODE`` command. For example::
+in the ``@@@CODE`` command (URLs work). For example::
 
          @@@CODE src/myfile.py
 
@@ -816,6 +847,12 @@ and ``height`` parameters affect HTML formats (``html``, ``rst``, ``sphinx``),
 while ``frac`` is the width of the image as a fraction of the total text
 width in the ``latex`` and ``pdflatex`` formats.
 
+The command-line options ``--fig_prefix=...`` and ``--mov_prefix=...`` can
+be used to add a path (can be a URL) to all figure and movie files,
+respectively.  This is useful when including DocOnce documents in
+other DocOnce documents such that the text is compiled in different
+directories (with different paths to the figure directory).
+
 Movie files can either be a video or a wildcard expression for a
 series of frames. In the latter case, a simple device in an HTML page
 will display the individual frame files as a movie.
@@ -877,6 +914,9 @@ Note that
    headings (center, left, right), and the horizontal rule after the
    heading line may indicate how to align the data in the columns
    (center, left, right).
+   One can also use ``X`` for potentially very wide text that must be
+   wrapped and left-adjusted (will only affect ``latex`` and ``pdflatex`` where the
+   ``tabularx`` package is then used; ``X`` means ``l`` in all other formats).
 
  * If the horizontal rules are without alignment information there should
    be no vertical bar (pipe symbol) between the columns. Otherwise, such
@@ -1004,9 +1044,9 @@ The ``doconce`` program can be used for a number of purposes besides
 transforming a ``.do.txt`` file to some format. Here is the
 list of capabilities::
 
-        DocOnce version 1.0.3
+        DocOnce version 1.2
         Usage: doconce command [optional arguments]
-        commands: format help sphinx_dir subst replace replace_from_file clean spellcheck ptex2tex guess_encoding expand_commands expand_mako combine_images change_encoding capitalize find_nonascii_chars gwiki_figsubst md2html md2latex remove_inline_comments apply_inline_edits grab remove remove_exercise_answers split_rst split_html slides_html slides_beamer slides_markdown latin2html grep latex_header latex_footer latex_problems ref_external html_colorbullets list_fig_src_files list_labels teamod sphinxfix_localURLs latex_exercise_toc insertdocstr old2new_format linkchecker latex2doconce latex_dislikes html2doconce ipynb2doconce pygmentize makefile diff gitdiff fix_bibtex4publish csv2table extract_exercises
+        commands: format help sphinx_dir subst replace replace_from_file clean lightclean spellcheck find ptex2tex guess_encoding expand_commands expand_mako combine_images change_encoding capitalize find_nonascii_chars gwiki_figsubst md2html md2latex remove_inline_comments apply_inline_edits grab remove remove_exercise_answers split_rst split_html slides_html slides_beamer slides_markdown csv2table extract_exercises latin2html grep latex_header latex_footer latex_problems ref_external html_colorbullets list_fig_src_files list_labels teamod sphinxfix_localURLs latex_exercise_toc insertdocstr old2new_format linkchecker latex2doconce latex_dislikes html2doconce ipynb2doconce pygmentize makefile diff gitdiff fix_bibtex4publish
         
         
         # transform doconce file to another format
@@ -1024,6 +1064,10 @@ list of capabilities::
         # doconce replace using from and to phrases from file
         doconce replace_from_file file-with-from-to-replacements file1 file2 ...
         
+        # search for a (regular) expression in all .do.txt files in
+        # the current directory tree (useful when removing compilation errors)
+        doconce find expression
+        
         # replace all mako function calls by the results of the calls
         doconce expand_mako mako_code_file funcname file1 file2 ...
         
@@ -1034,17 +1078,21 @@ list of capabilities::
         apply_inline_edits
         
         # create a directory for the sphinx format
-        doconce sphinx_dir author='John Doe' title='Long title' \
+        doconce sphinx_dir copyright='John Doe' title='Long title' \
             short_title="Short title" version=0.1 intersphinx \
-            dirname=sphinx-rootdir theme=default logo=mylogo.png \
-            do_file [do_file2 do_file3 ...]
+            dirname=sphinx-rootdir theme=default logo=/path/to/mylogo.png \
+            dofile
         (requires sphinx version >= 1.1)
         
         # walk through a directory tree and insert doconce files as
         # docstrings in *.p.py files
         doconce insertdocstr rootdir
         
-        # remove all files that the doconce format can regenerate
+        # remove all redundant files (keep source .do.txt and results:
+        # .pdf, .html, sphinx- dirs, .mwiki, .ipynb, etc.)
+        doconce lightclean
+        
+        # remove all files that the doconce can regenerate
         doconce clean
         
         # change encoding
@@ -1136,7 +1184,7 @@ list of capabilities::
         # typeset a doconce document with pygments (for pretty print of doconce itself)
         doconce pygmentize myfile [pygments-style]
         
-        # generate a make.sh script for translating a doconce file to various formats
+        # generate a make.py script for translating a doconce file to various formats
         doconce makefile docname doconcefile [html sphinx pdflatex ...]
         
         # find differences between two files
@@ -1314,6 +1362,9 @@ the environments:
 
  * ``slidecell``: indication of cells in a grid layout for elements on a
    slide
+
+In addition, the user can define new environments ``!bc-name`` as
+explained in the `manual <http://hplgit.github.io/doconce/doc/pub/manual/manual.html#manual:userdef:envir>`__.
 
 Preprocessing
 -------------
