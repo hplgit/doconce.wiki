@@ -10,9 +10,9 @@ DocOnce Description
 %%%%%%%%%%%%%%%%%%%
 
 :Authors: Hans Petter Langtangen
-:Date: Oct 27, 2015
+:Date: Nov 24, 2015
 
-Copyright 2015, Hans Petter Langtangen
+Copyright 2015, Hans Petter Langtangen. Made with DocOnce
 
 .. lines beginning with # are doconce comment lines
 
@@ -94,7 +94,7 @@ reStructuredText, HTML).  Later, almost untagged markup languages
 became popular, especially `Markdown <http://daringfireball.net/projects/markdown/>`__ and its sisters
 `MultiMarkdown <http://fletcherpenney.net/multimarkdown/>`__,
 `Pandoc-extended Markdown <http://johnmacfarlane.net/pandoc/>`__, and
-`Markua <https://leanpub.com/markua/>`__..  DocOnce looks much like
+`Markua <https://leanpub.com/markua/>`__.  DocOnce looks much like
 Markdown and is in particular close to the functionality and nature of
 MultiMarkdown. The advantage of DocOnce, however, is a series of
 features for supporting both small and large documents (books in
@@ -181,6 +181,19 @@ and
 `PDF <http://hplgit.github.io/doconce/doc/pub/tutorial/tutorial.pdf>`__.
 
 
+.. admonition:: Write DocOnce documents in a text editor with monospace font
+
+   Some DocOnce constructions are sensitive to whitespace (indentation in
+   lists is a primary example), so you *must* use a text editor with
+   monospace font (also known as verbatim text). Never use fonts like
+   Arial or Helvetica.
+   Other popular markup languages such as Sphinx and Markdown are also
+   sensitive to whitespace and require a monospace font.
+
+
+
+
+
 .. admonition:: This guide is for the experienced DocOnce writer
 
    Do not read the detailed descriptions of DocOnce syntax that follows
@@ -189,10 +202,6 @@ and
 
 
 
-
-.. The DocOnce format introduces four constructs to markup text:
-
-.. lists, special lines, inline tags, and environments.
 
 .. !split
 
@@ -930,6 +939,13 @@ Here is a movie in the Ogg format:
         </video>
         </div>
         <p><em>A movie in Ogg format.</em></p>
+        
+        <!-- Issue warning if in a Safari browser -->
+        <script language="javascript">
+        if (!!(window.safari)) {
+          document.write("<div style=\"width: 95%%; padding: 10px; border: 1px solid #100; border-radius: 4px;\"><p><font color=\"red\">The above movie will not play in Safari - use Chrome, Firefox, or Opera.</font></p></div>")}
+        </script>
+        
 
 realized by the command::
 
@@ -949,6 +965,13 @@ A URL works too as movie address::
         </video>
         </div>
         <p><em>Ogg movie in cyberspace.</em></p>
+        
+        <!-- Issue warning if in a Safari browser -->
+        <script language="javascript">
+        if (!!(window.safari)) {
+          document.write("<div style=\"width: 95%%; padding: 10px; border: 1px solid #100; border-radius: 4px;\"><p><font color=\"red\">The above movie will not play in Safari - use Chrome, Firefox, or Opera.</font></p></div>")}
+        </script>
+        
 
 
 .. admonition:: Important
@@ -2615,8 +2638,8 @@ is built up of pipe symbols and dashes::
    one can insert the characters ``c``, ``r``, or ``l`` to specify the
    alignment of the columns (centered, right, or left, respectively).
    One can also use ``X`` for potentially very wide text that must be
-   wrapped (will only affect ``latex`` and ``pdflatex`` where the
-   ``tabularx`` package is then used).
+   wrapped and left-adjusted (will only affect ``latex`` and ``pdflatex`` where the
+   ``tabularx`` package is then used; ``X`` means ``l`` in all other formats).
 
  * Similar character can be inserted in the line above the header to
    align the headings.
@@ -2624,6 +2647,14 @@ is built up of pipe symbols and dashes::
  * There must be a blank line before and after the table.
 
  * Tables are *inlined* in the text, without numbers or labels for reference.
+
+ * Some CSS files used by some HTML styles may overrule the alignment
+   characters ``c``, ``r``, and ``l`` and, e.g., center all text.
+
+ * For output in LaTeX one can control certain aspects of the typesetting
+   of tables: the text size (``--latex_table_format=``), the color of every
+   two rows (``--latex_colored_table_rows=``), and the space between
+   rows (``--latex_table_row_sep=``).
 
 Here is an example with centered headings (which is default anyway),
 and the numbers are
@@ -4466,30 +4497,40 @@ Typesetting Styles
 ~~~~~~~~~~~~~~~~~~
 
 There may be an argument after the ``!bc`` tag to specify a certain
-environment (for ``ptex2tex``, ``doconce ptex2tex``, or Sphinx) for
+environment (in LaTeX, HTML, or Sphinx) for
 typesetting the verbatim code. For instance, ``!bc dat`` corresponds to
 the data file environment and ``!bc cod`` is typically used for a code
 snippet. There are some predefined environments explained below. If
 there is no argument specifying the environment, one assumes some
-plain verbatim typesetting (for ``ptex2tex`` this means the ``ccq``
-environment, which is defined in the config file ``.ptex2tex.cfg``,
-while for Sphinx it defaults to the ``python`` environment).
+plain verbatim typesetting (usually just the most plain verbatim
+style in LaTeX or HTML, or ``python`` in Sphinx,
+or if ``ptex2tex`` is used, the environment
+corresponds to ``ccq`` which is defined in the config file ``.ptex2tex.cfg``).
 
-By default, ``pro`` is used for complete programs in Python, ``cod`` is
-for a code snippet in Python, while ``Xcod`` and ``Xpro`` imply computer
-language specific typesetting where ``X`` can be ``f`` for Fortran, ``c``
-for C, ``cpp`` for C++, ``sh`` for Unix shells, ``pl`` for Perl, ``m`` for
-Matlab, ``cy`` for Cython, ``r`` for Ruby, ``js`` for JavaScript,
-``latex`` for LaTeX, ``html`` for HTML, and ``py`` for Python.  The
-argument ``sys`` means by default ``console`` for Sphinx and
-``CodeTerminal`` (ptex2tex environent) for LaTeX. Other specifications
-are ``dat`` for a data file or print out, ``pyshell`` for plain interactive Python
-shell sessions, and ``ipy`` for interactive IPython sessions (the latter
-does not introduce any environment in ``sphinx`` output, as interactive
-sessions are automatically recognized and handled in that format).
-(All these definitions of the arguments after ``!bc`` can be redefined
-in the ``.ptex2tex.cfg`` configuration file for ``ptex2tex`` and in
-the ``sphinx code-blocks`` comments for Sphinx, see below.)
+By default, ``pro`` is used for complete programs, ``cod`` is for a code
+snippet. The syntax ``Xcod`` and ``Xpro`` imply a program or snippet in
+computer language ``X``, wehre ``X`` can be ``f`` for Fortran, ``c`` for C,
+``cpp`` for C++, ``sh`` for Unix shells, ``pl`` for Perl, ``m`` for Matlab,
+``cy`` for Cython, ``r`` for Ruby, ``js`` for JavaScript, ``latex`` for LaTeX,
+``html`` for HTML, and ``py`` for Python.  With no ``X`` prefix, ``cod`` and
+``pro`` implies Python code. The argument ``sys`` after ``!bc`` means a
+verbatim environment suitable for operating system commands (and
+output).  As mentioned, ``dat`` is for a data file or print out,
+``pyshell`` is for plain interactive Python shell sessions, ``ipy``
+for interactive IPython sessions, and ``pysc`` turns on interactive
+Python code in executable HTML windows (using a SageMathCell server)
+while being equivalent to ``pycod`` in other formats.
+
+Notebooks and other executable code snippets in HTML may need some
+initializing code before a snippet works, and if such code is
+not intended for being shown in the text, one can use the ``Xhid``
+argument to ``!bc``, where ``hid`` indicates a hidden snippet. It becomes
+executable in live code environments but is otherwise not shown.
+
+All these definitions of the arguments after ``!bc`` can be redefined
+in command-line arguments for the ``--latex_code_style=`` option,
+the ``.ptex2tex.cfg`` configuration file for ``ptex2tex``, and in
+the ``sphinx code-blocks`` comments for Sphinx, see below.
 
 Executable and Non-Executable Code
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -4505,12 +4546,11 @@ for execution. All other formats than the notebook formats ignore the
 Customizing Code Environments Types for Sphinx
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The argument after ``!bc`` can in case of
-Sphinx output be mapped onto any valid Pygments language for typesetting of
-the verbatim block by Pygments, if you do not want to rely on
-the defaults. This mapping takes place in an
-optional comment to be inserted in the DocOnce source file. Here is an
-example on such a comment line::
+The argument after ``!bc`` can in case of Sphinx output be mapped onto
+any valid Pygments language for typesetting of the verbatim block by
+Pygments, if you do not want to rely on the defaults. This mapping
+takes place in an optional comment to be inserted in the DocOnce
+source file. Here is an example on such a comment line::
 
         # sphinx code-blocks: pycod=python cod=fortran cppcod=c++ sys=console
 
@@ -8322,6 +8362,8 @@ look for options starting with ``--latex`` to get a more verbose description):
 
  * ``--latex_colored_table_rows=blue, gray, no`` (color of every two lines in tables)
 
+ * ``--latex_table_row_sep=1.5`` (increase the separation between table (and matrix) rows by a factor 1.5)
+
  * ``--latex_todonotes`` (inline comments typeset as "bubbles")
 
  * ``--latex_double_spacing`` (to ease hand-writing between the lines)
@@ -8729,6 +8771,40 @@ with this construction::
         Terminal> doconce format ipynb mydoc \
                   --replace_ref_by_latex_auxno=book.aux
 
+Conversion from Notebook Back to DocOnce
+----------------------------------------
+
+A notebook generated from DocOnce can be converted back to DocOnce format
+again, even after being annotated in a web browser. Here is a trivial
+example::
+
+        Here is a code:
+        
+        !bc pypro
+        a = 1
+        b = 2
+        print a + b
+        !ec
+
+We translate this DocOnce document to a notebook::
+
+        Terminal> doconce format ipynb mydoc
+
+We load ``mydoc.ipynb`` into the notebook application and add a code cell::
+
+        print "Hello, World!"
+
+before the original code cell. After executing the cells we download
+the new notebook as the file ``mydoc2.ipynb``. We can then generate
+the corresponding DocOnce document ``mydoc2.do.txt``::
+
+        Terminal> ipynb2doconce mydoc2.ipynb
+
+Title, author, and other information in DocOnce that does not have
+a corresponding syntax in the notebook are stored as special comments
+in the generated ``.ipynb`` file so that DocOnce can retrieve this information
+when running the ``doconce ipynb2doconce`` conversion command.
+
 .. _do2any:matlabnb:
 
 Matlab Notebooks
@@ -8901,6 +8977,9 @@ to ``_static/myfile.txt`` and ``myfile.txt`` is copied to ``_static``.
 However, I recommend instead that you manually copy
 files to ``_static`` when you want to link to them, or let your
 script which compiles the DocOnce document do it automatically.
+
+One can get all links to open in a new window by adding the
+option ``--html_links_in_new_window`` to the ``doconce format`` command.
 
 Themes          (2)
 -------------------
@@ -9617,6 +9696,15 @@ here for convenience::
         (h2 gives h2 heading instead of h1, off gives no jumbotron).
         
         
+        --html_bootstrap_navbar_links=...
+        
+        Allows custom links in the navigation bar.
+        Format: link|url;link|url;link|url
+        Example:
+        "--html_bootstrap_navbar_links=Google|http://google.com;hpl|http://folk.uio.no/hpl"
+        
+        
+        
         --html_figure_hrule=...
         
         Set horizontal rule(s) above and/or below a figure.
@@ -9631,6 +9719,11 @@ here for convenience::
         Controls where to put copyright statements.
         everypage: in the footer of every page
         titlepages or titlepage: in the footer of the titlepage only.
+        
+        
+        --cite_doconce
+        
+        Adds a citation to the DocOnce web page if copyright statements are present.
         
         
         --device=...
@@ -9733,6 +9826,11 @@ here for convenience::
         --latex_table_format=...
         
         Default: quote. Other values: left, center, footnotesize, tiny.
+        
+        
+        --latex_table_row_sep=...
+        
+        Row separation factor in tables (command \renewcommand{\arraystretch}{<factor>}. Default: 1.0
         
         
         --latex_title_layout=...
@@ -10046,6 +10144,12 @@ here for convenience::
         as in exercise environments.
         
         
+        --exercises_as_subsections
+        
+        Forces exercises to be typeset as subsections. Used to override
+        various latex environments for exercises (esp. in Springer styles).
+        
+        
         --solutions_at_end
         
         Place solutions to exercises at the end of the document.
@@ -10159,7 +10263,13 @@ here for convenience::
         
         --github_md
         
-        Turn on github-flavored-markdown dialect of the pandoc translator
+        Turn on GitHub-flavored Markdown dialect of the pandoc translator
+        
+        
+        --slate_md
+        
+        Turn on Slate-extensions to Markdown in the pandoc translator.
+        To be used together with --github_md.
         
         
         --strapdown

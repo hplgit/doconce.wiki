@@ -10,7 +10,7 @@ DocOnce Quick Reference
 =======================
 
 :Authors: Hans Petter Langtangen
-:Date: Oct 27, 2015
+:Date: Nov 18, 2015
 
 .. contents:: Table of Contents
    :depth: 2
@@ -61,6 +61,15 @@ For documents with much code and mathematics, the best (and most supported)
 formats are ``latex``, ``pdflatex``, ``sphinx``, and ``html``; and to a slightly
 less extent ``mwiki`` and ``pandoc``. The HTML format supports blog posts on
 Google and Wordpress.
+
+
+.. admonition:: Use a text editor with monospace font
+
+   Some DocOnce constructions are sensitive to whitespace,
+   so you *must* use a text editor with monospace font.
+
+
+
 
 Emacs syntax support
 --------------------
@@ -324,9 +333,9 @@ Here is an enumeration list:
    may appear on
    multiple lines
 
- 1. subitem1 of item2
+ a. subitem1 of item2
 
- 2. subitem2 of item2
+ b. subitem2 of item2
 
 3. item3
 
@@ -1046,7 +1055,7 @@ list of capabilities::
 
         DocOnce version 1.2
         Usage: doconce command [optional arguments]
-        commands: format help sphinx_dir subst replace replace_from_file clean lightclean spellcheck find ptex2tex guess_encoding expand_commands expand_mako combine_images change_encoding capitalize find_nonascii_chars gwiki_figsubst md2html md2latex remove_inline_comments apply_inline_edits grab remove remove_exercise_answers split_rst split_html slides_html slides_beamer slides_markdown csv2table extract_exercises latin2html grep latex_header latex_footer latex_problems ref_external html_colorbullets list_fig_src_files list_labels teamod sphinxfix_localURLs latex_exercise_toc insertdocstr old2new_format linkchecker latex2doconce latex_dislikes html2doconce ipynb2doconce pygmentize makefile diff gitdiff fix_bibtex4publish
+        commands: format help sphinx_dir subst replace replace_from_file clean lightclean spellcheck find ptex2tex guess_encoding include_map expand_commands expand_mako combine_images change_encoding capitalize find_nonascii_chars gwiki_figsubst md2html md2latex remove_inline_comments apply_inline_edits grab remove remove_exercise_answers split_rst split_html slides_html slides_beamer slides_markdown csv2table extract_exercises latin2html grep latex_header latex_footer latex_problems ref_external html_colorbullets list_fig_src_files list_labels teamod sphinxfix_localURLs latex_exercise_toc insertdocstr old2new_format linkchecker latex2doconce latex_dislikes html2doconce ipynb2doconce pygmentize makefile diff gitdiff fix_bibtex4publish
         
         
         # transform doconce file to another format
@@ -1067,6 +1076,9 @@ list of capabilities::
         # search for a (regular) expression in all .do.txt files in
         # the current directory tree (useful when removing compilation errors)
         doconce find expression
+        
+        # print an overview of how various files are included in the root doc
+        doconce include_map mydoc.do.txt
         
         # replace all mako function calls by the results of the calls
         doconce expand_mako mako_code_file funcname file1 file2 ...

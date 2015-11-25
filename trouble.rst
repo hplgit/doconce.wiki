@@ -10,7 +10,7 @@ DocOnce Troubleshooting and FAQ
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 :Authors: Hans Petter Langtangen
-:Date: Oct 27, 2015
+:Date: Nov 16, 2015
 
 Copyright 2015, Hans Petter Langtangen
 
@@ -41,9 +41,137 @@ How do I debug a DocOnce file that results in a strange error message?
 
 Isolate the problem by a "bisection" method: split the file in two, compile
 both parts, continue with the part that gave the problem, and repeat
-the process. This will quickly narrow down the next so you understand
+the process. This will quickly narrow down the text so you ultimately understand
 the problem. If you do not understand why the identified piece of text
 gives an error message, try to rewrite.
+
+.. _sec:cite:
+
+How do I cite and link to DocOnce?
+----------------------------------
+
+See the "How to cite" section
+on the `project page <https://github.com/hplgit/doconce>`__.
+
+.. _sec:custom:navlinks:
+
+How can I add links to some resource on every page?
+---------------------------------------------------
+
+This question is most relevant for web documents. The simplest (and
+actually the only feasible) solution is to use a style that has some
+banner where links can be inserted.
+
+Bootstrap HTML styles
+~~~~~~~~~~~~~~~~~~~~~
+
+All the Bootstrap styles have a navigation bar where one can insert
+custom links with the ``--html_bootstrap_navbar_links=`` option.
+Here is an example where we insert two links::
+
+        Terminal> doconce format html tmp1 --html_style=bootstrap \
+                  "--html_bootstrap_navbar_links=\
+                  Google|http://google.com;\
+                  DocOnce formats|\
+                  http://hplgit.github.io/teamods/writing_reports/index.html"
+
+This command is broken over several lines but should be written on one
+line. The syntax for custom links is ``link|url;link|url;link|url``.
+This example will result in a navigation bar with four links:
+a link to the document using the title as text, a link to "Google",
+a link to "DocOnce formats", and to the right a "Contents" pull-down
+menu.
+
+Vagrant HTML template
+~~~~~~~~~~~~~~~~~~~~~
+
+DocOnce comes with the `Vagrant HTML template <https://github.com/hplgit/doconce/tree/master/bundled/html_styles/style_vagrant>`__,
+which allows for custom links in the header (here is an `example on a
+document <http://hplgit.github.io/teamods/writing_reports/_static/report_vagrant.html>`__). Copy
+the ``template_vagrant.html`` file and the ``css`` directory to the
+directory containing the DocOnce document. Edit the ``LogoWord`` and
+``withSubWord`` in the ``template_vagrant.html`` and insert your own links
+for ``GO TO 1`` and ``GO TO 2``. Compile the document with::
+
+        Terminal> doconce format html mydoc --html_template=template_vagrant.html
+
+Sphinx bootstrap theme
+~~~~~~~~~~~~~~~~~~~~~~
+
+With the ``bootstrap`` theme, Sphinx can easily offer custom links.
+You have to edit the generated ``conf.py`` in the Sphinx directory
+(called ``sphinx-rootdir`` by default).
+Search for ``elif html_theme == 'bootstrap`` in this file and
+edit the ``navbar_links`` item. Here is an example::
+
+        elif html_theme == 'bootstrap':
+            ...
+            html_theme_options = {
+                'navbar_title': short_title,
+                # Global TOC depth for "site" navbar tab. (Default: 1)
+                # Switching to -1 shows all levels.
+                'globaltoc_depth': -1,
+                ...
+                # A list of tuples containing pages or urls to link to.
+        	...
+                'navbar_links': [
+        	   ('Google', 'http://google.com', True),
+                   ('DocOnce formats',
+                    'http://hplgit.github.io/teamods/writing_reports/index.html',
+        	    True),
+        	   ],
+
+One may hand-edit the ``conf.py`` file and provide a custom version
+in the ``doconce sphinx_dir`` command::
+
+        Terminal> doconce sphinx_dir conf.py=../customfiles/conf.py \
+                  theme=alabaster toc_depth=2 mydoc
+
+Alternatively, one may auto edit the generated ``conf.py`` file in
+a script::
+
+        doconce format sphinx mydoc
+        doconce sphinx_dir theme=alabaster toc_depth=2 mydoc
+        # Auto edit conf.py
+        doconce subst "#'navbar_links':.+" "'navbar_links': [
+        	   ('Google', 'http://google.com', True),
+                   ('DocOnce formats',
+                    'http://hplgit.github.io/teamods/writing_reports/index.html',
+        	    True),
+        	   ]," mydoc.rst
+        python automake_sphinx.py
+
+.. _sec:underscore:
+
+Why are underscores in text a potential problem?
+------------------------------------------------
+
+Underscores in plain text are not tolerated by LaTeX, but works fine in
+other formats. In LaTeX, such underscores can give different obscure
+error messages, depending on the context. The remedy is to *typeset all
+words with underscores in inline verbatim*, e.g.::
+
+        If you choose the `Enable_access` menu, ...
+
+The downside is that the word with underscores is typeset in monospace font.
+
+The standard remedy in LaTeX is to insert a backslash before the underscore::
+
+        If you choose the Enable\_access menu, ...
+
+but the backslash is not wanted in other formats. A Mako function can fix
+this::
+
+        <%
+        def underscorephrase(phrase):
+            if FORMAT in ('pdflatex', 'latex'):
+                return phrase.replace('_', '\\_')
+            else:
+                return phrase
+        %>
+        
+        # Some text:
+        If you choose the ${underscorephrase('Enable_access')}, ...
 
 GitHub gh-pages will not display files starting with a dot or underscore
 ------------------------------------------------------------------------
@@ -143,6 +271,13 @@ such an example at the end of the document
 `Demonstration of DocOnce support for LaTeX code block environments <http://hplgit.github.io/doconce/doc/pub/latexcode/demo.html>`__.
 Description of user-defined environments are found in
 the `DocOnce manual <http://hplgit.github.io/doconce/doc/pub/manual/html/manual.html#user-defined-environments>`__.
+
+How can links open in new tabs/windows
+--------------------------------------
+
+Use the option ``--html_links_in_new_window`` for the ``doconce format``
+command. It works in HTML and Sphinx, but not in pandoc (or other Markdown
+formats) or wikis.
 
 Movies will not play in my broswer
 ----------------------------------
@@ -732,6 +867,16 @@ the last line is not properly aligned. The correct formatting is::
          o half a period of
            a cosine pulse
 
+How can I get an overview of all files that are included in a document?
+-----------------------------------------------------------------------
+
+Suppose the root (main) document is ``mydoc.do.txt``. Run::
+
+        Terminal> doconce include_map mydoc.do.txt
+
+The output lists all the recursive ``#include`` Preprocess statements so you
+can see how all files are included.
+
 Preprocess/Mako
 ===============
 
@@ -986,6 +1131,27 @@ DocOnce manual for description of the problem and its solutions.
 
 reST/Sphinx
 ===========
+
+Math formulas are not rendered properly
+---------------------------------------
+
+HTML generated by Sphinx applies MathJax for rendering LaTeX mathematics.
+Due to the way Sphinx embeds these formulas in HTML, sometimes the
+formulas are not being rendered and instead the pure LaTeX code is
+put in a box.
+
+The first thing to do is to check that the LaTeX generated PDF format
+shows the formula correctly. The next step is to compile to HTML and
+check if MathJax in pure HTML renders the formula correctly. If so,
+the formula is correctly typeset, and the problem is related to Sphinx.
+
+There are basically two remedies: either drop Sphinx and go for HTML, or
+try to rewrite the formula and try until the Sphinx-generated
+HTML code manages to render it.
+
+The typical problems encountered may include
+formulas with use of ``\bar\boldsymbol{}``
+and align environments with multiple equations.
 
 Sphinx directory generation aborts with "label empty or too long"
 -----------------------------------------------------------------
@@ -1533,6 +1699,14 @@ further.
 
 HTML
 ====
+
+How can I add a search facility to an HTML document?
+----------------------------------------------------
+
+There are many services for this. `FreeFind <http://www.freefind.com/>`__
+is an easy-to-use service that gives you some HTML code to include
+in the document, typically inside a ``# #if FORMAT == "html"`` and ``# #endif``
+block.
 
 Translation aborts when labels are not defined
 ----------------------------------------------
