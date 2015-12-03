@@ -10,7 +10,7 @@ DocOnce Troubleshooting and FAQ
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 :Authors: Hans Petter Langtangen
-:Date: Nov 16, 2015
+:Date: Dec 3, 2015
 
 Copyright 2015, Hans Petter Langtangen
 
@@ -513,17 +513,17 @@ or with::
 
         Terminal> doconce guess_encoding myfile.do.txt
 
-If the encoding is UTF-8, convert to latin1 using either of
-the Unix commands::
+If the encoding is different from ASCII or UTF-8, say latin1, convert to UTF-8
+using either of the Unix commands::
 
-        Terminal> doconce change_encoding utf-8 latin1 myfile.do.txt
-        Terminal> iconv -f utf-8 -t latin1 myfile.do.txt --output newfile
+        Terminal> doconce change_encoding latin1 utf-8 myfile.do.txt
+        Terminal> iconv -t utf-8 -f latin1 myfile.do.txt --output newfile
 
 Wrong Norwegian characters
 --------------------------
 
 When DocOnce documents have characters not in the standard ASCII set,
-the format of the file must be LATIN1 and not UTF-8. See
+the format of the file must be UTF-8. See
 the section "Strange non-English characters" above for how to
 run ``doconce change_encoding`` to change the encoding of the DocOnce file.
 
@@ -883,6 +883,9 @@ Preprocess/Mako
 List important things to remember when programming Mako
 -------------------------------------------------------
 
+ * Always remember a colon after Mako control statements like ``% if VAR:``
+   and ``% else:``.
+
  * Keep Python code more than a few lines *outside* of the DocOnce
    file, and use ``# #include`` to include the code. See
    the *Debugging Python code in Mako* section in the manual for
@@ -897,14 +900,35 @@ List important things to remember when programming Mako
  * Use double ``##`` (Mako comment) to comment out Mako calls
    to functions or Mako variables.
 
-The Mako preprocessor is seemingly not run
-------------------------------------------
+The Mako preprocessor is fooled by DocOnce text
+-----------------------------------------------
+
+Here are possible problems for Mako:
+
+ * Strings with ``'T<%.1f'`` look as openings of Mako blocks (``<%``); change
+   to ``'T < %.1f'`` to avoid this confusion.
+
+The Mako preprocessor has problems with lines starting with percent sign
+------------------------------------------------------------------------
 
 If you have lines starting with ``%`` inside code segments (for example,
 SWIG code or Matlab comment lines), the Mako preprocessor will crash
 because it thinks these lines are Mako statements. DocOnce detects
-this problem and avoids running Mako.  Examine the output from
-DocOnce: warnings are issued if Mako is not run.
+this problem and emits an error message. The solution to
+this problem is to replace a single ``%`` at the *very* beginning of the line
+(column 1) inside code by a double ``%%``. Mako will replace it by a single ``%``.
+However, contrary to what is claimed in the Mako documentation,
+an indented double ``%%`` remains ``%%`` and is not converted to ``%`` (and
+using a single ``%`` gives a Mako error). The trick is to write ``${'%'}``
+as demonstrated here::
+
+        !bc mcod
+        %% Comment on the beginning of the line can be escaped by %%
+        if a > b
+          ${'%'} Indented comment needs this trick
+          c = a + b
+        end
+        !ec
 
 The Mako preprocessor gives syntax error in Python code
 -------------------------------------------------------
@@ -947,14 +971,6 @@ work and where the error suddenly appears.
 
 
 
-
-The Mako preprocessor is fooled by DocOnce text
------------------------------------------------
-
-Here are possible problems for Mako:
-
- * Strings with ``'T<%.1f'`` look as openings of Mako blocks (``<%``); change
-   to ``'T < %.1f'`` to avoid this confusion.
 
 The Mako preprocessor claims a variable is undefined
 ----------------------------------------------------
@@ -1245,6 +1261,13 @@ One can use the ``tabularx`` package. This is automatically enabled by
 specifying the alignment of the actual column as ``X`` (means ``l`` for
 all other output formats), for instance ``|---c----X----|``.
 
+Table inside user-defined environment does not work
+---------------------------------------------------
+
+If the table appears at the end of the environment (e.g., a theorem or
+example environment), add a sentence between the table and
+the end-of-environment command.
+
 Sphinx and HTML show pygmetized code, but not LaTeX
 ---------------------------------------------------
 
@@ -1377,21 +1400,21 @@ to a figure number in HTML and to the caption in Sphinx).
 
 The LaTeX output is something like this::
 
-        \begin{figure}[h] % my:fig
+        \begin{figure}[h] % my:fig1
           \centerline{\includegraphics[width=0.8\linewidth]{myfigfile.png}}
           \caption{
-          My figure. \label{my:fig}
+          My figure. \label{my:fig1}
           }
         \end{figure}
         %\clearpage % flush figures sec:fig
         
-        We refer to Figure~\ref{my:fig}\ifthenelse{
-        \equal{\thepage}{\getpagerefnumber{my:fig}}}{}{ on page \pageref{my:fig}}.
+        We refer to Figure~\ref{my:fig1}\ifthenelse{
+        \equal{\thepage}{\getpagerefnumber{my:fig}}}{}{ on page \pageref{my:fig1}}.
         
         ...
         % Much later
-        ..., as seen in Figure~\ref{my:fig}\ifthenelse{
-        \equal{\thepage}{\getpagerefnumber{my:fig}}}{}{ on page \pageref{my:fig}}.
+        ..., as seen in Figure~\ref{my:fig1}\ifthenelse{
+        \equal{\thepage}{\getpagerefnumber{my:fig}}}{}{ on page \pageref{my:fig1}}.
 
 Error when running latex: You must have 'pygmentize' installed
 --------------------------------------------------------------
@@ -1725,9 +1748,20 @@ MathJax formulas are not properly rendered
 Here are some common problems:
 
  * Two equations cannot have identical label (this error often arises
-   from copying and pasting equations)
+   from copying and pasting equations).
 
- * ``[`` and ``]`` brackets must sometimes be replaced by ``\lbrack`` and ``\rbrack``
+ * ``[`` and ``]`` brackets must sometimes be replaced by ``\lbrack`` and ``\rbrack``.
+
+ * Inline mathematics cannot have a space after the first dollar sign.
+
+ * Equation environments must be '\[ ...\]`, ``equation``, ``equation*``,
+   ``align``, or ``align*`` - avoid all other types of environments.
+
+ * Errors in formulas that LaTeX accepts lead to unrendered formulas in MathJax.
+
+If the corresponding PDF output has the correct formula, one must try to
+rewrite the LaTeX mathematics so MathJax accepts it. MathJax can only
+handle a subset of what is legal mathematics in LaTeX.
 
 How can I change the layout of the HTML page?
 ---------------------------------------------
