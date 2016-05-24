@@ -10,9 +10,9 @@ DocOnce Troubleshooting and FAQ
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 :Authors: Hans Petter Langtangen
-:Date: Dec 3, 2015
+:Date: Apr 8, 2016
 
-Copyright 2015, Hans Petter Langtangen
+Copyright 2016, Hans Petter Langtangen
 
 .. contents:: Table of Contents
    :depth: 2
@@ -52,6 +52,41 @@ How do I cite and link to DocOnce?
 
 See the "How to cite" section
 on the `project page <https://github.com/hplgit/doconce>`__.
+
+Translation aborts when labels are not defined
+----------------------------------------------
+
+By default, the DocOnce translation aborts when references
+are found to lables not defined in the document (i.e., labels in other
+documents). This abortion can be annoying, and although it can be
+nullified by ``--no_abort``, that option also ignores other error messages.
+Instead, use ``--allow_refs_to_external_docs`` to allow references to labels
+in other documents (these references will of course not work).
+
+References to labels in other documents should anyway appear inside
+*generalized references*, see the `Generalied Cross-Referencing <http://hplgit.github.io/doconce/doc/pub/manual/html/manual.html#generalized-xross-referencing>`__
+section in the manual.
+
+.. _sec:toc_depth:
+
+How to I control the table of contents?
+---------------------------------------
+
+To include a table of contents in the document, insert the line::
+
+        TOC: on
+
+in the DocOnce source at the place where you want the table of contents
+to be inserted. Often you want to do a pagebreak before the table of
+contents, and in that case, insert ``!split`` on the line before.
+
+To control the number of section levels in the table of contents
+(chapters, sections,
+subsections), use the ``--toc_depth=X`` command-line option, where ``X`` reflects
+the maximum level. Level 0 correspond to chapter. The defaul value of
+``X``, 2, thus means including chapters, sections, and subsections.
+For Sphinx output, one must use the command-line option ``toc_depth=X``
+as part of the command ``doconce sphinx_dir``.
 
 .. _sec:custom:navlinks:
 
@@ -207,6 +242,10 @@ environment appears on its own line, this line will be blank in the
 equation environment and cause the error message. Simply move the
 linebreak up at the end of the preceding line.
 
+**Note:**
+This kind of errors are now automatically removed (since
+Dec, 2015).
+
 A newline in equations (double backslash) becomes single backslash and eats up spaces
 -------------------------------------------------------------------------------------
 
@@ -328,6 +367,18 @@ More vertical space is obtained by repeated use of ``<linebreak>``::
         <linebreak>
         <linebreak>
         <linebreak>
+
+.. _trouble:copyright:
+
+How do I insert a copyright?
+----------------------------
+
+See the `Copyright section of the DocOnce manual <http://hplgit.github.io/doconce/doc/pub/manual/html/manual.html#copyright>`__.
+
+Other formats
+~~~~~~~~~~~~~
+
+An error message is provided.
 
 How can I get a copyright on every slide page?
 ----------------------------------------------
@@ -832,18 +883,6 @@ where we do all necessary adjustments mentioned above:
 
  * `Sphinx <http://hplgit.github.io/doconce/doc/pub/locale/sphinx/index.html>`__
 
-.. _trouble:copyright:
-
-How do I insert a copyright?
-----------------------------
-
-See the `Copyright section of the DocOnce manual <http://hplgit.github.io/doconce/doc/pub/manual/html/manual.html#copyright>`__.
-
-Other formats
-~~~~~~~~~~~~~
-
-An error message is provided.
-
 Lists look wrong
 ----------------
 
@@ -876,6 +915,90 @@ Suppose the root (main) document is ``mydoc.do.txt``. Run::
 
 The output lists all the recursive ``#include`` Preprocess statements so you
 can see how all files are included.
+
+How to write the dollar sign for an amount in dollars?
+------------------------------------------------------
+
+If you want to write ``$1,000``, this is not trivial, because the dollar
+sign is used for inline math formulas, and everything from this dollar sign
+up to the next is interpreted as a math formula.
+
+The solution in DocOnce is to prefix the dollar sign by a backslash (same
+syntax as required by LaTeX).
+This ensures correct output in all output formats.
+
+Another solution is to pre- or postfix the amount by USD instead of the
+dollar sign.
+
+.. _trouble:Externaldocuments:
+
+Problems with Externaldocuments specifications
+----------------------------------------------
+
+The ``# Externaldocuments:`` command is used for *generalized
+references* to lables in other documents. The command specifies
+directories with ``.aux`` files and provides the necessary information
+for using ``xr`` package for external references in case of LaTeX
+output. For all other formts an alternative user-given text is used
+and ``# Externaldocuments:`` has no effect.  A typical use case is that
+one book refers to another book.  This may cause trouble when the
+``.tex`` and ``.aux`` files specified in the ``# Externaldocuments:``
+command do not exist. A quick fix is to follow the advice in the error
+message and use the ``touch`` command to create empty files so DocOnce
+does not abort the execution. However, the only real fix is to install
+all the directory trees specified in the ``# Externaldocuments:``
+command.
+
+References to such external documents may also cause trouble when
+sending the ``.tex`` files for a book to a publisher, since the
+``\externaldocument{}`` commands in the ``.tex`` file
+in this file will refer to ``.aux``
+files in other directories (which the publisher then must have).
+A good fix to this problem is provided by the sample packing
+script `pack_Springer.sh <https://github.com/hplgit/setup4book-doconce/blob/master/doc/src/book/pack_Springer.sh>`__,
+which calls up another script `grab_stylefiles.py <https://github.com/hplgit/setup4book-doconce/blob/master/doc/src/book/grab_stylefiles.py>`__,
+which automatically copies the ``.aux`` files in question to a subdirectory and
+autoedits the main ``.tex`` for the DocOnce document accordingly. The
+purpose of ``pack_Springer.sh`` is to make a directory tree with all
+files (including stylefiles) needed to compile a LaTeX version of the
+document. This tree can then be sent to the publisher and is self contained.
+
+Another fix for problems with the ``# Externaldocuments:`` command is to
+hardcode references when files needs to be sent to a publisher. Typically,
+one has::
+
+        % if not FOR_PUBLISHER:
+        # Externaldocuments: ../../some/path, ../some/other/path
+        % endif
+
+Every generalized reference to a label in the specified external
+documents must have a special case when files are meant
+for a publisher::
+
+        % if FOR_PUBLISHER
+        ref[Section 4.2][ in
+        % else:
+        ref[Section ref{my:label}][ in
+        %endif
+        cite {book}][the section ``Guidelines'' in the document
+        "A note on everything": "http://..."].
+
+Setting ``FOR_PUBLISHER=True`` as part of the ``doconce format pdflatex``
+command will then effectively remove everything with the
+``# Externaldocuments:`` command and generalized references.
+
+What is the difference between doconce replace and doconce subst?
+-----------------------------------------------------------------
+
+``doconce replace`` replaces one text by another, exactly as the text is
+written. For example, ``doconce replace float double *.do.txt`` is the same as
+invoking an editor and replacing ``float`` by ``double`` in all files ``*.do.txt``.
+On the other hand, ``doconce subst`` works with *regular expressions*, so
+``doconce subst from to`` is the same as ``re.sub(from, to)`` in Python.
+You need experience with ``re.sub`` and regular expressions to take advantage
+of ``doconce subst``.
+Regular expressions are much more powerful for editing text, but also
+more complicated and errorprone.
 
 Preprocess/Mako
 ===============
@@ -1068,7 +1191,7 @@ Strange errors around code or TeX blocks in reST
 
 If ``idx`` commands for defining indices are placed inside paragraphs,
 and especially right before a code block, the reST translator
-(rst and sphinx formats) may get confused and produce strange
+(``rst`` and ``sphinx`` formats) may get confused and produce strange
 code blocks that cause errors when the reST text is transformed to
 other formats. The remedy is to define items for the index outside
 paragraphs.
@@ -1154,7 +1277,7 @@ Math formulas are not rendered properly
 HTML generated by Sphinx applies MathJax for rendering LaTeX mathematics.
 Due to the way Sphinx embeds these formulas in HTML, sometimes the
 formulas are not being rendered and instead the pure LaTeX code is
-put in a box.
+put in a box. The same formulas may appear right in pure HTML.
 
 The first thing to do is to check that the LaTeX generated PDF format
 shows the formula correctly. The next step is to compile to HTML and
@@ -1165,9 +1288,24 @@ There are basically two remedies: either drop Sphinx and go for HTML, or
 try to rewrite the formula and try until the Sphinx-generated
 HTML code manages to render it.
 
-The typical problems encountered may include
-formulas with use of ``\bar\boldsymbol{}``
-and align environments with multiple equations.
+Copy the problematic typesetting to a minimalistic document. If the
+original document is split into pieces via
+``doconce split_rst``, make sure your minimalistic document also contains
+a ``!split`` command and is split into at least two pieces. This is because
+equations get tags when documents are split, and with the ``\tag{}`` command,
+it seems that sphinx rewrites the MathJax code, and this may cause
+problems. This also means that dropping ``doconce split_rst`` and having
+one big HTML file for Sphinx can make the rendering of mathematics
+(much) easier.
+
+Some typical problems encountered are listed below.
+
+ * Formulas with use of ``\bar\boldsymbol{}``.
+
+ * Align environments with multiple equations. Try to simplify
+   typesetting.
+
+ * ``\mbox`` or ``\hbox`` commands in equations.
 
 Sphinx directory generation aborts with "label empty or too long"
 -----------------------------------------------------------------
@@ -1268,6 +1406,47 @@ If the table appears at the end of the environment (e.g., a theorem or
 example environment), add a sentence between the table and
 the end-of-environment command.
 
+Inline figures should have more vertical space
+----------------------------------------------
+
+Figures without captions become inline figures in LaTeX, and there is
+usually no space between above and below the figure so the text and
+the figure look very squeezed. Extra space can be
+manually inserted with ``<linebreak>`` (which gives a vertical space if
+alone on a line)::
+
+        <linebreak>
+        <linebreak>
+        
+        FIGURE: [...]
+        
+        <linebreak>
+        <linebreak>
+
+How can I use a special package for typesetting code?K (not ``pyg``, ``lst``, or ``vrb``)
+-----------------------------------------------------------------------------------------
+
+One gets the impression that ``--latex_code_style=`` has only the options
+for Pygments, Listings, or the Verbatim packages, but in fact any package
+can be used.
+
+Suppose you have the fictitious code enviroment ``ultimate``
+from the package ``compcode`` that you want to use, together with
+a yellow backgrund, and with some
+environment-specific parameters ``arg1`` and ``arg2``. Then you can write::
+
+        Terminal> doconce format pdflatex mydoc --latex_packages=compcode \
+                 '--latex_code_style=ultimate-yellow2[arg1=val1,arg2=val2]'
+
+The resulting LaTeX code in ``mydoc.tex`` becomes::
+
+        \begin{cod}{cbg_yellow2}\begin{ultimate}[arg1=val1,arg2=val2]
+        ...
+        \end{ultimate}\end{cod}
+
+In this way, you can use any environment in any package for typesetting
+code.
+
 Sphinx and HTML show pygmetized code, but not LaTeX
 ---------------------------------------------------
 
@@ -1322,6 +1501,75 @@ A known problem is to have the word::
 
 in (admon) headings. Otherwise inline verbatim should work, both in
 section headings and admon headings.
+
+How can I customize the look of an admonition?
+----------------------------------------------
+
+The default environment, ``--latex_admon=mdfbox``, has many options for
+customization. Say we want the notice environment to have a very small
+font, no background color, no line below the title, no visible frame,
+and a smaller width. All this is a matter of editing the
+variables in the ``newmdenv`` command that defines the
+``notice_mdfboxmdframed`` environment in the ``.tex`` file.
+
+The simplest approach is to make a script that automatically edits
+some of the variables in ``newmdenv`` environments::
+
+        name=tmp1
+        # Edits for mdframed environments
+        doconce format pdflatex $name --latex_code_style=vrb
+        doconce subst '  backgroundcolor=.+' \
+                '  backgroundcolor=white,' $name.tex
+        doconce subst '  frametitlebackgroundcolor=.+' \
+                '  frametitlebackgroundcolor=white,' $name.tex
+        doconce subst '  leftmargin=.+' '  leftmargin=3cm,' $name.tex
+        doconce subst '  rightmargin=.+' \
+                '  rightmargin=3cm,\n  font=\\tiny,' $name.tex
+        doconce subst '  frametitlerule=.+' \
+                '  frametitlerule=false,' $name.tex
+        doconce subst '  linewidth=.+' '  linewidth=0pt,' $name.tex
+        # Edits for fontsize in Verbatim
+        doconce replace ',fontsize=\fontsize{9pt}{9pt}' \
+                ',fontsize=\fontsize{6pt}{6pt}' $name.tex
+
+Note that these edits actually apply to all types of admonitions!
+More tailored edits must include the text of the entire environment definition.
+
+Here is a possible test file::
+
+        ======= Heading =======
+        
+        Bla-bla.
+        
+        !bnotice Long box
+        % for i in range(10):
+        bla-bla, bla-bla, bla-bla, bla-bla, bla-bla, bla-bla, bla-bla,
+        % endfor
+        
+        !bt
+        \begin{align}
+        x &\in [0,1]\\
+        y &= sin(x)
+        \end{align}
+        !et
+        
+        !bc pycod
+        def myfuncf(x):
+            return sin(x)
+        !ec
+        
+        % for i in range(100):
+        bla-bla, bla-bla, bla-bla, bla-bla, bla-bla, bla-bla, bla-bla,
+        % endfor
+        !enotice
+
+A (much) better approach is to define a *user-defined environment*,
+called (e.g.) minipage, see the `manual <http://hplgit.github.io/doconce/doc/pub/manual/manual.html#manual:userdef:envir>`__.
+This environment has begin tag ``!bu-minipage`` and end tag
+``!eu-minipage``. The environment is defined in a file
+``userdef_environments.py`` in the same directory as the DocOnce source
+file.  An example is given in this `userdef_environments.py <https://github.com/hplgit/doconce/blob/master/doc/src/userdef_envirs/minipage/userdef_environments.py>`__
+file.
 
 How can I have unnumbered sections?
 -----------------------------------
@@ -1702,6 +1950,66 @@ The ``Springer_sv`` style demands exercises to appear within the ``prob``
 environment, and the ``svmono.cls`` package typesets ``prob`` with small
 headlines.
 
+.. _trouble:latex:styles:
+
+How to typeset papers with specified style files?
+-------------------------------------------------
+
+DocOnce has the ``--latex_style=`` option for specifying a few LaTeX
+styles for papers and books. This option mostly support book styles,
+since traditionally, paper styles in various journals often have
+special commands for authors, institutions, summary, and so on that are
+cumbersome to support through DocOnce. It was often easier to develop the
+paper in DocOnce and at submission time, manually edit the LaTeX output
+to fit a particular journal style. (SIAM and Elsevier journal have had
+direct support in DocOnce, though.)
+
+With open access publishing it makes more sense to maintain a paper
+in DocOnce and publish derived and future versions in various electronic
+formats. How to then, at some stage in the process, make a special
+LaTeX version according to a journal's style?
+
+The simplest approach is probably to develop a compilation script that
+performs a set of edits through ``doconce replace`` and ``doconce subst``
+commands that turn standard DocOnce LaTeX output into the text required
+for a special journal style. Usually, such edits are about adding
+packages, maybe some special commands, and replacing perhaps title,
+author, date, and summary commands. Below is a sketch how that can be
+done for `PLOS journals <https://www.plos.org/>`__. These journals
+offer a `LaTeX template <http://journals.plos.org/plosone/s/latex>`__
+demonstrating appropriate commands. Some text is needed in the preamble,
+and we can insert that text at the place marked for user-specific
+extensions ("insert custom LaTeX commands...")::
+
+        #!/bin/bash
+        name=mydoc
+        
+        # Compile mydoc.do.txt to latex output mydoc.tex
+        doconce format pdflatex $name --latex_bibstyle=plos2015 --latex_code_style=vrb
+        
+        # Edit mydoc.tex file
+        doconce subst '% insert custom LaTeX commands...' '
+        \usepackage[aboveskip=1pt,labelfont=bf,labelsep=period,justification=raggedright,singlelinecheck=off]{caption}
+        % Text layout
+        \raggedright
+        \setlength{\parindent}{0.5cm}
+        \textwidth 5.25in
+        \textheight 8.75in
+        % Remove brackets from numbering in List of References
+        \makeatletter
+        \renewcommand{\@biblabel}[1]{\quad#1.}
+        \makeatother
+        \usepackage[right]{lineno}
+        \usepackage[top=0.85in,left=2.75in,footskip=0.75in]{geometry}' $name.tex
+        
+        # Compile the usual way
+        pdflatex $name
+
+This example hopefully gives some ideas how to create specialized
+LaTeX output from DocOnce documents. If the journal style employs
+special LaTeX environments, see the section `How can I make use of a native LaTeX environments (example environment for instance)?`_
+how to utilize these from DocOnce.
+
 gwiki
 
 =====  Strange nested lists in gwiki
@@ -1731,17 +2039,6 @@ is an easy-to-use service that gives you some HTML code to include
 in the document, typically inside a ``# #if FORMAT == "html"`` and ``# #endif``
 block.
 
-Translation aborts when labels are not defined
-----------------------------------------------
-
-By default, the DocOnce translation of HTML document aborts when references
-are found to lables not defined in the document (i.e., labels in other
-documents). This abortion can be annoying, and although it can be
-nullified by ``--no_abort``, that option also ignores other error messages.
-Instead, use ``--allow_refs_to_external_docs`` to allow references to labels
-in other documents. These references will of course not work, but the
-option can be handy, e.g., while compiling chapters for a book individually.
-
 MathJax formulas are not properly rendered
 ------------------------------------------
 
@@ -1754,14 +2051,21 @@ Here are some common problems:
 
  * Inline mathematics cannot have a space after the first dollar sign.
 
- * Equation environments must be '\[ ...\]`, ``equation``, ``equation*``,
-   ``align``, or ``align*`` - avoid all other types of environments.
+ * Equation environments must be ``\[ ...\]``, ``equation``, ``equation*``,
+   ``align``, or ``align*`` - avoid all other types of environments
+   (``split``, ``alignat``, and whatever).
 
- * Errors in formulas that LaTeX accepts lead to unrendered formulas in MathJax.
+ * Errors in formulas that LaTeX accepts may still
+   lead to unrendered formulas in MathJax.
 
-If the corresponding PDF output has the correct formula, one must try to
-rewrite the LaTeX mathematics so MathJax accepts it. MathJax can only
-handle a subset of what is legal mathematics in LaTeX.
+If the corresponding LaTeX-based PDF output has the correct formula,
+one must try to rewrite the LaTeX mathematics so MathJax accepts
+it. MathJax can only handle a subset of what is legal mathematics in
+LaTeX.
+
+Even if HTML is your target output format, it is strongly recommended to
+develop the mathematics with ``pdflatex`` as output to debug formulas
+before you try to render them in MathJax.
 
 How can I change the layout of the HTML page?
 ---------------------------------------------
@@ -1772,12 +2076,12 @@ Autoedits of the ``.html`` file
 The easiest way is to edit the HTML style or the HTML code directly.
 However, those edits are overwritten the next time you compile the
 DocOnce document to HTML. The edits should therefore be automated
-using ``doconce subst`` (for regular expression editing) or ``doconce replace``
+using the ``doconce subst`` (for regular expression editing) or ``doconce replace``
 (for plain text substitution editing) commands in the file where
 you run ``doconce format html mydoc``. For example, say you want narrower
 gray admonition boxes with a much thicker boundary. The ``.alert``
 style must then be changed, more precisely the ``border`` and the ``width``
-specification::
+specification. You can then add these statements after running ``doconce format html ...``::
 
         doconce replace 'border:1px' 'border:11px' mydoc.html
         doconce replace 'width: 75%;' 'width: 35%' mydoc.html

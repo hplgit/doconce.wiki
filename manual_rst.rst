@@ -10,9 +10,9 @@ DocOnce Description
 %%%%%%%%%%%%%%%%%%%
 
 :Authors: Hans Petter Langtangen
-:Date: Dec 3, 2015
+:Date: May 24, 2016
 
-Copyright 2015, Hans Petter Langtangen. Made with DocOnce
+Copyright 2016, Hans Petter Langtangen. Made with DocOnce
 
 .. lines beginning with # are doconce comment lines
 
@@ -119,6 +119,15 @@ by clever use of the programmable Mako preprocessor used by DocOnce
 and by automatic editing of the generated output (e.g., via regular
 expressions).
 
+DocOnce has been used as writing platform for several books:
+
+| 
+
+.. figure:: fig/doconce_books.jpg
+   :width: 600
+
+| 
+
 .. !split
 
 .. contents:: Table of Contents
@@ -144,54 +153,8 @@ expressions).
 
 .. !split
 
-Demos
------
-
-The current text is generated from a DocOnce format stored in the
-directory::
-
-        doc/manual/manual.do.txt
-
-file in the DocOnce source code tree. Here you can run a
-``make.sh`` script to generate a lot of different
-formats: HTML, LaTeX, plain text, etc., stored in the subdirectory ``demo``.
-To successfully run this script and compile all the different versions,
-you must have quite a lot of software installed, see
-the the section `Installation of DocOnce and its Dependencies`_ for detailed information.
-However,
-the most commonly used formats of this manual are
-fortunately also accessible through the web:
-`HTML <http://hplgit.github.io/doconce/doc/pub/manual/manual.html>`__,
-`Sphinx <http://hplgit.github.io/doconce/doc/pub/manual/html/index.html>`__,
-and
-`PDF <http://hplgit.github.io/doconce/doc/pub/manual/manual.pdf>`__.
-DocOnce supports a lot of different layouts of documents, see
-the `collection of various versions of a scientific report <http://hplgit.github.com/teamods/writing_reports/index.html>`__.
-
-Another demo is found in::
-
-        doc/tutorial/tutorial.do.txt
-
-In the ``tutorial`` directory there is also a ``make.sh`` file producing a
-lot of formats in the subdirectory ``demo``.
-The three most common formats can be found on the web:
-`HTML <http://hplgit.github.io/doconce/doc/pub/tutorial/tutorial.html>`__,
-`Sphinx <http://hplgit.github.io/doconce/doc/pub/tutorial/html/index.html>`__,
-and
-`PDF <http://hplgit.github.io/doconce/doc/pub/tutorial/tutorial.pdf>`__.
-
-
-.. admonition:: Write DocOnce documents in a text editor with monospace font
-
-   Some DocOnce constructions are sensitive to whitespace (indentation in
-   lists is a primary example), so you *must* use a text editor with
-   monospace font (also known as verbatim text). Never use fonts like
-   Arial or Helvetica.
-   Other popular markup languages such as Sphinx and Markdown are also
-   sensitive to whitespace and require a monospace font.
-
-
-
+Demos and Documentation
+-----------------------
 
 
 .. admonition:: This guide is for the experienced DocOnce writer
@@ -202,6 +165,68 @@ and
 
 
 
+
+The primary demo for what can be achieved as output from DocOnce documents
+regards a little `scientific report <http://hplgit.github.io/teamods/writing_reports/_static/report/do.txt.html>`__ that is compiled to
+a `range of various output documents <http://hplgit.github.io/teamods/writing_reports/index.html>`__. A version of that web page contains the specific
+compilation commands to create each of the output demonstrations.
+
+There is also a demo on the many different ways one can `create slides <http://hplgit.github.io/doconce/doc/pub/slides/demo/index.html>`__.
+
+
+.. admonition:: Write DocOnce documents in a text editor with monospace font
+
+   Some DocOnce constructions are sensitive to whitespace (indentation in
+   lists is a primary example), so you *must* use a text editor with
+   monospace font (also known as verbatim text). Never use fonts like
+   Arial or Helvetica.
+   (Other popular markup languages such as Sphinx and Markdown are also
+   sensitive to whitespace and require a monospace font in the text editor.)
+
+
+
+
+
+.. admonition:: Tip: Read the FAQ
+
+   A lot of tips and problems have over the years been collected in the
+   Troubleshooting and FAQ document, available in
+   `Sphinx <http://hplgit.github.io/doconce/doc/pub/trouble/html/index.html>`__,
+   `HTML <http://hplgit.github.io/doconce/doc/pub/trouble/trouble.html>`__, and
+   `PDF <http://hplgit.github.io/doconce/doc/pub/trouble/trouble.pdf>`__.
+   The FAQ and this manual are the two key references for how to make use
+   of DocOnce.
+
+
+
+
+The DocOnce tutorial (available in
+`Sphinx <http://hplgit.github.io/doconce/doc/pub/tutorial/html/index.html>`__,
+`HTML <http://hplgit.github.io/doconce/doc/pub/tutorial/tutorial.html>`__, and
+`PDF <http://hplgit.github.io/doconce/doc/pub/tutorial/tutorial.pdf>`__ formats)
+has its source code in the GitHub repository for
+DocOnce, more precisely in the file::
+
+        doc/src/tutorial/tutorial.do.txt
+
+One can compare this source with the output in
+`HTML <http://hplgit.github.io/doconce/doc/pub/tutorial/tutorial.html>`__,
+`Sphinx <http://hplgit.github.io/doconce/doc/pub/tutorial/html/index.html>`__,
+and
+`PDF <http://hplgit.github.io/doconce/doc/pub/tutorial/tutorial.pdf>`__.
+The ``make.sh`` script in the same directory
+tells in detail how the various versions were compiled.
+
+The DocOnce source of the current manual is also found at the GitHub repository
+for DocOnce, in the file::
+
+        doc/src/manual/manual.do.txt
+
+You can compare this source with the available output in
+`HTML <http://hplgit.github.io/doconce/doc/pub/manual/manual.html>`__,
+`Sphinx <http://hplgit.github.io/doconce/doc/pub/manual/html/index.html>`__,
+and
+`PDF <http://hplgit.github.io/doconce/doc/pub/manual/manual.pdf>`__.
 
 .. !split
 
@@ -295,10 +320,14 @@ The syntax of the ``year1-year`` part goes as follows:
 
 The syntax of the ``license`` part is flexible:
 
- * Any formulation can be given. For example, ``{copyright|This work is released under an MIT license}``.
+ * Any formulation can be given. For example, 
+
+|    ``{copyright|This work is released under an MIT license}``.
 
  * Standardized short forms for Creative Commons (CC) licenses are available.
-   For example, ``CC BY``, which means a CC Attribution license. ``BY`` can be replaced by ``BY-NC`` (Attribution-NonCommercial) and other abbreviations from `<https://creativecommons.org/licenses/>`_. The command-line option ``--CC_license=`` is used to provide a template for embedding the spelled out name of the abbreviated CC license. By default this template reads ``Released under a CC %s 4.0 license``, where ``%s`` is to be replaced by the license name. A common value is ``--CC_license="This work is released under the Creative Commons %s 4.0 license"``.
+   For example, ``CC BY``, which means a CC Attribution license. ``BY`` can be replaced by ``BY-NC`` (Attribution-NonCommercial) and other abbreviations from `<https://creativecommons.org/licenses/>`_. The command-line option ``--CC_license=`` is used to provide a template for embedding the spelled out name of the abbreviated CC license. By default this template reads ``Released under a CC %s 4.0 license``, where ``%s`` is to be replaced by the license name. A common value is 
+
+|    ``--CC_license="This work is released under the Creative Commons %s 4.0 license"``.
 
 How the copyright is typeset depends on the format:
 
@@ -331,7 +360,10 @@ is 2015)::
          AUTHOR: Joe Doe {copyright,2001-2010|CC BY}
          AUTHOR: Jane Doe Email:jd@kk.org {copyright,2001-2010|CC BY}
 
-Output becomes "Copyright 2001-2010, Joe Doe, Jane Doe. Released under CC Attribution 4.0 license". One can provide the option ``--CC_license="This work is released under the Creative Commons %s 4.0 license."``, and the output
+Output becomes "Copyright 2001-2010, Joe Doe, Jane Doe. Released under CC Attribution 4.0 license". One can provide the option ``
+
+| --CC_license="This work is released under the Creative Commons %s 4.0 license."``, and the output
+
 becomes "Copyright 2001-2010, Joe Doe, Jane Doe. This work is released under the Creative Commons Attribution 4.0 license."::
 
          AUTHOR: Joe Doe {copyright} at Digital Company {copyright}
@@ -343,7 +375,7 @@ the copyright. The output is typically "Copyright 2015, Joe Doe, Digital Company
          AUTHOR: Joe Doe at Digital Company {copyright,2015|CC BY}
          AUTHOR: Jane Doe at Analog Company {copyright,2015|CC BY}
 
-The output becomes "Copyright 2015, Diginal Company, Analog Company. Released under CC Attribution 4.0 license".
+The output becomes "Copyright 2015, Digital Company, Analog Company. Released under CC Attribution 4.0 license".
 
 Table of contents
 -----------------
@@ -379,7 +411,7 @@ or equal signs (=):
 
    * 3 for subsubsections
 
-   * 2 *underscrores* (only! - it looks best) for paragraphs
+   * 2 *underscores* (only! - it looks best) for paragraphs
      (paragraph heading will be inlined)
 
 Headings can be surrounded by as many blanks as desired, but the
@@ -595,7 +627,7 @@ is up to LaTeX do decide).
 
    Sometimes inline figures (``FIGURE`` line without caption) get squeezed
    into the text. You can add vertical space in LaTeX and HTML by
-   inserting seeral lines with ``<linebreak>``.
+   inserting several lines with ``<linebreak>``.
 
 
 
@@ -692,7 +724,7 @@ using the ``sidecap`` feature as figure option, e.g.,
 ``latex`` and ``pdflatex`` output then uses the ``sidecap`` package and
 the ``SCfigure`` environment to typeset the figure. Remember to
 use a quite low ``frac`` value for figures with sidecaption (0.5
-for instance). A table is used for typsetting a figure with
+for instance). A table is used for typesetting a figure with
 sidecaption in HTML, and a low ``width`` value is recommended.
 The ``sidecap=True`` figure option has no impact on other formats.
 
@@ -1029,6 +1061,41 @@ movies via the option ``-latex_movie=...``. Proper values are listed below.
 
 4. ``movie15``: the old ``movie15`` package is used.
 
+
+.. admonition:: Where to put the movie file for a PDF document
+
+   A major concern when using the default (``href``) link to a movie
+   in a PDF document, is where to store the movie file. If your
+   document is in a repository at GitHub or Bitbucket, one can
+   use this address for the movie file. However, for the HTML and
+   Sphinx formats, we would like to use some short, local address
+   ``mov/mymovie.ogg``. For LaTeX PDF we can then use the command-line
+   option ``--prefix_movie=`` to prefix the local address with the
+   proper address in the repository in the cloud. Suppose the ``mov``
+   directory is found in::
+   
+           https://github.com/n/p/blob/master/doc/mov
+   
+   We need, however, the raw movie file, which has the address::
+   
+           https://raw.githubusercontent.com/n/p/master/doc/mov/m.ogg
+   
+   We can then use the line::
+   
+           MOVIE: [mov/m.ogg]
+   
+   in the document, but compile to LaTeX with the command-line option::
+   
+           --movie_prefix=https://raw.githubusercontent.com/n/p/master/doc/
+   
+   All links to movies in the PDF file will then be links to the
+   repository file in the cloud while for HTML and Sphinx we link
+   to the local movie files that are stored together with the ``.html``
+   files for the document.
+
+
+
+
 For all other formats, an HTML file that acts as a movie player is
 generated and linked from the output document. This movie player
 has essentially the same code as the HTML format would have, except
@@ -1036,20 +1103,6 @@ that the ``video`` tag is not used, only the ``embed`` tag. Some wiki
 types do have support for videos, e.g., Wikipedia can work with
 Ogg files, but DocOnce has not yet implemented robust schemes for
 anything but LaTeX, HTML, and Sphinx output.
-
-
-.. admonition:: Local movie files must be stored with the PDF document
-
-   If the movie is a local file, not available on the Internet, the file
-   must be available together with the PDF file, in a directory with the
-   right path. This is seldom convenient (HTML and Sphinx documents
-   are normally read directly on the Internet and can then easily make use
-   of local movie and figure files since these are also on the Internet).
-   The best solution for LaTeX/PDF is to use an Internet address for the movie,
-   at least if you want the distribute the PDF and let it be self-contained.
-
-
-
 
 YouTube and Vimeo Movies
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -2722,22 +2775,19 @@ vertical rules in LaTeX tables (they are ignored for other formats)::
 
 
 
-Tables to/from CSV Data Files
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Quick way of creating tables
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The command-line option ``--tables2csv`` (to ``doconce format``) makes
-DocOnce dump each table to CSV format in a file ``table_X.csv``, where
-``X`` is a generated table number. This feature makes it easy to load
-tables from DocOnce documents into spreadsheet programs for further
-analysis.
-
+It takes some efforts to put the pipes and dashes correctly in the
+table format. A quick way of generating a DocOnce table is to first
+put the table entries in a file with comma between the entries.
+This is essentially a file in the famous CSV format.
 Data in CSV format can be transformed to DocOnce table format
 by the ``doconce csv2table`` utility::
 
         Terminal> doconce csv2table somefile.csv > table.do.txt
 
-This is a quick way of writing tables. For example, we can
-write a text file ``tmp.csv`` with::
+For example, we can write a text file ``tmp.csv`` with::
 
         time, velocity, acceleration
         0.0, 1.4186, -5.01
@@ -2763,6 +2813,15 @@ If the output from ``doconce csv2table`` is redirected to a file::
 one can easily include this file by ``# #include "mytable.do.txt"`` in the
 DocOnce source file. This is an efficient method for generating
 DocOnce tables directly from data.
+
+Tables from DocOnce to CSV Data Files
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The command-line option ``--tables2csv`` (to ``doconce format``) makes
+DocOnce dump each table to CSV format in a file ``table_X.csv``, where
+``X`` is a generated table number. This feature makes it easy to load
+tables from DocOnce documents into spreadsheet programs for further
+analysis.
 
 Lists
 -----
@@ -2893,10 +2952,10 @@ be no spaces between an asterisk and the emphasized text, as in::
 
 Boldface font is recognized by an underscore instead of an asterisk::
 
-        _several words in boldface_ followed by *ephasized text*.
+        _several words in boldface_ followed by *emphasized text*.
 
 The line above gets typeset as
-**several words in boldface** followed by *ephasized text*.
+**several words in boldface** followed by *emphasized text*.
 One should only have pure text (no mathematical formulas) between the boldface
 or emphasize markers, and no leading or trailing blanks (with such blanks,
 the text will not be recognized as boldface or emphasize).
@@ -3337,7 +3396,7 @@ vertical space.
 .. admonition:: Tip on using forced linebreaks
 
    The ``<linebreak>`` tag is often useful in slides to avoid overfull
-   lines in bullet lists, partion such lines into separate lines,
+   lines in bullet lists, portion such lines into separate lines,
    or to insert vertical
    space. It can be used in admonitions too to get more space between
    the title and the text. Remember to have ``<linebreak>`` at the end of
@@ -3419,17 +3478,25 @@ provide an example::
 The reference appears as follows in various output formats:
 
  * ``latex`` and ``pdflatex``: "we refer to Section 2.3" with
-   LaTeX code `we refer to Section |nbsp| \`sec:theory`_`
+   LaTeX code 
 
- * ``html``: "we refer to the section Basic Theory" with the HTML code ``we refer to the section <a href="#sec:theory">Basic Theory</a>``
+|    `we refer to Section |nbsp| \`sec:theory`_`
+
+ * ``html``: "we refer to the section Basic Theory" with the HTML code 
+
+|    ``we refer to the section <a href="#sec:theory">Basic Theory</a>``
 
  * ``rst``, ``sphinx``: "we refer to the section Basic Theory"
 
  * ``plain``: "we refer to the section "Basic Theory""
 
- * ``ipynb``: "we refer to the section Basic Theory" with Markdown code ``we refer to the section [Basic Theory](#sec:theory)``
+ * ``ipynb``: "we refer to the section Basic Theory" with Markdown code 
 
- * ``mwiki``: "we refer to the section Basic Theory" with MediaWiki code ``We refer to the section [#Basic_Theory]``
+|    ``we refer to the section [Basic Theory](#sec:theory)``
+
+ * ``mwiki``: "we refer to the section Basic Theory" with MediaWiki code 
+
+|    ``We refer to the section [#Basic_Theory]``
 
 Labels and references should only be used for
 (sub)sections, equations, figures, and movies (since DocOnce does not
@@ -3438,6 +3505,25 @@ By the way, here is an example on referencing Figure `fig:viz`_.
 Additional references to the sections `LaTeX Blocks of Mathematical Text`_ and `Macros (Newcommands)`_ are
 nice to demonstrate, as well as a reference to equations,
 say Equations (myeq1)-(myeq2).
+
+
+.. admonition:: References to equations must be in parentheses
+
+   LaTeX writers who are used to ``\eqref{}`` should observe that
+   there is only one type of reference syntax in DocOnce, ``ref``, without
+   backslash, and that references to an equation with label ``my:special:eq``
+   must feature parentheses and look like::
+   
+           ..., see (ref{my:special:eq}).
+   
+   .. Since any (`}) will be translated to \eqref{``_, also inside
+   
+   .. verbatim blocks, we need a hack to write Equation (my:eq) above:
+   
+   .. the make.sh script for manual.do.txt must translate \eq``} back to (ref{`_)!
+
+
+
 
 Hyperlinks to files or web addresses are handled as explained
 in the section `Inline Tagging`_.
@@ -3452,10 +3538,12 @@ technique, but DocOnce has a special option for this feature:
 information from ``../book.aux`` and replace all references (``ref``) by the
 corresponding number found in the ``../book.aux`` file. Sometimes one wants
 to use this feature for selected references. In that case, use ``refaux``
-instead of ``ref``. If there is a single ``refaux`` command in the DocOnce
+instead of ``ref``. If there one or more ``refaux`` commands in the DocOnce
 source, only ``refaux`` references will be replaced by numbers from the
 ``.aux`` file. Otherwise, all ``ref`` commands corresponding to labels in
-the ``.aux`` file will be replaced.
+the ``.aux`` file will be replaced. In any case, the
+``--replace_ref_by_latex_auxno=`` option is needed to specify one
+``.aux`` file.
 
 .. _manual:genrefs:
 
@@ -3930,8 +4018,11 @@ by a colon and a title of the exercise, problem, or project.
 Examples on Exercise Syntax
 ---------------------------
 
+Elements in an Exercise
+~~~~~~~~~~~~~~~~~~~~~~~
+
 The next line(s) may contain a label and specification of the
-name of the result file (if the answer to the exercise is to be handed
+name of the result file(s) (if the answer to the exercise is to be handed
 in) and a solution file. The DocOnce code looks like this::
 
         ===== Project: Determine the Distance to the Moon =====
@@ -3955,21 +4046,30 @@ directives ``!bans``, ``!eans``, ``!bsol``, ``!esol``, ``!bhint``, ``!ehint``, w
 all must appear on the beginning of a separate line (just as
 ``!bc`` and ``!ec``).
 
+The ``file=`` or ``files=`` command accepts a comma-separated list of filenames.
+Sometimes it is appropriate to skip the file extension and just give
+a filestem, as in ``file=earth2moon``.
+
+Solutions
+~~~~~~~~~
+
 The solution environment with ``!bsol`` and ``!esol`` allows inline
 solution as an alternative to the ``solution=...`` directive mentioned
 above (which requires that the solution is in a separate file). Comment
 lines are inserted so that the beginning and end of answers and
-solutions can be identified and removed if desired.
+solutions can be identified and removed if desired. It seems that
+DocOnce authors prefer ``!bsol`` and ``!esol`` over a separate solution file.
 
 
 .. admonition:: Avoid headings in solutions
 
    Headings in solutions in exercises will
-   appear in table of contents, but
+   appear in table of contents, but if
    solutions are left out of the document (using the
-   ``--without_solutions`` option), the table of contents will be wrong.
-   Therefore, *never use headings in solutions*, just use paragraph
-   headings (double underscores) if you need headings at all.
+   ``--without_solutions`` option), the table of contents will be wrong
+   and contain non-existing headings from the solution parts.
+   Therefore, *never use headings in solutions*, just use *paragraph
+   headings* (double underscores) if you feel the need for headings.
 
 
 
@@ -3980,11 +4080,18 @@ solutions can be identified and removed if desired.
    Numbered equations in solutions will influence the global numbering of
    equations in a document (unless exercises always come at the end of
    chapters). If you compile versions of the document with and without
-   solutions, the equation numbering may differ between such version and may
+   solutions, the equation numbering may differ between the versions and may
    cause confusion among readers.
 
 
 
+
+The command line options ``--without_answers`` and ``--without_solutions``
+turn off output of answers and solutions, respectively, except for
+examples.
+
+Example          (1)
+~~~~~~~~~~~~~~~~~~~~
 
 A full exercise set-up can be sketched as follows::
 
@@ -4029,26 +4136,32 @@ A full exercise set-up can be sketched as follows::
         !eremarks
         
         !bsol
-        Here goes a full solution of the whole exercise.
+        Here goes a full solution of the entire exercise, if solutions to
+        subexercises are not appropraite.
         !esol
         !ec
 
-A recommended rule for using the different "exercise" types goes as follows:
+Exercise versus Problem and Project
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Recommended rules for using the different "exercise" types goes as follows:
 
   * Exercises are smaller problems directly related to the present chapter
     (e.g., with references to the text).
 
   * Problems are sufficiently independent of the chapter's text
-    that they make sense on their own, separated from the rest of the docoment.
+    that they make sense on their own, separated from the rest of the document.
 
   * Projects are larger problems that also make sense on their own.
 
   * Examples are exercises, problems, or projects, but with full solutions
     not typeset with ``!bsol`` and ``!esol`` but as running text
 
-The command line options ``--without_answers`` and ``--without_solutions``
-turn off output of answers and solutions, respectively, except for
-examples.
+Authors may use ``Exercise`` everywhere or make use of the convention
+in the first three points.
+
+Modified Heading
+~~~~~~~~~~~~~~~~
 
 Sometimes one does not want the heading of an exercise, problem, project,
 or example to contain the keyword ``Exercise:``, ``Problem:``, ``Project:``,
@@ -4057,7 +4170,13 @@ or ``Example:``. By enclosing the keyword in braces, as in::
         ===== {Problem}: Find a solution to a problem =====
 
 the keyword is marked for being left out of the heading, resulting in
-the heading "Find a solution to a problem".
+the heading "Find a solution to a problem". In this case, there is
+no numbering of exercises, problems, projects, or examples, so
+``--section_numbering=on`` for numbering *all* sections in the document
+may be a desired option.
+
+Data Structure for all Exercises
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The various elements of exercises are collected in a special data
 structure (list of dictionaries) stored in a file ``.mydoc.exerinfo``,
@@ -4094,15 +4213,33 @@ works well in all formats (i.e., no double ``Problem Problem`` appears).
 Remark on Typesettng of Examples
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Examples are *not* typeset similarly to exercises unless one adds
-the command-line option ``--examples_as_exercises``. That is, without
-this option, any heading and starting with ``Example:`` makes DocOnce
-treat the forthcoming text as ordinary text without any interpretation
-of exercise-style instructions.
-With the command-line option ``--examples_as_exercises``,
-one can use the ``!bsubex`` and ``!bsol``
-commands to indicate a subproblem and a solution. In this way, the
-typesetting of the example looks like an exercise equipped with a solution.
+Examples are *not* typeset similarly to exercises unless one adds the
+command-line option ``--examples_as_exercises``. That is, without this
+option, any heading and starting with ``Example:`` makes DocOnce treat
+the forthcoming text as ordinary text without any interpretation of
+exercise-style instructions.  This is usually what you want.
+With the command-line option
+``--examples_as_exercises``, one can use the ``!bsubex`` and ``!bsol``
+commands to indicate a subproblem and a solution in an example.  In
+this way, the typesetting of the example looks like an exercise
+equipped with a solution.
+As for exercises, the content of the example runs from the heading
+until the next subsection.
+
+
+.. admonition:: Examples and exercises share the same counter
+
+   If you use the ``--examples_as_exercises``, any subsection starting with
+   ``Example:`` will get a number for the example, and this number corresponds
+   to a counter that is shared with Exercise, Problem, and Project.
+   This may work well if you look at Example, Exercise, Problem, and Project
+   as much of the same thing, basically Example is then an Exercise with
+   solution. However, the same numbering of examples and exercises
+   may look quite odd too, so be careful with the
+   ``--examples_as_exercises`` option.
+
+
+
 
 List of Exercises, Problems, and Projects
 -----------------------------------------
@@ -4125,6 +4262,17 @@ use to further tailor the appearance of exercises (given that one
 edits the ``.tex`` file, preferably by a script after each ``doconce format``
 command).
 
+There is also a command ``doconce latex_exercise_toc`` that makes a special
+table of contents of the exercises. It truncates too long exercise headings,
+but by inserting ``# Short title: Shorter title`` right after the heading,
+the ``Shorter title`` will be used as title. Usually, this option is used
+if the automatic truncation of the title of the exercise fails (truncation
+in the middle of a formula, for instance)::
+
+        Terminal> doconce latex_exercise_toc mydoc.do.txt "List of Exercises"
+
+Try it out and compare with other methods for listing the exercises.
+
 .. _manual:exercises:sol:no:
 
 Numbering of Extra Equations in Solutions
@@ -4134,7 +4282,8 @@ A potential problem arises if you produce two versions of your document,
 one with solutions and one without solutions (``--without_solutions``),
 and there are numbered equations in the solutions. Equations in the
 text of the document *after* these exercises sections might then be
-numbered differently. There are two ways out of this problem.
+numbered differently in the different versions you produce of the text.
+There are two ways out of this problem.
 
 Book
 ~~~~
@@ -4145,8 +4294,9 @@ Equations are numbered chapter-wise, and equations in solutions
 will not influence the numbering of equations before this exercise
 section. However, if some of the exercises contain numbered equations
 in the exercise text, numbered equations in solutions to previous exercises
-will influence the numbering of equations. Avoid numbered equations
-in exercise text.
+will influence the numbering of equations in forthcoming exercise texts.
+In such cases, either avoid numbered equations in a solution or in
+the exercise text.
 
 Use the tag command
 ~~~~~~~~~~~~~~~~~~~
@@ -4163,8 +4313,89 @@ Equations in solutions can then be given their own numbers (here, ``11.5``
 could be chapter 11, section 5). One can use a Mako variable to automatically
 assign appropriate numbers in the ``tag`` command.
 
-Extracting All Exercises in a Separate Document
------------------------------------------------
+.. _manual:exercises:solutions:typesetting:
+
+Typesetting of solutions to exercises
+-------------------------------------
+
+There is an option ``--exercise_solution=`` option for controling the
+typesetting of solutions. Two values are legal: ``paragraph`` means that
+the solution just gets a paragraph heading, while ``admon`` means that
+the solution is typeset within a notice admonition environment (``!bnotice``).
+
+Sometimes the standard admons are not so suitable for typesetting
+solutions because they may have a background color, or they may be too
+eye catching. Here is a trick for LaTeX output where we 1) change the
+admon environment in solutions from notice to question type, 2) change
+the parameters in the question admon so there is no catchy background
+color and also a thinner frame, 3) typeset code inside solution
+environment without any background color. These modifications can be
+done by editing the ``mydoc.tex`` file in the compilation script (if
+``mydoc`` is the name of the document).
+
+We can identify all begin and end of question admons in solutions
+because both are tagged with the title (``Solution``). Looking at the
+``mydoc.tex`` file, we can therefore accomplish change number 1 by the
+replacements::
+
+        doconce replace 'notice_mdfboxadmon}[Solution.]' \
+            'question_mdfboxadmon}[Solution.]' mydoc.tex
+        doconce replace 'end{notice_mdfboxadmon} % title: Solution.' \
+            'end{question_mdfboxadmon} % title: Solution.' mydoc.tex
+
+Change number 2 is done with a regular expression edit that replaces
+the complete definition of question admons::
+
+        doconce subst -s '% "question" admon.+?question_mdfboxmdframed\}' \
+            '% "question" admon
+        \colorlet{mdfbox_question_background}{gray!5}
+        \\newmdenv[        % edited for solution admons in exercises
+          skipabove=15pt,
+          skipbelow=15pt,
+          outerlinewidth=0,
+          backgroundcolor=white,
+          linecolor=black,
+          linewidth=1pt,       % frame thickness
+          frametitlebackgroundcolor=blue!5,
+          frametitlerule=true,
+          frametitlefont=\\normalfont\\bfseries,
+          shadow=false,        % frame shadow?
+          shadowsize=11pt,
+          leftmargin=0,
+          rightmargin=0,
+          roundcorner=5,
+          needspace=0pt,
+        ]{question_mdfboxmdframed}' mydoc.tex
+
+Change number 3 involves mapping ``pycod`` and ``pypro`` environments inside
+admons to ``pycod2`` and ``pypro2`` and define these environments by the
+simpler listing style ``greenblue``, which does not have any background
+color. Mapping of an environment to another variant inside admons
+is described in *LaTeX code Environments Inside Admonitions* in
+the section ` Admonitions          (1) ``_. For this purpose one employs the ``--latex_admon_envir_map=` option.
+
+Here is a possible command (that employs a blue background for
+all boxes, except ``pypro`` that gets a frame to indicate "program" and
+``sys`` and ``dat`` that get a completely different typesetting)::
+
+        doconce format pdflatex mydoc \
+          "--latex_code_style=default:lst[style=blue1_bluegreen]@
+          pypro:lst[style=blue1bar_bluegreen]@
+          pypro2:lst[style=greenblue]@
+          pycod2:lst[style=greenblue]@
+          dat:lst[style=gray]@
+          sys:vrb[frame=lines,label=\\fbox{{\tiny Terminal}},
+          framesep=2.5mm,framerule=0.7pt,fontsize=\fontsize{9pt}{9pt}]" \
+          --exercise_solution=admon --latex_admon_envir_map=2
+
+(Note that we had to split the ``--latex_code_style=`` option over
+several lines - everything should be on one line in the compilation script!)
+
+The current example shows how we can tailor DocOnce output to a level
+far beyond what DocOnce itself can output.
+
+Extracting Selected Exercises in a Separate Document
+----------------------------------------------------
 
 The command::
 
@@ -4173,23 +4404,37 @@ The command::
 extracts all exercises in ``mydoc.do.txt`` with keywords ``key1`` or ``key2``
 in a separate document ``mydoc_exer.do.txt``. For example, this feature can
 be used to extract all exercises suitable for being published as
-IPython/Jupyter notebooks (and perhaps automatically graded by "`nbgrader`" "https://github.com/jupyter/nbgrader"). Just attach the keyword ``ipynb`` to all
+IPython/Jupyter notebooks (and perhaps automatically graded by `nbgrader <https://github.com/jupyter/nbgrader>`__). Just attach the keyword ``ipynb`` to all
 exercises suitable for the IPython/Jupyter notebook and run the command
 with ``--filter=ipynb``. Without ``--filter=``, the ``extract_exercises`` utility
 extracts all exercises such that one can publish this document separately,
 with or without solutions and/or short answers.
-By "exercise" we here mean all exerices, problems,
+By "exercise" we here mean all exercises, problems,
 and projects.
 
+The numbering of the exercises in the new document follows the numbering
+in the original document [#exer-numbering]_, but you must use the
+``--exercise_numbering=chapter`` option in addition if
+you want a chapter-based numbering when extracting exercises from a book.
+
+It is also possible to extract examples along with exercises: just add
+``--examples_as_exercises`` (to extract the examples only, equip them with
+a unique keyword that you can use in the ``--filter=`` option).
+
+.. [#exer-numbering] If you want a new natural numbering of the extracted
+   exercises only, you must go into the DocOnce source file with the
+   extracted exercises and remove the comment line that contains the
+   ``labels2numbers`` dictionary.
+
 **Note:**
-Instead of having all filtered exercises in one document, yoy
+Instead of having all filtered exercises in one document, you
 may (especially for notebooks) want stand-alone documents for each
 exercise, see the next section.
 
 .. _exercises:standalone:
 
-Extracting All Exercises as Stand-Alone Documents
--------------------------------------------------
+Extracting Exercises as Stand-Alone Documents
+---------------------------------------------
 
 It is sometimes convenient to publish exercises from a larger document
 as *individual documents*.
@@ -4202,7 +4447,7 @@ attractive to give the students ``.tex`` with the exercise text such that
 the students can fill in the answers and extend the text to a report.
 Or one may distribute the exercises as IPython/Jupyter Notebook files
 and let the students fill in answers in the notebooks. This approach
-can be combined with "`nbgrader`" "https://github.com/jupyter/nbgrader"
+can be combined with `nbgrader <https://github.com/jupyter/nbgrader>`__
 for automatic grading.
 
 The zip archive also contains a file ``index.do.txt`` with a list of all
@@ -4217,7 +4462,7 @@ Unzipping the archive packs out the files in a subdirectory
 ``standalone_exercises``. For figure and movie references to work one
 needs the ``--figure_prefix=../`` and ``--movie_prefix=../`` options.
 If the exercise files are distributed to students, make sure figure
-files are also available (check the compiled exercises).
+files are also available (check by compiling the exercises!).
 
 
 .. admonition:: References in stand-alone exercises may not work
@@ -4255,8 +4500,8 @@ appear as unfolded sections - one must click to open the text::
 
         ===== Exercise: Compute integrals =====
         label{doconce:manual:exercise:ex}
-        file=integrals.py
-        keywords=integrals
+        files=integrals.py, integrals.pdf
+        keywords=1+1; integrals; SymPy
         
         Use the most appropriate tools to answer the various subexercises.
         
@@ -4330,7 +4575,7 @@ appear as unfolded sections - one must click to open the text::
         Cw: It cannot be computed.
         E: That would be correct if computed means ``calculated as
         a closed-form formula by hand'', but the integral
-        $\int_a^b e^{-t^2}dt$? can be easily computed numerical
+        $\int_a^b e^{-t^2}dt$ can be easily computed numerical
         methods.
         
         Cr: It equals
@@ -4348,7 +4593,8 @@ appear as unfolded sections - one must click to open the text::
         E: This is correct, as proved by SymPy:
         
         !bc pyshell
-        >>> F = sp.integrate(sp.exp(-x**4), x)
+        >>> import sympy as sym
+        >>> F = sym.integrate(sym.exp(-x**4), x)
         >>> F
         gamma(1/4)*lowergamma(1/4, x**4)/(16*gamma(5/4))
         !ec
@@ -4377,7 +4623,7 @@ appear as unfolded sections - one must click to open the text::
 Exercise 1: Compute integrals
 -----------------------------
 
-.. keywords = integrals
+.. keywords = 1
 
 Use the most appropriate tools to answer the various subexercises.
 
@@ -4487,7 +4733,7 @@ for definition).
 
 
 
-Filename: ``integrals.py``.
+Filenames: ``integrals.py``, ``integrals.pdf``.
 
 .. Closing remarks for this Exercise
 
@@ -4575,6 +4821,8 @@ in command-line arguments for the ``--latex_code_style=`` option,
 the ``.ptex2tex.cfg`` configuration file for ``ptex2tex``, and in
 the ``sphinx code-blocks`` comments for Sphinx, see below.
 
+idx {``-t`` code envir postfix}
+
 Executable and Non-Executable Code
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -4585,6 +4833,16 @@ with a postfix ``-t`` indicates that the code is not to be executed, only
 displayed. For example, ``!bc pycod-t`` is a Python snippet not intended
 for execution. All other formats than the notebook formats ignore the
 ``-t`` postfix.
+
+idx {``-h`` code envir postfix}
+
+Hiding code blocks in HTML
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Code blocks in HTML can be visible or not by clicking on an associated
+button **Show/hide code**. The behavior is triggered by a postfix ``-h`` to
+the code environment, e.g., ``!bc pycod-h`` or ``!bc pro-h``.
+The ``-h`` postfix has no impact on other output formats.
 
 Customizing Code Environments Types for Sphinx
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -4703,7 +4961,7 @@ example above, we copy code from the line matching ``subroutine test``
 matching ``C END1`` (C followed by 5 blanks and then the text END1). The
 final line with the "to" text is not included in the verbatim block.
 
-One can also specify the code environment explictly rather than relying
+One can also specify the code environment explicitly rather than relying
 on the file extension::
 
         @@@CODE somefile.py envir=X fromto: def myfunc@def yourfunc
@@ -4795,7 +5053,7 @@ Remark for those familiar with the ``listings`` package in LaTeX: the
 specified through exact line numbers. The ``@@@CODE`` directive
 above works with regular expressions which are much less sensitive
 to edits of the source code file than the line numbers.
-Moreover, copy of code from file works in Dococe across formats
+Moreover, copy of code from file works in DocOnce across formats
 (HTML, Sphinx, Markdown, etc.).
 
 The ``--code_prefix=text`` option adds a path ``text`` to the filename specified
@@ -4811,6 +5069,20 @@ will be included. If source files have a header with author, email, etc.,
 one can remove this header by the option ``'--code_skip_until=# ---'``.
 The lines up to and including (the first) ``# ---`` will then be excluded.
 
+Removing indentation in copied code
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+In general, it is not recommended to have a code block where all lines
+are indented, because in some output formats the indentation is respected
+(e.g., LaTeX) while others ignore it (e.g., Sphinx). Therefore, at least
+one line of the code should start in column 1.
+
+Sometimes you want to copy a part of a function where all code is indented.
+Then you also want to remove the indentation. This is enabled by
+``@@@CODE-X``, where ``X`` is the number of blanks in the indentation to be
+removed. For example, ``@@@CODE-4`` will copy the code and remove the first
+4 characters from each line.
+
 .. !split
 
 .. _mathtext:
@@ -4825,10 +5097,21 @@ line and followed by a newline::
 
         !bt
         \begin{align}
-        {\partial u\over\partial t} &= \nabla^2 u + f, label{myeq1}\\
-        {\partial v\over\partial t} &= \nabla\cdot(q(u)\nabla v) + g. label{myeq2}
+        {\partial u\over\partial t} &= \nabla^2 u + f,
+        label{myeq1}\\
+        {\partial v\over\partial t} &= \nabla\cdot(q(u)\nabla v) + g.
+        label{myeq2}
         \end{align}
         !et
+
+Here is the result::
+
+        \begin{align}
+        {\partial u\over\partial t} &= \nabla^2 u + f,
+        label{myeq1}\\
+        {\partial v\over\partial t} &= \nabla\cdot(q(u)\nabla v) + g.
+        label{myeq2}
+        \end{align}
 
 Support of LaTeX Math in Various Output Formats
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -4864,12 +5147,24 @@ Going from DocOnce to MS Word is most easily done by outputting in the
 to MS Word. Note that only a subset of LaTeX will be translated
 correctly, and mathematics is notoriously difficult and unpredicatble.
 
-ePub
-~~~~
+ePub and Mobi
+~~~~~~~~~~~~~
 
-Conversion to ePub format can go via HTML and the `Calibre <http://calibre-ebook.com/>`__ tools. However, simple PDF and HTML with
-mathematics has not been well converted to ePub by Calibre (PDF
+Conversion to the ePub and Mobi formats, popular for reading on Kindle
+devices, can go via HTML and the `Calibre <http://calibre-ebook.com/>`__ tools. On Debian/GNU Linux, install
+``sudo apt-get install calibre``, and run (e.g.)::
+
+        Terminal> ebook-convert mydoc.html mydoc.epub
+        Terminal> ebook-convert mydoc.html mydoc.mobi
+        Terminal> ebook-convert mydoc.pdf  mydoc.epub
+        Terminal> calibre mydoc.epub  # view ebook
+
+Unfortunately, it seems that HTML and PDF documents with
+mathematics cannot be converted to ePub by Calibre (PDF
 looks strange, MathJax is not used to render formulas in HTML).
+For documents with mathematics, ``ebook-convert`` is a fine tool, but
+blocks of computer code may need reformatting in terms of shorter lines.
+
 Pandoc is another program that can generate ePub (not tested).  The
 ePub3 format supports mathematics via MathML.  Some dicussions of this
 topic appear in `<http://tex.stackexchange.com/questions/1551/use-latex-to-produce-epub>`_. The
@@ -4877,6 +5172,11 @@ topic appear in `<http://tex.stackexchange.com/questions/1551/use-latex-to-produ
 to XML and XHTML and can be a good starting point for further
 conversion to ePub, but the plain ``latexml`` fails miserably on LaTeX
 documents generated from DocOnce (the present manual to be precise).
+
+Sphinx is seemingly good support for compiling the document to
+the ePub and MOBI formats, but this author has not yet tried it out.
+One should definitely test Sphinx along with ``ebookmaker.py`` (see next
+paragraph) if the ePub or MOBI is a requested format.
 
 What has been successfully used to convert DocOnce documents with
 mathematics and code to ePub is
@@ -4926,7 +5226,10 @@ goes as follows::
         }
 
 Just edit this file, save it as ``mydoc.json`` and run
-``epubmaker.py mydoc.json`` to produce ``mydoc.epub``.
+``python3 /some/path/to/epubmaker.py mydoc.json`` to produce ``mydoc.epub``.
+
+If you want to read your DocOnce document on Kindle, sending the PDF
+file to the email address for the device seems to be a satisfactory option.
 
 Apple iBook Format
 ~~~~~~~~~~~~~~~~~~
@@ -4940,7 +5243,7 @@ is undocumented and must be manipulated and filled with the contents
 of a DocOnce document, e.g., by first translating DocOnce to HTML,
 and then using BeautifulSoup to get an XHTML version of the HTML
 that can act as a starting point for filling the XML file for an
-iBook. See also other "ideas" "http://christian-fries.de/blog/files/2012-10-iBooks-Author-LaTeX.html".
+iBook. See also other `ideas <http://christian-fries.de/blog/files/2012-10-iBooks-Author-LaTeX.html>`__.
 
 Dealing with Mathematics in Formats without LaTeX Math Support
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -5023,8 +5326,11 @@ in the running text. Here is an example::
 
 
 
-The newcommands must be defined by the standard LaTeX command
-``newcommand{name}{definition}`` in a separate file with name
+The newcommands must be defined by the standard LaTeX command::
+
+        \newcommand{name}{definition}
+
+in a separate file with name
 ``newcommands*.tex``. Use of ``\def`` is ignored. Each newcommand
 definition *must* appear on a single line.
 
@@ -5048,24 +5354,29 @@ Writing Guidelines (Especially for LaTeX Users!)
 
 LaTeX writers often have their own writing habits with use of their
 own favorite LaTeX packages. DocOnce is a much simpler format and
-corresponds to writing in quite plain LaTeX.
-Any LaTeX syntax is accepted when DocOnce translates the text to
-LaTeX, but if output in the ``sphinx``, ``pandoc``, ``mwiki``, ``html``, or
-``ipynb`` formats is also important, one should follow the rules below.
+corresponds to writing in quite plain LaTeX and making the ascii
+text look nice (pay much attention to white spaec!).
+
+Any LaTeX syntax in mathematical formulas is accepted when DocOnce
+translates the text to LaTeX, but if output in the ``sphinx``, ``pandoc``,
+``mwiki``, ``html``, or ``ipynb`` formats is also important, one should
+follow the rules below.
 
  * AMS LaTeX mathematics is supported, also for the ``html``, ``sphinx``,
    and ``ipynb`` formats.
 
- * Only five equation environments can be used: ``\[ ... \]``,
-   ``equation*``, ``equation``, ``align*``, and ``align``.
-   (DocOnce performs extensions to ``sphinx``, ``ipynb``,
+ * If you want LaTeX math blocks to work with ``latex``, ``html``, ``sphinx``,
+   ``markdown``, and ``ipynb``, it is recommended to use only
+   the following equation environments: ``\[ ... \]``,
+   ``equation*``, ``equation``, ``align*``, ``align``. ``alignat*``, ``alignat``.
+   Other environments, such as ``split``, ``multiline``, ``gather`` are
+   supported in modern MathJax in HTML and Sphinx, but may face
+   rendering problems (to a larger extent than ``equation`` and ``align``).
+   DocOnce performs extensions to ``sphinx``, ``ipynb``,
    and other formats such that
-   labels in ``align`` environments work well.)
-   This may feel restrictive to LaTeX writers who are used to
-   ``split``, ``aligned``, ``alignat``, and other environments (rewrite to
-   ``align`` and use a number for each equation, or use ``\nonumber\\``
-   to end intermediate calculations on multiple lines and use a label
-   in the last, final result).
+   labels in ``align`` and ``alignat`` environments work well.
+   If you face problems with fancy LaTeX equation environments in
+   web formats, try rewriting with plain ``align``, ``nonumber``, etc.
 
  * Do not use comments inside equations.
 
@@ -5080,6 +5391,11 @@ LaTeX, but if output in the ``sphinx``, ``pandoc``, ``mwiki``, ``html``, or
    MediaWiki (``mwiki``) does not support references to equations.
 
  * Spaces are not allowed in labels.
+
+ * There is just one ``ref`` command (no ``\eqref`` for equations) and references to
+   equations must use parentheses. Never use the tilde `` |nbsp| `` (non-breaking
+   space) character before references to figures, sections, etc., but
+   tilde is allowed for references to equations.
 
  * Never use ``\pageref`` as pages are not a concept in web documents
    (there is only a ``ref`` command in DocOnce and it refers to labels).
@@ -5115,7 +5431,8 @@ LaTeX, but if output in the ``sphinx``, ``pandoc``, ``mwiki``, ``html``, or
  * Use ``idx`` for index entries, but put the definitions between paragraphs,
    not inside them (required by Sphinx).
 
- * Use the ``bm`` package and the ``\bm`` command for boldface in mathematics.
+ * Use the ``\bm`` command (from the ``bm`` package, always included by DocOnce)
+   for boldface in mathematics.
 
  * Make sure all ordinary text starts in column 1 on each line. Equations
    can be indented. The ``\begin{}`` and ``\end{}`` directives should start
@@ -5123,16 +5440,17 @@ LaTeX, but if output in the ``sphinx``, ``pandoc``, ``mwiki``, ``html``, or
 
  * If you depend on various LaTeX environments for your writings, you have
    to give up these, or implement *user-defined environments* in DocOnce.
-   For instance, examples are normally typeset as subsections in DocOnce.
-   Learn about the exercise support in DocOnce to typeset exercises, problems,
-   and projects.
+   For instance, examples are normally typeset as subsections in DocOnce,
+   but can also utilize a user-defined example environment.
+   Learn about the exercise support in DocOnce for typesetting
+   exercises, problems, and projects.
 
  * Learn about the preprocessors Preprocess and Mako - these are smart
    tools for, e.g., commenting out/in large portions of text and creating
    macros.
 
- * Use *generalized referenes* with for referring to companion documents
-   that may later be put together in a book.
+ * Use *generalized referenes* when referring to companion documents
+   that may later become part of this document (or migrated out of this document).
 
  * Follow `recommendations for DocOnce books <https://github.com/hplgit/setup4book-doconce>`__ if you plan to write a book.
 
@@ -5171,7 +5489,8 @@ LaTeX, but if output in the ``sphinx``, ``pandoc``, ``mwiki``, ``html``, or
    a lot of manual edits and adjustments.
    
    For examples, figure environments
-   can be translated by ``doconce latex2doconce`` only if the label is inside
+   can be translated by the program
+   ``doconce latex2doconce`` only if the label is inside
    the caption and the figure is typeset like::
    
            \begin{figure}
@@ -5248,6 +5567,8 @@ to select the typesetting. With Mako we can write::
         % endif
 
 .. !split
+
+.. _manual:admon:
 
 Admonitions          (1)
 ------------------------
@@ -5564,7 +5885,7 @@ The convention for this type of examples is to have a title,
 and the title line
 may feature ``label=xxx``, where we can use ``xxx`` as a label for the
 example.
-The example environment above is in the ``${FORMAT}`` output format
+The example environment above is in the present output format
 typeset like this:
 
 .. _ex:math:1p1:
@@ -5611,7 +5932,7 @@ environment in LaTeX. No initialization is needed for HTML.
 The other keys are the names of the environments. For each environment,
 we use a function to format the code for a specific output format.
 The ``do`` key is a default DocOnce formatting, expressed in
-DocOnce syntax and applied if the output format is not present amont
+DocOnce syntax and applied if the output format is not present among
 the other keys. The LaTeX output is here defined by the function
 ``example``::
 
@@ -5632,6 +5953,10 @@ the other keys. The LaTeX output is here defined by the function
             return s
         
         def get_label(titleline):
+            """
+            Extract label from title line in begin environment.
+            Return label and title (without label).
+            """
             label = ''
             if 'label=' in titleline:
                 pattern = r'label=([^\s]+)'
@@ -5708,8 +6033,18 @@ To summarize, the *example* environment together with the ``refex`` Mako
 function allows you to work with native LaTeX example environments, while
 there is a neat alternative solution for all other formats.
 
+
+.. admonition:: Enumerated environments
+
+   It is also possible to make enumerated environments such that their `ref`s use numbers
+   instead of section headings in HTML format (just like Figures do). This mimics LaTeX
+   behaviour on theorem-style environments. See the example in `DocOnce repository <https://github.com/hplgit/doconce/blob/master/doc/src/userdef_envirs/enumerated_envs>`__.
+
+
+
+
 You may take a look at a complete `userdef_environments.py <https://github.com/hplgit/doconce/blob/master/doc/src/manual/userdef_environments.py>`__
-file to see this example environment and another *highligh* environment
+file to see this example environment and another *highlight* environment
 where we define blue boxes in LaTeX and HTML and rely on a standard
 notice admon for all other formats. The highlight environment is
 written like::
@@ -5722,7 +6057,7 @@ written like::
         !et
         !eu-highlight
 
-and typeset (in ``${FORMAT}``) as
+and typeset as
 
 
 .. admonition:: Highlight box
@@ -5763,6 +6098,8 @@ in particular the following one (with a caption),
 
 appears at the end of the document
 `Demonstration of DocOnce support for LaTeX code block environments <http://hplgit.github.io/doconce/doc/pub/latexcode/demo.html>`__.
+
+Other examples are available in the `DocOnce repository <https://github.com/hplgit/doconce/blob/master/doc/src/userdef_envirs>`__.
 
 Bibliography (References)
 =========================
@@ -6013,7 +6350,7 @@ formats. Below is an example::
 A variable ``DEVICE`` is also defined. It equals ``screen`` by default,
 but the command-line argument ``--device=paper`` can set ``DEVICE`` to
 ``paper`` (or another value). Testing on ``DEVICE`` inside the document
-makes it possible to test if the output is on paper media, a sreen,
+makes it possible to test if the output is on paper media, a screen,
 or a particular device.
 
 Other user-defined variables for the preprocessor can be set at
@@ -6130,7 +6467,7 @@ the ``doconce split_html`` fixes this problem. Note, however, that
 running ``doconce split_html`` leads to another equation numbering
 than in the original HTML document. In the latter, we use AMS
 equation numbering, which means that the standard LaTeX conventions
-are followed, while in the splitted document only the subset of
+are followed, while in the split document only the subset of
 equations with labels are given numbers.
 
 The HTML documents have by default very simple navigation buttons for
@@ -6181,11 +6518,19 @@ Writing Slides
 ==============
 
 It is a potentially fast procedure to make slides from large amounts
-of DocOnce text, in particular for condensing running material for
-lectures or just providing the slide set as an overview or study
+of DocOnce text, in particular for condensing material for
+lectures or for providing the slide set as an overview or study
 guide.  The slides can either be ordinary, separate slides - or just a
 document with much briefer text and emphasis on bullet lists, figures,
-mathematical formulas, admonitions, and little text.
+mathematical formulas, admonitions, etc.
+
+.. NOTE: (*@\pause@*) cannot be written as verbatim text because the two
+
+.. * makes this look like emphasize...can only appear in code blocks but
+
+.. will then be replaced by nothing in all formats except latex... See
+
+.. list below for how to describe the command with pre- and postfix.
 
 Points to consider (just sketches...):
 
@@ -6199,7 +6544,7 @@ Points to consider (just sketches...):
  * Use ``--keep_pygments_html_bg`` to avoid big changes in background
    color for code
 
- * ``|\pause|`` command for pop-up in Beamer slides (ignored in other formats).
+ * pause command for pop-up in Beamer slides (ignored in other formats).
 
  * Can use PowerPoint or Google Presenter to design a slide and then
    save as image (GP directly, PP via Save as Picture or
@@ -6217,6 +6562,7 @@ Points to consider (just sketches...):
    slide headings. Remember ``!split`` before each slide (subsection).
    A comment ``# Short title: title`` after a section is interpreted
    in ``latex`` and ``pdflatex`` output as a short title for the section.
+   (Short titles for sections in ordinary text files are not supported.)
 
 .. !split
 
@@ -6228,7 +6574,7 @@ Slide Types
 
 DocOnce can generate two types of slides: HTML5+CSS3 type of
 slides to be presented through a web browser, and classical
-LaTeX Beamer slides. A `comprehensive demo <http://hplgit.github.io/doconce/doc/pub/slides/demo/index.html>`__ shows the range of possibile
+LaTeX Beamer slides. A `comprehensive demo <http://hplgit.github.io/doconce/doc/pub/slides/demo/index.html>`__ shows the range of possible
 layouts.
 
 The following specific types of output is supported:
@@ -6276,7 +6622,8 @@ slide sets:
  * Use the ``pop`` environment to pop up list items or blocks
    one by one.
 
- * You can use ``|\pause|`` inside code or math blocks to pop up
+ * You can use ``\pause`` prefixed by ``(*@`` and postfixed by ``@*)``
+   inside code or math blocks to pop up
    code lines or formulas in Beamer slides (the pause command is
    simply ignored in other formats).
 
@@ -6520,7 +6867,7 @@ relevant HTML formats).
 Instead of inserting special code in the DocOnce document, one can
 alternatively script editing of the output from DocOnce. That is,
 we develop a Python or Bash script that runs the translation of
-a DocOnce document to a ready docoment in another format. Inside this
+a DocOnce document to a ready document in another format. Inside this
 script, we may edit and fine-tune the output from DocOnce.
 
 .. _gitignore:
@@ -6529,9 +6876,24 @@ Git ``.gitignore`` File
 -----------------------
 
 For DocOnce repositories using the Git version control system, the
-follwing ``.gitignore`` file is useful::
+following ``.gitignore`` file is useful::
 
         syntax: glob
+        # doconce files:
+        *.rst
+        *.ipynb
+        *.gwiki
+        *.cwiki
+        *.mwiki
+        *.pdf
+        *.tex
+        automake_sphinx.py
+        .*_html_file_collection
+        .*.exerinfo
+        .*.copyright
+        sphinx-rootdir
+        Trash
+        papers.bib
         # compiled files:
         *.o
         *.so
@@ -6570,12 +6932,6 @@ follwing ``.gitignore`` file is useful::
         .idea
         __pycache__
         _minted-*
-        # doconce:
-        .*_html_file_collection
-        .*.exerinfo
-        .*.copyright
-        sphinx-rootdir
-        Trash
 
 .. _emacs:doconce:
 
@@ -6803,7 +7159,7 @@ to issue a simple command::
 to add a symbol and its definition to a nomenclature. The
 command ``\printglossary`` inserts the nomenclature table in the document.
 
-We can easily create someting similar in DocOnce with the aid of Mako.
+We can easily create something similar in DocOnce with the aid of Mako.
 Here are the basic ideas:
 
  * Collect the nomenclature definitions in a table in a file ``.nomenclature.do.txt``.
@@ -7038,7 +7394,7 @@ the figure.
 .. note::
    A corresponding solution
    for Sphinx will not work because inline figures in Sphinx has
-   a syntax with pipe symbols ('|') that interfer with the
+   a syntax with pipe symbols ('|') that interfere with the
    column separator in tables in DocOnce. Returning the HTML
    code in case of Sphinx will just display that HTML code
    in the cells, not the rendered HTML code. A solution that
@@ -7114,7 +7470,7 @@ solution here.
 
 .. admonition:: Tip
 
-   A pure Python function Mako is easiest to develop in a seperate
+   A pure Python function Mako is easiest to develop in a separate
    Python program file because Python has better error messages
    than Mako. Also, Python has debugging facilities that make the
    development of the code much more efficient than writing in Mako.
@@ -7407,7 +7763,7 @@ problematic area and debug that small piece of text. DocOnce does a
 series of transformations of the text. The effect of each of these
 transformation steps are dumped to a logfile, named
 ``_doconce_debugging.log``, if the to ``doconce format`` after the filename
-is ``debug``. The logfile is inteded for the developers of DocOnce, but
+is ``debug``. The logfile is intended for the developers of DocOnce, but
 may still give some idea of what is wrong.  The section "Basic Parsing
 Ideas" explains how the DocOnce text is transformed into a specific
 format, and you need to know these steps to make use of the logfile.
@@ -7558,6 +7914,42 @@ A handy feature of the generated ``make.py`` script is that it
 inserts checks for successful runs of the many ``doconce`` commands,
 and if something goes wrong, the script aborts.
 
+.. _do2any:spellcheck:
+
+Spell checking
+--------------
+
+Despite not being a part of compiling DocOnce to some format, spell checking
+is often the first task done in a ``make.sh`` or ``make.py`` file. DocOnce
+comes with a convenient support for spell checking, ``doconce spellcheck``, where
+all code and mathematics are stripped from the document, as well as all inline
+verbatim expressions, comments, etc. Then the program ``ispell`` is run on
+the stripped document, and a list of misspellings is reported.
+
+Any DocOnce document has its own set of "legal words" (approved by the
+authors) in the file ``.dict4spell.txt``. When ``doconce spellcheck`` reports
+new misspellings, some are corrected and some are added to ``.dict4spell.txt``.
+The spell checker applies an American dictionary and the user's custom
+dictionary in ``.dict4spell.txt``.
+
+The work flow is simple:
+
+ 1. Run ``doconce spellcheck -d .dict4spell.txt *.do.txt``
+
+ 2. Examine ``misspellings.txt |nbsp| `` for misspellings and make corrections in
+    the source files.
+
+ 3. Rerun ``doconce spellcheck`` and repeat the procedure.
+
+ 4. When all words in ``misspellings.txt |nbsp| `` are acceptable, add these to
+    the current custom dictionary by ``cp new_dictionary.txt~ .dict4spell.txt``.
+
+Run ``doconce spellcheck`` without any arguments to get more description of
+what kind of files that are produced. For example, the text in ``mydoc.do.txt``,
+stripped for math, code, and other special constructions, is available
+in ``tmp_stripped_mydoc.do.txt`` and can be copied into (e.g.) Microsoft Word
+for grammar check.
+
 .. _do2any:pre:
 
 Preprocessing
@@ -7609,6 +8001,9 @@ the result of running ``mako`` is available in
 ``tmp_mako__mydoc.do.txt``. By examining these files one can see exactly
 what the preprocessors have done.
 
+The command-line arguments ``--no_preprocess`` and ``--no_mako`` turn off
+running ``preprocess`` and ``mako``, respectively.
+
 Variable Substition with Preprocessors
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -7630,10 +8025,8 @@ must be ``MYDIR``, not ``${MYDIR}`` as with Mako.
 Removal of Inline Comments
 --------------------------
 
-The command-line arguments ``--no_preprocess`` and ``--no_mako`` turn off
-running ``preprocess`` and ``mako``, respectively.
-
-Inline comments in the text are removed from the output by::
+Inline comments (inside square brackets)
+in the text are removed from the output by::
 
         Terminal> doconce format latex mydoc --skip_inline_comments
 
@@ -7720,8 +8113,15 @@ Other useful options are
 
  * ``--short_title=X`` sets a short title ``X`` for the document.
 
+ * ``--toc_depth=X``: controls the depth of the table of contents
+   in documents. Default value of ``X`` is 3, meaning chapters,
+   sections, and subsections. ``X`` as 0 gives the table of contents as a
+   nested list in Bootstrap styles.
+
 Many more options, depending on the output format, are listed in the
-following sections.
+following sections. A list of all options is otbained by running
+``doconce format --help`` (or preferably
+``doconce format --help | less`` since the output is extensive).
 
 .. _do2any:html:
 
@@ -7855,9 +8255,9 @@ Filenames
 
 An HTML version of a DocOnce document is often made in different styles,
 calling for a need to rename the HTML output file. This is conveniently
-done by the ``--html_output=basename`` option, where ``basename`` is the
+done by the ``--html_output=mydoc`` option, where ``mydoc`` is the
 filestem of the associated HTML files. The
-``.basename_html_file_collection`` file lists all the needed files
+``.mydoc_html_file_collection`` file lists all the needed files
 for the HTML document. Here is an example on making three versions of
 the HTML document: ``mydoc_bloodish.html``, ``mydoc_solarized``, and
 ``mydoc_vagrant``::
@@ -7895,7 +8295,9 @@ The type of URL is set with the ``--html_raw_github_url=...`` option:
 Other HTML options
 ------------------
 
-Options for Bootstrap styles:
+The Bootstrap family of styles have become very popular since they
+provide responsive pages for phones and small tablets.
+There are several specific options for Bootstrap styles:
 
  * ``--html_code_style=on,off,inherit,transparent``: control the style of
    inline verbatim code ``code`` tags. With ``off``, ``inherit``, or ``transparent``
@@ -7932,11 +8334,6 @@ Other options:
    by comma and valid names are ``email``, ``facebook``, ``google+``,
    ``linkedin``, ``twitter``, and ``print``. The URL ``http://...`` must be
    the URL where the document is published.
-
- * ``--toc_depth=X``: controls the depth of the table of contents
-   in documents. Default value of ``X`` is 3, meaning chapters,
-   sections, and subsections. ``X`` as 0 gives the table of contents as a
-   nested list in Bootstrap styles.
 
  * ``--html_toc_indent=X``: indent sections/subsections ``X`` spaces in the table
    of contents.
@@ -8068,6 +8465,8 @@ and produce very nice-looking books.  There is support for LaTeX
 mathematics as in WordPress blog posts, meaning that one cannot refer
 to equations.
 
+[[[
+
 .. _do2any:pandoc:
 
 Pandoc and Markdown
@@ -8123,7 +8522,7 @@ The HTML output from
 mathematics, and for this purpose one should use ``doconce md2html``::
 
         Terminal> doconce format pandoc mydoc
-        Terminal> doconce m2html mydoc
+        Terminal> doconce md2html mydoc
 
 The result ``mydoc.html`` can be viewed in a browser.
 
@@ -8276,7 +8675,13 @@ using the ``ptex2tex`` program.
 
 Direct translation is specified by the ``--latex_code_style=`` command-line
 option. A separate document, `Demonstration of DocOnce support for LaTeX code block environments <http://hplgit.github.io/doconce/doc/pub/latexcode/demo.html>`__, describes how this option is used and the demonstrates
-many possibilities that are available.
+many possibilities that are available. One popular choice is::
+
+        default:lst[style=blue1_bluegreen]@dat:lst[style=gray]@sys:vrb
+
+This value gives syntax-highlighted blue-green code on a blue
+background and sets data files with gray background.
+
 The ``--latex_code_style=`` option makes the use of ``ptex2tex`` or
 ``doconce ptex2tex`` redundant.
 
@@ -8385,7 +8790,7 @@ Command-line options
 There are many additional options (run ``doconce format --help`` and
 look for options starting with ``--latex`` to get a more verbose description):
 
- * ``--latex_code_style=lst,vrb,pyg``
+ * ``--latex_code_style=lst,vrb,pyg,any``
 
  * ``--latex_font=helvetica,palatino``
 
@@ -8407,7 +8812,7 @@ look for options starting with ``--latex`` to get a more verbose description):
 
  * ``--latex_fancy_header`` (chapter/section headings at top of pages, style depends on value of ``--latex_section_headings``)
 
- * ``--latex_section_headings=std,blue,strongblue,gray,gray-wide`` (standard LaTeX, blue headings, strong blue headings, white in gray box, white in gray box that fills the page width)
+ * ``--latex_section_headings=std,blue,bookblue,strongblue,gray,gray-wide`` (standard LaTeX, blue headings, blue headings for books, strong blue headings, white in gray box, white in gray box that fills the page width)
 
  * ``--latex_table_format=quote, center, footnotesize, tiny`` (environment around tables)
 
@@ -8482,6 +8887,8 @@ for verbatim type setting:
  * ``pyg`` for the Pygments style (``mintex`` LaTeX package)
 
  * ``lst`` for the Listings styles (``listingsutf8`` LaTeX package)
+
+ * ``any`` for any environment named ``any`` from any package
 
 A separate `demo <http://hplgit.github.io/doconce/doc/pub/latexcode/demo.html>`__ explains
 the many possible settings of ``X``. Popular choices are minimalistic
@@ -8672,9 +9079,11 @@ From PDF to e-book formats
 
 PDF (as generated from LaTeX above) can be read on most devices today.
 However, for Kindle and other devices specialized for e-books you
-need to convert to their format. The `Calibre <http://calibre-ebook.com/>`__
+need to convert to ePub or MOBI. The `Calibre <http://calibre-ebook.com/>`__
 program can produce epub, mobi, and other e-book formats from PDF,
-see a `description <http://www.dedoimedo.com/computers/latex-lyx-e-books.html>`__.
+see a `description <http://www.dedoimedo.com/computers/latex-lyx-e-books.html>`__. Unfortunately, Calibre cannot deal satisfactory with LaTeX math so
+the usefulness for DocOnce writers is limited.
+See the section `LaTeX Blocks of Mathematical Text`_ for more information on how to generate ePub.
 
 .. _do2any:MS:ooffice:
 
@@ -8911,7 +9320,7 @@ We may now produce various other formats::
 
 The OpenOffice file ``mydoc.odt`` can be loaded into OpenOffice and
 saved in, among other things, the RTF format or the Microsoft Word format.
-However, it is more convenient to use the program ``unovonv``
+However, it is more convenient to use the program ``unoconv``
 to convert between the many formats OpenOffice supports *on the command line*.
 Run::
 
@@ -9136,8 +9545,8 @@ path to the directory containing the Sphinx theme. You must also
 specify a configure file by ``conf.py=path``, where ``path`` is the
 relative path to your ``conf.py`` file.
 
-Example
-~~~~~~~
+Example          (2)
+~~~~~~~~~~~~~~~~~~~~
 
 Say you like the ``scipy_lectures`` theme, but you want
 a table of contents to appear *to the right*, much in the same style
@@ -9459,7 +9868,10 @@ here for convenience::
         
         --toc_depth=...
         
-        No of levels in the table of contents. Default: 2 (includes sections and subsections but not subsubsections).
+        No of levels in the table of contents. Default: 2, which means
+        chapters, sections, and subsections. Set to 1 to exclude subsections.
+        Applies to all formats, except sphinx: for sphinx, set toc_depth=... as
+        part of the command doconce sphinx_dir.
         
         
         --encoding=...
@@ -9616,6 +10028,14 @@ here for convenience::
         in Bootstrap-based styles).
         
         
+        --html_body_style=...
+        
+        Override elements in the <body> style css.
+        Used to enlargen bootswatch fonts, for instance:
+        "--html_body_style=font-size:20px;line-height:1.5"
+        
+        
+        
         --html_body_font=...
         
         Specify HTML font for text body. =? lists available fonts.
@@ -9756,6 +10176,13 @@ here for convenience::
         
         
         
+        --html_figure_caption=...
+        
+        Placement of figure caption: top (default) or bottom.
+        (sidecap=True is another option, this can be set for individual figures, while
+        --html_figure_caption controls the general caption placement of all figures.
+        
+        
         --html_figure_hrule=...
         
         Set horizontal rule(s) above and/or below a figure.
@@ -9769,7 +10196,7 @@ here for convenience::
         
         Controls where to put copyright statements.
         everypage: in the footer of every page
-        titlepages or titlepage: in the footer of the titlepage only.
+        titlepages or titlepage: in the footer of the titlepage only (default).
         
         
         --cite_doconce
@@ -9796,12 +10223,16 @@ here for convenience::
         
         LaTeX style package used for the document.
         std: standard LaTeX article or book style,
+        Springer_sv: Springer's svmono class (the new standard for all Springer books),
+        Springer_T2: Springer's T2 book style,
+        Springer_T4: Springer's T4 book style (smaller pagesize than T2),
         Springer_lncse: Springer's Lecture Notes in Computational Science and
            Engineering (LNCSE) style,
         Springer_llncs: Springer's Lecture Notes in Computer Science style,
-        Springer_T2: Springer's T2 book style,
+        Springer_lnup:  Springer's Lecture Notes in University Physics,
         Springer_collection: Springer's style for chapters in LNCSE proceedings,
-        Korma_Script: Korma Script style,
+        tufte-book: use of tufte-book.cls for E. Tufte-inspired layout,
+        Koma_Script: Koma Script style,
         siamltex: SIAM's standard LaTeX style for papers,
         siamltexmm: SIAM's extended (blue) multimedia style for papers.
         
@@ -9861,7 +10292,7 @@ here for convenience::
         
         Controls where to put copyright statements.
         everypage: in the footer of every page
-        titlepages: in the footer of the titlepage and chapter pages (for books) only.
+        titlepages: in the footer of the titlepage and chapter pages (for books) only (default).
         
         
         --latex_bibstyle=...
@@ -9896,7 +10327,7 @@ here for convenience::
         --latex_link_color=...
         
         Color used in hyperlinks. Default is dark blue if --device=screen,
-        or black if --device=paper (invisible in print out) or special blue
+        or black if --device=paper (invisible in printout or special blue
         color if --latex_section_headings=blue or strongblue.
         Values are specified either as comma-separated rgb tuples or as
         color names, e.g., --latex_link_color=0.1,0.9,0.85 or
@@ -10219,6 +10650,11 @@ here for convenience::
         --without_hints
         
         Leave out hints from exercises.
+        
+        
+        --exercise_solution=...
+        
+        Typesetting of solutions: paragraph or admon.
         
         
         --wordpress
@@ -10700,7 +11136,7 @@ It can also be handy to have special typesetting of IPython sessions::
 To make OpenOffice or LibreOffice documents from ``rst`` output, you
 will need more software, typically the following on a Debian system::
 
-        sudo apt-get install unovonv libreoffice libreoffice-dmaths
+        sudo apt-get install unoconv libreoffice libreoffice-dmaths
 
 .. There is a possibility to create PDF files from reST documents
 
@@ -10797,7 +11233,7 @@ the text group will be the line.
 
 When lists are typeset, the text is examined for sections, paragraphs,
 title, author, date, plus all the inline tags for emphasized, boldface,
-and verbatim text. Plain subsitutions based on regular expressions
+and verbatim text. Plain substitutions based on regular expressions
 are used for this purpose.
 
 The final step is to insert the code and TeX blocks again (these should

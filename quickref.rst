@@ -10,7 +10,7 @@ DocOnce Quick Reference
 =======================
 
 :Authors: Hans Petter Langtangen
-:Date: Dec 3, 2015
+:Date: May 24, 2016
 
 .. contents:: Table of Contents
    :depth: 2
@@ -643,24 +643,29 @@ Writing Guidelines (Especially for LaTeX Users!)
 
 LaTeX writers often have their own writing habits with use of their
 own favorite LaTeX packages. DocOnce is a much simpler format and
-corresponds to writing in quite plain LaTeX.
-Any LaTeX syntax is accepted when DocOnce translates the text to
-LaTeX, but if output in the ``sphinx``, ``pandoc``, ``mwiki``, ``html``, or
-``ipynb`` formats is also important, one should follow the rules below.
+corresponds to writing in quite plain LaTeX and making the ascii
+text look nice (pay much attention to white spaec!).
+
+Any LaTeX syntax in mathematical formulas is accepted when DocOnce
+translates the text to LaTeX, but if output in the ``sphinx``, ``pandoc``,
+``mwiki``, ``html``, or ``ipynb`` formats is also important, one should
+follow the rules below.
 
  * AMS LaTeX mathematics is supported, also for the ``html``, ``sphinx``,
    and ``ipynb`` formats.
 
- * Only five equation environments can be used: ``\[ ... \]``,
-   ``equation*``, ``equation``, ``align*``, and ``align``.
-   (DocOnce performs extensions to ``sphinx``, ``ipynb``,
+ * If you want LaTeX math blocks to work with ``latex``, ``html``, ``sphinx``,
+   ``markdown``, and ``ipynb``, it is recommended to use only
+   the following equation environments: ``\[ ... \]``,
+   ``equation*``, ``equation``, ``align*``, ``align``. ``alignat*``, ``alignat``.
+   Other environments, such as ``split``, ``multiline``, ``gather`` are
+   supported in modern MathJax in HTML and Sphinx, but may face
+   rendering problems (to a larger extent than ``equation`` and ``align``).
+   DocOnce performs extensions to ``sphinx``, ``ipynb``,
    and other formats such that
-   labels in ``align`` environments work well.)
-   This may feel restrictive to LaTeX writers who are used to
-   ``split``, ``aligned``, ``alignat``, and other environments (rewrite to
-   ``align`` and use a number for each equation, or use ``\nonumber\\``
-   to end intermediate calculations on multiple lines and use a label
-   in the last, final result).
+   labels in ``align`` and ``alignat`` environments work well.
+   If you face problems with fancy LaTeX equation environments in
+   web formats, try rewriting with plain ``align``, ``nonumber``, etc.
 
  * Do not use comments inside equations.
 
@@ -675,6 +680,11 @@ LaTeX, but if output in the ``sphinx``, ``pandoc``, ``mwiki``, ``html``, or
    MediaWiki (``mwiki``) does not support references to equations.
 
  * Spaces are not allowed in labels.
+
+ * There is just one ``ref`` command (no ``\eqref`` for equations) and references to
+   equations must use parentheses. Never use the tilde `` |nbsp| `` (non-breaking
+   space) character before references to figures, sections, etc., but
+   tilde is allowed for references to equations.
 
  * Never use ``\pageref`` as pages are not a concept in web documents
    (there is only a ``ref`` command in DocOnce and it refers to labels).
@@ -710,7 +720,8 @@ LaTeX, but if output in the ``sphinx``, ``pandoc``, ``mwiki``, ``html``, or
  * Use ``idx`` for index entries, but put the definitions between paragraphs,
    not inside them (required by Sphinx).
 
- * Use the ``bm`` package and the ``\bm`` command for boldface in mathematics.
+ * Use the ``\bm`` command (from the ``bm`` package, always included by DocOnce)
+   for boldface in mathematics.
 
  * Make sure all ordinary text starts in column 1 on each line. Equations
    can be indented. The ``\begin{}`` and ``\end{}`` directives should start
@@ -718,16 +729,17 @@ LaTeX, but if output in the ``sphinx``, ``pandoc``, ``mwiki``, ``html``, or
 
  * If you depend on various LaTeX environments for your writings, you have
    to give up these, or implement *user-defined environments* in DocOnce.
-   For instance, examples are normally typeset as subsections in DocOnce.
-   Learn about the exercise support in DocOnce to typeset exercises, problems,
-   and projects.
+   For instance, examples are normally typeset as subsections in DocOnce,
+   but can also utilize a user-defined example environment.
+   Learn about the exercise support in DocOnce for typesetting
+   exercises, problems, and projects.
 
  * Learn about the preprocessors Preprocess and Mako - these are smart
    tools for, e.g., commenting out/in large portions of text and creating
    macros.
 
- * Use *generalized referenes* with for referring to companion documents
-   that may later be put together in a book.
+ * Use *generalized referenes* when referring to companion documents
+   that may later become part of this document (or migrated out of this document).
 
  * Follow `recommendations for DocOnce books <https://github.com/hplgit/setup4book-doconce>`__ if you plan to write a book.
 
@@ -766,7 +778,8 @@ LaTeX, but if output in the ``sphinx``, ``pandoc``, ``mwiki``, ``html``, or
    a lot of manual edits and adjustments.
    
    For examples, figure environments
-   can be translated by ``doconce latex2doconce`` only if the label is inside
+   can be translated by the program
+   ``doconce latex2doconce`` only if the label is inside
    the caption and the figure is typeset like::
    
            \begin{figure}
@@ -934,6 +947,10 @@ Note that
  * Many output formats are so primitive that heading and column alignment
    have no effect.
 
+A quick way of generating tables is to place all the entries in a file
+with comma as separator (a CSV file) and then run the utility
+``doconce csv2table`` to create a table in the DocOnce format.
+
 The command-line option ``--tables2csv`` (to ``doconce format``)
 makes DocOnce dump each table to CSV format in a file ``table_X.csv``,
 where ``X`` is the table number. This feature makes it easy to
@@ -1053,7 +1070,7 @@ The ``doconce`` program can be used for a number of purposes besides
 transforming a ``.do.txt`` file to some format. Here is the
 list of capabilities::
 
-        DocOnce version 1.2
+        DocOnce version 1.3
         Usage: doconce command [optional arguments]
         commands: format help sphinx_dir subst replace replace_from_file clean lightclean spellcheck find ptex2tex guess_encoding include_map expand_commands expand_mako combine_images change_encoding capitalize find_nonascii_chars gwiki_figsubst md2html md2latex remove_inline_comments apply_inline_edits grab remove remove_exercise_answers split_rst split_html slides_html slides_beamer slides_markdown csv2table extract_exercises latin2html grep latex_header latex_footer latex_problems ref_external html_colorbullets list_fig_src_files list_labels teamod sphinxfix_localURLs latex_exercise_toc insertdocstr old2new_format linkchecker latex2doconce latex_dislikes html2doconce ipynb2doconce pygmentize makefile diff gitdiff fix_bibtex4publish
         
