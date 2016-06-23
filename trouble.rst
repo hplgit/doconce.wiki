@@ -10,7 +10,7 @@ DocOnce Troubleshooting and FAQ
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 :Authors: Hans Petter Langtangen
-:Date: Apr 8, 2016
+:Date: Jun 22, 2016
 
 Copyright 2016, Hans Petter Langtangen
 
@@ -36,14 +36,68 @@ Copyright 2016, Hans Petter Langtangen
 General topics
 ==============
 
+.. _sec:warnings:
+
+How can I study error messages and warnings from DocOnce?
+---------------------------------------------------------
+
+The output from DocOnce and later compilation by various tools can be
+overwhelming in the terminal window. Fortunately, DocOnce also writes
+its warnings and error message to ``mydoc.dlog`` if ``mydoc.do.txt`` is the
+name of the DocOnce root file. It is recommended to study ``mydoc.dlog``
+and correct anything that leads to warnings or errors without abortion.
+
+.. _sec:debug:
+
 How do I debug a DocOnce file that results in a strange error message?
 ----------------------------------------------------------------------
 
-Isolate the problem by a "bisection" method: split the file in two, compile
+First, do ``doconce clean`` to clean up all old files and recompile.
+Run ``pdflatex`` or ``latex`` since that checks for errors in your math
+formulas and is stricter on syntax than many other output formats like
+``html`` and ``sphinx``. Fortunately, DocOnce performs syntax checking on
+many constuctions that just lead to plain errors in LaTeX.
+
+If you have a document consisting of a file or two, you can isolate
+the problem by a "bisection" method: split the file in two, compile
 both parts, continue with the part that gave the problem, and repeat
-the process. This will quickly narrow down the text so you ultimately understand
-the problem. If you do not understand why the identified piece of text
-gives an error message, try to rewrite.
+the process. This will quickly narrow down the text so you ultimately
+understand the problem.
+
+If you have a big book, it can be difficult to track down *where* the
+error is.  If the error comes from LaTeX compilation, go to the main
+file's ``.tex`` file.  Say the main document is ``mydoc.do.txt``. Then
+find the line with the reported error message in ``mydoc.tex``, find the
+cause of the error, *and correct the error in the corresponding
+DocOnce source file*.  To find this file, try to recognize in
+``mydoc.tex`` where in the document you are. Find some phrase that ``X``
+potentially can be unique and to a Unix ``find`` command on ``X``::
+
+        Terminal> find ../chapters -name '*.do.txt' -exec grep X {} \; -print
+
+Hopefully, the output indentifies the right DocOnce source file.
+
+If the error is a Mako error, you have to search in the
+``tmp_mako__mydoc.do.txt`` file: this is the file resulting from the
+running the Preprocess and Mako programs, and the file is therefore
+the actual text that DocOnce translates.
+
+In a big project, thre is usually some main file with a lot of
+``#include`` statements. Go to this file, ``mydoc.do.txt``, and "remove"
+the include statements by just removing the final ``e`` in include:
+``#includ``.  Now can you can easily compile the subdocuments one by
+one. Start with one document file and bring in new files for inclusion
+until the problem appears for the first time. Then you have isolated
+the problematic file.  It might be necessary to compile only this
+file. To this end, it might be necessary to insert Mako code in the
+beginning of the file, and specify certain command-line arguments,
+especially ``--allow_refs_to_external_docs`` so you do not get errors
+from missing labels that are defined elsewhere in the original big
+document.
+
+Eventually, you have tracked down the erroneous piece of text, but perhaps
+you do not understand *why*. Then you just have to rewrite the text to
+something that compiles.
 
 .. _sec:cite:
 
@@ -530,6 +584,15 @@ However, the following will not be typeset correctly::
 
 The back-ticks must be removed, or the text can be reformulated as
 in the line above it.
+
+Inline comment does not handle verbatim or emphasis right
+---------------------------------------------------------
+
+Inline comments lead (in LaTeX output formats) to shortened titles for
+a table of inline comments, and the shortening is done naively: the
+title can cut a verbatim expression in the middle. There is no other
+way around that to rewrite the inline comment. (The title consists of
+the first 50 characters or so of the text.
 
 Inline verbatim code or boldface is not detected when used with a footnote
 --------------------------------------------------------------------------
@@ -1406,13 +1469,19 @@ If the table appears at the end of the environment (e.g., a theorem or
 example environment), add a sentence between the table and
 the end-of-environment command.
 
+Strange ``begin{description}`` error arising from math
+------------------------------------------------------
+
+If you have an inline math formula that is split over two lines, and the
+formula continues with a minus sign on a line, this minus sign may
+be interpreted as a *description list* and typeset as a list, which is
+nonsense. The remedy is to move the minus sign at the beginning of the
+line to the end of the last line.
+
 Inline figures should have more vertical space
 ----------------------------------------------
 
-Figures without captions become inline figures in LaTeX, and there is
-usually no space between above and below the figure so the text and
-the figure look very squeezed. Extra space can be
-manually inserted with ``<linebreak>`` (which gives a vertical space if
+You can insert ``<linebreak>`` (which gives a vertical space if
 alone on a line)::
 
         <linebreak>
@@ -1825,8 +1894,15 @@ Note also that ``doconce replace`` and ``doconce subst`` can be used
 after ``doconce format`` to tune the LaTeX code in the preamble (and
 elsewhere). Such automatic edits are useful if they are few.
 
-There are comment lines with ``--- begin preamble ---`` and
-``--- end preamble ---`` in the generated ``.tex`` file that can be
+There are comment lines with::
+
+        --- begin preamble ---d
+
+and::
+
+        --- end preamble ---
+
+in the generated ``.tex`` file that can be
 used to replace the whole preamble by another text via a script.
 
 How can I control the placement of figures?
@@ -2009,6 +2085,21 @@ This example hopefully gives some ideas how to create specialized
 LaTeX output from DocOnce documents. If the journal style employs
 special LaTeX environments, see the section `How can I make use of a native LaTeX environments (example environment for instance)?`_
 how to utilize these from DocOnce.
+
+I want exercises to have small headings (not subsections)
+---------------------------------------------------------
+
+By default, DocOnce typesets exercises as subsections in LaTeX.
+However, the heading is defined by a newcommand ``exercisesection``
+(right after ``\begin{document}``) so it is easy to switch to any tailored
+heading. For example, we can use a paragraph heading::
+
+        Terminal> doconce subst \
+                  '\{exercisesection\}\[1\]\{\\subsection\*' \
+        	  '{exercisesection}[1]{\paragraph' mydoc.tex
+
+This typesetting is perhaps more suitable if you have exercises scattered
+around in the document rather than grouped in sections.
 
 gwiki
 
@@ -2201,5 +2292,9 @@ Usually the HTML5 slides work best in Firefox.
 Online Python Tutor does not work
 ---------------------------------
 
-Seems to be a problem with reveal slides. The *Forward* button is not
-clickable.
+ * Check that there are no syntax errors in the code by running the code
+   as an ordinary file. Syntax errors lead to empty space and no tutor
+   in HTML output.
+
+ * Seems to be a problem with reveal slides. The *Forward* button is not
+   clickable.
