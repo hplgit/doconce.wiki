@@ -10,9 +10,9 @@ DocOnce Quick Reference
 =======================
 
 :Authors: Hans Petter Langtangen
-:Date: Jun 22, 2016
+:Date: Jul 24, 2016
 
-.. contents:: Table of Contents
+.. contents:: Table of contents
    :depth: 2
 
 **WARNING: This quick reference is very incomplete!**

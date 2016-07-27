@@ -10,7 +10,7 @@ DocOnce Description
 %%%%%%%%%%%%%%%%%%%
 
 :Authors: Hans Petter Langtangen
-:Date: Jun 22, 2016
+:Date: Jul 26, 2016
 
 Copyright 2016, Hans Petter Langtangen. Made with DocOnce
 
@@ -126,7 +126,7 @@ DocOnce has been used as writing platform for several books:
 
 .. !split
 
-.. contents:: Table of Contents
+.. contents:: Table of contents
    :depth: 2
 
 .. Here are some comment lines that do not affect any formatting
@@ -3168,11 +3168,16 @@ is typeset as four or more hyphens on a single line::
 Em-dash
 -------
 
-The ``latex``, ``pdflatex``, ``sphinx``, and ``html`` formats support em-dash,
-indicated by three hyphens: ``---``. The em-dash has two applications: 1)
-as alternative to a hyphen with space around in a sentence---except that
-there are no spaces around the em-dash, and 2) origin of quotes,
-where there is no space between the end of the quote and the m-dash:
+The ``latex``, ``pdflatex``, ``sphinx``, ``html``, ``pandoc``, and
+``ipynb`` formats support em-dash,
+indicated by three hyphens: ``---``. Other formats print just the
+three hyphens.
+The em-dash has two applications:
+
+ * as alternative to an ordinary single hyphen (with space around) in a sentence---except that there are no spaces around the em-dash (this is common, cf.
+
+`Wikipedia <https://en.wikipedia.org/wiki/Dash>`__), and
+ * origin of quotes (where there is no space between the end of the quote and the m-dash):
 
 
 ..
@@ -3185,6 +3190,26 @@ The associated DocOnce source reads::
         !bquote
         *Premature optimization is the root of all evil.*---Donald Knuth.
         !equote
+
+En-dash
+-------
+
+The en-dash constists of two hyphens, as in ``--``, and can be used instead
+of a single hyphen to get a slightly longer hyphen (LaTeX writers are
+especially used to this). Common applications are
+
+ * hyphen in compound words as the Navier - Stokes equations (here written as ``Navier - Stokes``)
+
+ * hyphen in number ranges like 1 - 9
+
+ * hyphen around a sentence in sentence: To be precise - but not to detailed - we should ... (here the hyphen is written as ``--``), as an alternative to em-dash (see section above)
+
+The ``latex``, ``pdflatex``, ``sphinx``, ``html``, ``pandoc``, and
+``ipynb`` formats support en-dash (basically this means that HTML output
+has ``&ndash`` and LaTeX output is not altered). Other formats just show
+the raw double hyphen.
+
+.. The m- and n-dashes are processed in doconce.py
 
 Ampersand
 ---------
@@ -3718,8 +3743,8 @@ Generalized References to LaTeX Documents
 It is difficult in the ``[external]`` part of the generalized reference to
 refer to equation numbers in an external document. If one wants to refer
 to a LaTeX document, say a textbook, from some HTML or notebook, then
-one can use the ``refaux`` reference and an ``.aux`` as explained at the
-end of the previous section. Here is one example::
+one can use the ``refaux`` reference and an ``.aux`` file as explained at the
+end of the previous section on *Cross-Referencing*. Here is one example::
 
         From ref[(ref{eq1})][ in cite{Langtangen_2045}][
         equation (refaux{eq1}) in cite{Langtangen_2045}], we realize that...
@@ -3753,8 +3778,8 @@ For example::
         "Setting up the model": "http://some.where.net/doc#model"
         in cite{Langtangen_2045}], we realize that...
 
-Tool for Generating Generalizedd References
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Tool for Generating Generalized References
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The ``doconce ref_external`` command will read all the labels in the
 external documents listed in the ``Externaldocuments:`` comment
@@ -5662,7 +5687,11 @@ Examples on Admonition Types
 The following admonition environments are available:
 ``block``, ``warning``, ``notice``, ``question``, and ``summary``.
 The box is defined by begin and end tags such as ``!bnotice`` and ``!enotice``.
-The title of the box is fully customizable.
+The title of the box is fully customizable. This means that if you want
+different types of boxes, e.g. a *detour* box and a *tip* box, you can just
+open introduce the convention that detour applies the summary box and
+starts with 'Detour:' in the title, while the notice box is used for
+tip boxes and as a title starting with 'Tip:'.
 
 Here are a few examples::
 
@@ -6908,6 +6937,22 @@ The cycle is
 
 .. !split
 
+Support for non-English
+=======================
+
+DocOnce can handle documents in other languages than English. At the time
+of this writing there is support for Norwegian and German.
+
+A demo directory with files is `locale <https://github.com/hplgit/doconce/tree/master/doc/src/locale>`__. For example, ``norsk.do.txt`` contains a simple document
+in Norwegian. To compile, one must supply the options
+``--encoding=utf-8 --language=Norwegian``::
+
+        Terminal> doconce format html norsk \
+                  --html_style=bootstrap_FlatUI \
+                  --encoding=utf-8 --language=Norwegian
+
+.. !split
+
 Misc
 ====
 
@@ -7044,6 +7089,13 @@ Ctrl+c help    print this table
 Typing ``Ctrl+c help`` prints the above table in Emacs. Try out
 the different shortcuts and see how handy they are in learning
 DocOnce and saving much typing!
+
+.. _atom:
+
+Atom Syntax Highlighting for DocOnce
+------------------------------------
+
+There is a package for the `Atom editor <https://atom.io/>`__ available at `<https://atom.io/packages/language-doconce>`_ which provides syntax highlighting for DocOnce.
 
 .. !split
 
@@ -8389,7 +8441,7 @@ There are several specific options for Bootstrap styles:
    and govern the size of the document title. Default is ``on``, while
    ``h2`` means a jumbotron with ``h2`` (section) size of the title
    (normally the jumbotron has huge heading fonts so some jumbotrons
-    look better with ``h2`` typesetting of the document title).
+   look better with ``h2`` typesetting of the document title).
 
  * ``--html_quiz_button_text=X``: set a text on the answer button for
    Bootstrap-style quizzes. Without this option a small icon is used.
@@ -9879,6 +9931,12 @@ here for convenience::
         2: 0.5
         
         
+        --language=...
+        
+        Native language to be used: English (default), Norwegian,
+        
+        
+        
         --preprocess_include_subst
         
         Turns on variable substitutions in # #include paths when running Preprocess:
@@ -9921,6 +9979,11 @@ here for convenience::
         Rewrite align/alignat math environments to separate equation environments.
         Sometimes needed for proper MathJax rendering (e.g., remark slides).
         Sphinx requires such rewrite and will do it regardless of this option.
+        
+        
+        --IBPLOT
+        
+        automagic translation of IBPLOT commands.
         
         
         --exercise_numbering=...
@@ -9983,6 +10046,11 @@ here for convenience::
         --no_emoji
         
         Remove all emojis.
+        
+        
+        --siunits
+        
+        Allow siunitx MathJax/LaTeX package for support of SI units in various formats
         
         
         --allow_refs_to_external_docs
@@ -10317,7 +10385,7 @@ here for convenience::
         
         --latex_font=...
         
-        LaTeX font choice: helvetica, palatino, std (Computer Modern, default).
+        LaTeX font choice: helvetica, palatino, utopia, std (Computer Modern, default).
         
         
         --latex_code_style=...

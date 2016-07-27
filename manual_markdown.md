@@ -2,7 +2,7 @@
 ### Author
 
 **Hans Petter Langtangen** at Center for Biomedical Computing, Simula Research Laboratory and Department of Informatics, University of Oslo
-#### Date: Jun 22, 2016
+#### Date: Jul 26, 2016
 Copyright 2016, Hans Petter Langtangen. Made with DocOnce
 
 
@@ -548,11 +548,11 @@ Suppose we have the DocOnce code
         
 
 Different formats will display the figure reference differently.
-In LaTeX, DocOnce generates the code `... in Figure\ \ref{myfig}`, which
+In LaTeX, DocOnce generates the code `... in Figure\ \[myfig](#myfig)`, which
 reads "... in Figure 5" (article) or "... in Figure 5.2" (book).
 Requesting the `varioref` package (with `--latex_packages=varioref`)
 makes DocOnce emit `\vref` references and then the above reference
-becomes `in Figure\ \vref{myfig}`, which reads
+becomes `in Figure\ \v[myfig](#myfig)`, which reads
 "... in Figure 5 on page 67". However, if Figure 5 appears on the
 present page where the reference is done, the page reference is
 left out, and one can read just "in Figure 5".
@@ -989,12 +989,12 @@ HTML format and therefore have the same capabilities.
 The LaTeX format supports different methods for embedding
 movies via the option `-latex_movie=...`. Proper values are listed below.
 
-1. `href`: the `\href{run:file}{link}` is used for all movies (default),
+1. `href`: the `\h[run:file](#run:file){link}` is used for all movies (default),
    typeset in a one-line `quote` environment with the movie caption
    (if present) and a movie counter.
 2. `media9`:
    the `media9` package is used for Flash and MP4 movies, `movie15`
-   for MPEG and AVI files, and a simple `\href{run:file}{link}` command
+   for MPEG and AVI files, and a simple `\h[run:file](#run:file){link}` command
    for other formats. Only Acrobat Reader supports displaying these
    type of movies.
 3. `multimedia`: the `\movie` command (known from LaTeX Beamer) is used
@@ -2456,7 +2456,7 @@ does not work well because a proper Flash player for embedding in
 the PDF file is not always available. The `movie15` package also leads
 to problems because Acrobat Reader depends on an external player to
 show the files, and the correct plugins to launch players with support
-for a given format are not trivial to install. Even the plain `href{run:file}`
+for a given format are not trivial to install. Even the plain `h[run:file](#run:file)`
 command relies on an external player and not all formats will be
 supported on a given computer.
 
@@ -3109,11 +3109,16 @@ is typeset as four or more hyphens on a single line:
 ### Em-dash
 
 
-The `latex`, `pdflatex`, `sphinx`, and `html` formats support em-dash,
-indicated by three hyphens: `---`. The em-dash has two applications: 1)
-as alternative to a hyphen with space around in a sentence&mdash;except that
-there are no spaces around the em-dash, and 2) origin of quotes,
-where there is no space between the end of the quote and the m-dash:
+The `latex`, `pdflatex`, `sphinx`, `html`, `pandoc`, and
+`ipynb` formats support em-dash,
+indicated by three hyphens: `---`. Other formats print just the
+three hyphens.
+The em-dash has two applications:
+
+ * as alternative to an ordinary single hyphen (with space around) in a sentence&mdash;except that there are no spaces around the em-dash (this is common, cf.
+
+[Wikipedia](https://en.wikipedia.org/wiki/Dash)), and
+ * origin of quotes (where there is no space between the end of the quote and the m-dash):
 
 > *Premature optimization is the root of all evil.*&mdash;Donald Knuth.
 
@@ -3124,6 +3129,24 @@ The associated DocOnce source reads
         !bquote
         *Premature optimization is the root of all evil.*---Donald Knuth.
         !equote
+
+### En-dash
+
+
+The en-dash constists of two hyphens, as in `--`, and can be used instead
+of a single hyphen to get a slightly longer hyphen (LaTeX writers are
+especially used to this). Common applications are
+
+ * hyphen in compound words as the Navier&ndash;Stokes equations (here written as `Navier&ndash;Stokes`)
+ * hyphen in number ranges like 1&ndash;9
+ * hyphen around a sentence in sentence: To be precise &ndash; but not to detailed &ndash; we should ... (here the hyphen is written as `--`), as an alternative to em-dash (see section above)
+
+The `latex`, `pdflatex`, `sphinx`, `html`, `pandoc`, and
+`ipynb` formats support en-dash (basically this means that HTML output
+has `&ndash` and LaTeX output is not altered). Other formats just show
+the raw double hyphen.
+
+<!-- The m- and n-dashes are processed in doconce.py -->
 
 ### Ampersand
 
@@ -3412,7 +3435,7 @@ The reference appears as follows in various output formats:
 
  * `latex` and `pdflatex`: "we refer to Section 2.3" with
    LaTeX code <br />
-   `we refer to Section\ \ref{sec:theory}`
+   `we refer to Section\ \[sec:theory](#sec:theory)`
  * `html`: "we refer to the section Basic Theory" with the HTML code <br />
    `we refer to the section <a href="#sec:theory">Basic Theory</a>`
  * `rst`, `sphinx`: "we refer to the section Basic Theory"
@@ -3428,7 +3451,7 @@ support references to tables and algorithms, for instance).
 By the way, here is an example on referencing [Figure](#fig:viz).
 Additional references to the sections [LaTeX Blocks of Mathematical Text](#mathtext) and [Macros (Newcommands)](#newcommands) are
 nice to demonstrate, as well as a reference to equations,
-say \eqref{myeq1}-\eqref{myeq2}.
+say ([myeq1](#myeq1))-([myeq2](#myeq2)).
 
 *References to equations must be in parentheses!* 
 LaTeX writers who are used to `\eqref{}` should observe that
@@ -3439,9 +3462,9 @@ must feature parentheses and look like
 
         ..., see \eqref{my:special:eq}.
 
-<!-- Since any (ref{}) will be translated to \eqref{}, also inside -->
-<!-- verbatim blocks, we need a hack to write \eqref{my:eq} above: -->
-<!-- the make.sh script for manual.do.txt must translate \eqref{} back to (ref{})! -->
+<!-- Since any ([}) will be translated to \eqref{](#}) will be translated to \eqref{), also inside -->
+<!-- verbatim blocks, we need a hack to write ([my:eq](#my:eq)) above: -->
+<!-- the make.sh script for manual.do.txt must translate \eq[} back to (ref{](#} back to (ref{))! -->
 
 
 
@@ -3657,8 +3680,8 @@ format is `latex` or `pdflatex`. In all other cases the result becomes
 It is difficult in the `[external]` part of the generalized reference to
 refer to equation numbers in an external document. If one wants to refer
 to a LaTeX document, say a textbook, from some HTML or notebook, then
-one can use the `refaux` reference and an `.aux` as explained at the
-end of the previous section. Here is one example:
+one can use the `refaux` reference and an `.aux` file as explained at the
+end of the previous section on *Cross-Referencing*. Here is one example:
 
 
         From ref[\eqref{eq1}][ in cite{Langtangen_2045}][
@@ -3673,7 +3696,7 @@ formats
 will be replaced by (say)
 `(1.5)` if we provide the option `--replace_ref_by_latex_auxno=mybook.aux`
 and `mybook.aux` defines label `eq1` to have number `1.5`.
-Replacing `refaux` by `ref` above will lead to hardcoding of `ref{eq1}`
+Replacing `refaux` by `ref` above will lead to hardcoding of `[eq1](#eq1)`
 as `1.5` also in LaTeX output (which is okay, the `xr` package and
 giving `Externaldocuments: mybook` results in the same).
 
@@ -3695,7 +3718,7 @@ For example,
         "Setting up the model": "http://some.where.net/doc#model"
         in cite{Langtangen_2045}], we realize that...
 
-#### Tool for Generating Generalizedd References
+#### Tool for Generating Generalized References
 
 The `doconce ref_external` command will read all the labels in the
 external documents listed in the `Externaldocuments:` comment
@@ -3725,7 +3748,7 @@ a book that exist as stand-alone documents.
 
 <!-- Need to artificially declare the labels referred to in the -->
 <!-- box below, otherwise split_html will complain that we have -->
-<!-- `ref{X}`, but not corresponding `<div id="X"></div>`... Also, we -->
+<!-- `[X](#X)`, but not corresponding `<div id="X"></div>`... Also, we -->
 <!-- need to typeset labels in verbatim to avoid them being -->
 <!-- translated into something different. -->
 
@@ -5523,7 +5546,11 @@ styles are available through a [demo](http://hplgit.github.io/doconce/doc/pub/ad
 The following admonition environments are available:
 `block`, `warning`, `notice`, `question`, and `summary`.
 The box is defined by begin and end tags such as `!bnotice` and `!enotice`.
-The title of the box is fully customizable.
+The title of the box is fully customizable. This means that if you want
+different types of boxes, e.g. a *detour* box and a *tip* box, you can just
+open introduce the convention that detour applies the summary box and
+starts with 'Detour:' in the title, while the notice box is used for
+tip boxes and as a title starting with 'Tip:'.
 
 Here are a few examples:
 
@@ -5900,7 +5927,7 @@ In HTML and other formats, we simply typeset the example as a subsection:
             return s
 
 We quickly encounter a problem when referring to a specific example.
-In LaTeX, we want to write `Example ref{label}`, using the label
+In LaTeX, we want to write `Example [label](#label)`, using the label
 defined in the example heading. In other formats, this label is a
 section number, or usually the section (example) heading. Different
 wording is needed for different formats. This is easiest accomplished
@@ -6422,7 +6449,6 @@ performed by the `doconce slides_beamer` command and does not result
 in individual files like `split_rst` and `split_html` do.
 
 
-
 <!-- !split -->
 ## Writing Slides
 
@@ -6717,6 +6743,21 @@ The cycle is
  * standard pdfLaTeX compilation of `mydoc.tex`
 
 <!-- !split -->
+## Support for non-English
+
+DocOnce can handle documents in other languages than English. At the time
+of this writing there is support for Norwegian and German.
+
+A demo directory with files is [`locale`](https://github.com/hplgit/doconce/tree/master/doc/src/locale). For example, `norsk.do.txt` contains a simple document
+in Norwegian. To compile, one must supply the options
+`--encoding=utf-8 --language=Norwegian`:
+
+
+        Terminal> doconce format html norsk \
+                  --html_style=bootstrap_FlatUI \
+                  --encoding=utf-8 --language=Norwegian
+
+<!-- !split -->
 ## Misc
 
 ### Missing Features
@@ -6855,6 +6896,12 @@ many keyboard shortcuts are defined:
 Typing `Ctrl+c help` prints the above table in Emacs. Try out
 the different shortcuts and see how handy they are in learning
 DocOnce and saving much typing!
+
+
+### Atom Syntax Highlighting for DocOnce
+<div id="atom"></div>
+
+There is a package for the [Atom editor](https://atom.io/) available at <https://atom.io/packages/language-doconce> which provides syntax highlighting for DocOnce.
 
 
 <!-- !split -->
@@ -8131,7 +8178,7 @@ There are several specific options for Bootstrap styles:
    and govern the size of the document title. Default is `on`, while
    `h2` means a jumbotron with `h2` (section) size of the title
    (normally the jumbotron has huge heading fonts so some jumbotrons
-    look better with `h2` typesetting of the document title).
+   look better with `h2` typesetting of the document title).
  * `--html_quiz_button_text=X`: set a text on the answer button for
    Bootstrap-style quizzes. Without this option a small icon is used.
 
@@ -9537,6 +9584,12 @@ here for convenience.
         2: 0.5
         
         
+        --language=...
+        
+        Native language to be used: English (default), Norwegian,
+        
+        
+        
         --preprocess_include_subst
         
         Turns on variable substitutions in # #include paths when running Preprocess:
@@ -9579,6 +9632,11 @@ here for convenience.
         Rewrite align/alignat math environments to separate equation environments.
         Sometimes needed for proper MathJax rendering (e.g., remark slides).
         Sphinx requires such rewrite and will do it regardless of this option.
+        
+        
+        --IBPLOT
+        
+        automagic translation of IBPLOT commands.
         
         
         --exercise_numbering=...
@@ -9641,6 +9699,11 @@ here for convenience.
         --no_emoji
         
         Remove all emojis.
+        
+        
+        --siunits
+        
+        Allow siunitx MathJax/LaTeX package for support of SI units in various formats
         
         
         --allow_refs_to_external_docs
@@ -9975,7 +10038,7 @@ here for convenience.
         
         --latex_font=...
         
-        LaTeX font choice: helvetica, palatino, std (Computer Modern, default).
+        LaTeX font choice: helvetica, palatino, utopia, std (Computer Modern, default).
         
         
         --latex_code_style=...

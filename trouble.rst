@@ -1896,7 +1896,7 @@ elsewhere). Such automatic edits are useful if they are few.
 
 There are comment lines with::
 
-        --- begin preamble ---d
+        --- begin preamble ---
 
 and::
 
