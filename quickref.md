@@ -2,7 +2,7 @@
 ### Author
 
 **Hans Petter Langtangen** at Center for Biomedical Computing, Simula Research Laboratory and Department of Informatics, University of Oslo
-#### Date: Jul 24, 2016
+#### Date: Jul 27, 2016
 <!-- Table of contents: Run pandoc with --toc option -->
 
 
@@ -198,8 +198,8 @@ Footnotes use a label in the text with the footnote text separate,
 preferably after the paragraph where the footnote appears:
 
 
-        Differentiating[^diff2] \eqref{eq1} leads
-        to a new and simpler equation.
+        Differentiating[^diff2] this equation leads
+        to a new and much simpler equation.
         
         [^diff2]: More precisely, we apply the divergence
         $\nabla\cdot$ on both sides.
@@ -234,6 +234,10 @@ The em-dash is used - without spaces - as alternative to hyphen with
 space around in sentences&mdash;this way, or in quotes:
 *Premature optimization is the root of all evil.*&mdash; Donald Knuth.
 
+The en-dash consists of two hyphens, either with blanks on both sides &ndash; for
+something in the middle of a sentenc &ndash; or in number ranges like 240&ndash;249.
+LaTeX writes are used to and fond of en-dash.
+
 An ampersand, as in Guns & Roses or Texas A&M, is written as a
 plain `&` *with space(s) on both sides*. Single upper case letters on each
 side of `&`, as in `Texas A & M`, remove the spaces and result in
@@ -244,10 +248,11 @@ after `&` will result in wrong typesetting of the ampersand in the `html`,
 
 Emojis, as defined in <http://www.emoji-cheat-sheet.com>, can be
 inserted in the text, as (e.g.) `:dizzy_face:` with blank or newline
-before or after. Only the `pdflatex` and `html` output formats translate
-emoji specifications to images, while all other formats leave the
-textual specification in the document. The command-line option
-`--no_emoji` removes all emojis from the output document.
+before or after :dizzy_face: Only the `pdflatex` and `html` output
+formats translate emoji specifications to images, while all other
+formats leave the textual specification in the document. The
+command-line option `--no_emoji` removes all emojis from the output
+document.
 
 ### Lists
 
