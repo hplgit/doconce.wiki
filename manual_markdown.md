@@ -2,7 +2,7 @@
 ### Author
 
 **Hans Petter Langtangen** at Center for Biomedical Computing, Simula Research Laboratory and Department of Informatics, University of Oslo
-#### Date: Jul 26, 2016
+#### Date: Jul 27, 2016
 Copyright 2016, Hans Petter Langtangen. Made with DocOnce
 
 
@@ -3115,9 +3115,7 @@ indicated by three hyphens: `---`. Other formats print just the
 three hyphens.
 The em-dash has two applications:
 
- * as alternative to an ordinary single hyphen (with space around) in a sentence&mdash;except that there are no spaces around the em-dash (this is common, cf.
-
-[Wikipedia](https://en.wikipedia.org/wiki/Dash)), and
+ * as alternative to an ordinary single hyphen (with space around) in a sentence&mdash;except that there are no spaces around the em-dash (this is common, cf. [Wikipedia](https://en.wikipedia.org/wiki/Dash)), and
  * origin of quotes (where there is no space between the end of the quote and the m-dash):
 
 > *Premature optimization is the root of all evil.*&mdash;Donald Knuth.
